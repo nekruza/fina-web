@@ -1,0 +1,29 @@
+# Generated, vendored or local-only: not ours to format.
+.next/
+.vercel/
+.swc/
+.worktrees/
+coverage/
+e2e/.results/
+e2e/.report/
+node_modules/
+public/
+package-lock.json
+skills-lock.json
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Agent tooling and notes, not app code.
+.agents/
+.claude/
+.remember/
+_bmad/
+_bmad-output/
+
+# Vocabulary tables: one word per line reads as a table. Prettier would split
+# each createWord(...) call over ten lines.
+lib/data/lessons/
+
+# Prose: reflowing docs adds noise without catching anything.
+*.md
+docs/
