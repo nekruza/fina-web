@@ -84,4 +84,12 @@ describe("Lessons page", () => {
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(refetch).toHaveBeenCalledTimes(1);
   });
+
+  it("says the learner's AI lessons are still loading while the built-in topics show", () => {
+    vocabulary.useGeneratedLessons.mockReturnValue({ data: undefined, isLoading: true, isError: false, refetch: jest.fn() });
+    render(<LessonsPage />);
+
+    expect(screen.getByRole("status")).toHaveTextContent("Loading your AI lessons…");
+    expect(screen.getAllByRole("link").length).toBeGreaterThan(0);
+  });
 });

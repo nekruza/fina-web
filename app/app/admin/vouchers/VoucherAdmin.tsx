@@ -220,6 +220,9 @@ function VoucherDetails({
   onDeleted: (id: string) => void;
 }) {
   const [redemptions, setRedemptions] = useState<Redemption[] | null>(null);
+  const [redemptionsFailed, setRedemptionsFailed] = useState(false);
+  // Bumped by "Try again" to rerun the load.
+  const [redemptionsAttempt, setRedemptionsAttempt] = useState(0);
   const [description, setDescription] = useState(voucher.description ?? "");
   const [maxRedemptions, setMaxRedemptions] = useState(voucher.max_redemptions?.toString() ?? "");
   const [startsAt, setStartsAt] = useState(toLocalInput(voucher.starts_at));
@@ -230,12 +233,22 @@ function VoucherDetails({
   useEffect(() => {
     let cancelled = false;
     sendJson<{ redemptions: Redemption[] }>(`/api/admin/vouchers/${voucher.id}`, "GET")
-      .then((r) => !cancelled && setRedemptions(r.redemptions))
-      .catch(() => !cancelled && setRedemptions([]));
+      .then((r) => {
+        if (cancelled) return;
+        setRedemptionsFailed(false);
+        setRedemptions(r.redemptions);
+      })
+      .catch(() => !cancelled && setRedemptionsFailed(true));
     return () => {
       cancelled = true;
     };
-  }, [voucher.id, voucher.redemption_count]);
+  }, [voucher.id, voucher.redemption_count, redemptionsAttempt]);
+
+  function retryRedemptions() {
+    setRedemptionsFailed(false);
+    setRedemptions(null);
+    setRedemptionsAttempt((n) => n + 1);
+  }
 
   async function patch(body: Record<string, unknown>, kind: "save" | "toggle") {
     setBusy(kind);
@@ -372,7 +385,14 @@ function VoucherDetails({
       <h3 className="mt-7 text-[11px] font-semibold uppercase tracking-[0.1em] text-sub">
         Redeemed by ({voucher.redemption_count})
       </h3>
-      {redemptions === null ? (
+      {redemptionsFailed ? (
+        <p className="mt-2 flex flex-wrap items-center gap-3 text-sm text-sub" role="alert">
+          Couldn&apos;t load redemptions.
+          <button type="button" onClick={retryRedemptions} className={SECONDARY_BUTTON}>
+            Try again
+          </button>
+        </p>
+      ) : redemptions === null ? (
         <Loader2 className="mt-3 h-4 w-4 animate-spin text-sub" aria-label="Loading redemptions" />
       ) : redemptions.length === 0 ? (
         <p className="mt-2 text-sm text-sub">Nobody has used this code yet.</p>

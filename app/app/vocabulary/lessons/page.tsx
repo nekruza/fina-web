@@ -39,6 +39,7 @@ export default function LessonsPage() {
   const { data: completedLessons } = useCompletedLessons();
   const {
     data: generatedData,
+    isLoading: generatedLoading,
     isError: generatedFailed,
     refetch: refetchGenerated,
   } = useGeneratedLessons(debouncedQuery);
@@ -85,6 +86,13 @@ export default function LessonsPage() {
           className="w-full rounded-2xl border border-line bg-surface py-3 pl-11 pr-4 text-[15px] text-ink placeholder:text-sub focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
         />
       </div>
+
+      {/* The built-in topics show at once; the learner's own AI lessons join them when they arrive. */}
+      {generatedLoading && (
+        <p role="status" className="mt-4 text-sm text-sub">
+          Loading your AI lessons…
+        </p>
+      )}
 
       {/* The built-in topics still show; only the learner's own AI lessons are missing. */}
       {generatedFailed && !generatedData && (
