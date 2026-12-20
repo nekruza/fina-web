@@ -46,6 +46,11 @@ _bmad
 _bmad-output
 .claude
 
+# codex (imported from Claude Code; tracked .agents/skills/supabase* stay tracked)
+.codex/
+.agents/skills/bmad-*/
+.agents/skills/wds-*/
+
 .superpowers.
 .worktrees/
 

@@ -63,7 +63,13 @@ it("offers a retry when the custom roleplay fails to load, instead of starting a
 });
 
 it("treats an offline (paused) load as a failed load, not a deleted roleplay", () => {
-  useQuery.mockReturnValue({ data: undefined, isPending: true, isError: false, fetchStatus: "paused", refetch: jest.fn() });
+  useQuery.mockReturnValue({
+    data: undefined,
+    isPending: true,
+    isError: false,
+    fetchStatus: "paused",
+    refetch: jest.fn(),
+  });
   render(<ConversationClient roleplayId={null} customId="custom-1" tutorId={null} />);
 
   expect(screen.getByRole("alert")).toHaveTextContent("This roleplay couldn't load");
@@ -79,7 +85,13 @@ it("says the roleplay is gone when it no longer exists", () => {
 });
 
 it("still opens a plain free conversation when no custom roleplay was asked for", () => {
-  useQuery.mockReturnValue({ data: undefined, isPending: true, isError: false, fetchStatus: "idle", refetch: jest.fn() });
+  useQuery.mockReturnValue({
+    data: undefined,
+    isPending: true,
+    isError: false,
+    fetchStatus: "idle",
+    refetch: jest.fn(),
+  });
   render(<ConversationClient roleplayId={null} customId={null} tutorId={null} />);
 
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();

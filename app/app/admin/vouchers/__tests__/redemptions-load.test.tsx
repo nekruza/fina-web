@@ -23,8 +23,7 @@ const VOUCHER: VoucherCodeRow = {
   updated_at: "2026-12-01T00:00:00.000Z",
 };
 
-const json = (body: unknown, ok = true) =>
-  Promise.resolve({ ok, json: () => Promise.resolve(body) } as Response);
+const json = (body: unknown, ok = true) => Promise.resolve({ ok, json: () => Promise.resolve(body) } as Response);
 
 it("offers a retry when a code's redemptions fail to load", async () => {
   const fetchMock = jest
