@@ -29,7 +29,15 @@ jest.mock("@/lib/hooks/useAudioVisualizer", () => ({
 		stopAnalyser: jest.fn(),
 	}),
 }))
-jest.mock("../VideoArea", () => ({ VideoArea: () => null }))
+// Flipped by the error-boundary test to make the video area crash mid-call.
+let mockVideoAreaThrows = false
+jest.mock("../VideoArea", () => ({
+	VideoArea: () => {
+		if (mockVideoAreaThrows) throw new Error("video area crashed")
+		return null
+	},
+}))
+jest.mock("@sentry/nextjs", () => ({ captureException: jest.fn() }))
 jest.mock("../TranscriptPanel", () => ({ TranscriptPanel: () => null }))
 jest.mock("../ControlBar", () => ({
 	ControlBar: ({
@@ -442,5 +450,22 @@ describe("fixing a misheard reply", () => {
 		renderCall()
 		await screen.findByText("Your turn")
 		expect(screen.queryByRole("button", { name: "Edit spoken reply" })).not.toBeInTheDocument()
+	})
+})
+
+describe("error boundaries", () => {
+	afterEach(() => {
+		mockVideoAreaThrows = false
+	})
+
+	it("keeps the call running when the video area crashes", async () => {
+		mockVideoAreaThrows = true
+		renderCall()
+
+		expect(await screen.findByText("Video couldn't load")).toBeInTheDocument()
+		// The rest of the call screen is still there, and the call wasn't torn down.
+		expect(screen.getByRole("button", { name: "End call" })).toBeInTheDocument()
+		expect(screen.getByRole("button", { name: "Get a hint" })).toBeInTheDocument()
+		expect(disconnect).not.toHaveBeenCalled()
 	})
 })

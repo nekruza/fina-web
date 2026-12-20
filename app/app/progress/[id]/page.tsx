@@ -11,6 +11,8 @@ import { ConfirmDeleteDialog } from "@/components/conversation/ConfirmDeleteDial
 import { formatDuration } from "@/components/conversation/AnalysisResults";
 import { getLanguage } from "@/lib/languages";
 import { getTutorById } from "@/lib/tutors";
+import { ErrorBoundary } from "@/components/errors/ErrorBoundary";
+import { SectionFallback } from "@/components/errors/SectionFallback";
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -95,11 +97,24 @@ export default function SavedConversationPage() {
         )}
       </header>
 
-      <CallTranscript
-        messages={conversation.messages}
-        tutorName={tutor.name}
-        corrections={conversation.analysis?.corrections ?? []}
-      />
+      {/* Keep Delete reachable even if this transcript can't be displayed. */}
+      <ErrorBoundary
+        name="progress.transcript"
+        resetKeys={[conversation.id]}
+        fallback={({ reset }) => (
+          <SectionFallback
+            title="This transcript couldn't be displayed"
+            description="It's still saved. Try again, or delete it below if it keeps failing."
+            onRetry={reset}
+          />
+        )}
+      >
+        <CallTranscript
+          messages={conversation.messages}
+          tutorName={tutor.name}
+          corrections={conversation.analysis?.corrections ?? []}
+        />
+      </ErrorBoundary>
 
       <button
         type="button"
