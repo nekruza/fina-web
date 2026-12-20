@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { toast } from "sonner";
 import { ArrowRight, BookOpen, CalendarDays, MessageSquare, Mic, Sparkles, TrendingUp } from "lucide-react";
 import { useProfile, useUpdateProfile } from "@/lib/queries/profile";
 import { LanguageLevelSwitcher } from "@/components/home/LanguageLevelSwitcher";
@@ -57,11 +58,11 @@ export function HomeClient() {
   const tutorId = isTutorId(profile?.tutorId) ? profile!.tutorId : DEFAULT_TUTOR_ID;
 
   function handleLanguageChange(id: LanguageId) {
-    updateProfile.mutate({ targetLanguage: id });
+    updateProfile.mutate({ targetLanguage: id }, { onError: () => toast.error("Couldn't change your language. Please try again.") });
   }
 
   function handleLevelChange(next: UserLevel) {
-    updateProfile.mutate({ level: next });
+    updateProfile.mutate({ level: next }, { onError: () => toast.error("Couldn't change your level. Please try again.") });
   }
 
   return (
