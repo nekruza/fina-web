@@ -82,9 +82,32 @@ it("shows a loading state", () => {
 });
 
 it("explains when the transcript can't be found", () => {
-  useSavedConversation.mockReturnValue({ data: undefined, isLoading: false, isError: true });
+  useSavedConversation.mockReturnValue({
+    data: undefined,
+    isLoading: false,
+    isError: true,
+    error: Object.assign(new Error("Failed to fetch transcript"), { status: 404 }),
+  });
   render(<SavedConversationPage />);
   expect(screen.getByRole("heading", { name: "This transcript isn't available" })).toBeInTheDocument();
+});
+
+it("offers a retry when the transcript fails to load, instead of calling it deleted", () => {
+  const refetch = jest.fn();
+  useSavedConversation.mockReturnValue({
+    data: undefined,
+    isLoading: false,
+    isError: true,
+    error: Object.assign(new Error("Failed to fetch transcript"), { status: 500 }),
+    refetch,
+  });
+  render(<SavedConversationPage />);
+
+  expect(screen.getByRole("alert")).toHaveTextContent("This transcript couldn't load");
+  expect(screen.queryByText("This transcript isn't available")).not.toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+  expect(refetch).toHaveBeenCalledTimes(1);
 });
 
 it("deletes the transcript after confirming and goes back to Progress", async () => {

@@ -25,7 +25,7 @@ const backLink =
 export default function SavedConversationPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { data: conversation, isLoading, isError } = useSavedConversation(id);
+  const { data: conversation, isLoading, isError, error, refetch } = useSavedConversation(id);
   const deleteConversation = useDeleteSavedConversation();
   const [confirmOpen, setConfirmOpen] = useState(false);
 
@@ -43,6 +43,23 @@ export default function SavedConversationPage() {
         <p role="status" className="mt-6 text-sm text-sub">
           Loading transcript…
         </p>
+      </div>
+    );
+  }
+
+  // A 404 means the transcript is gone. Anything else (offline, a server error)
+  // is a failed load, which a retry can fix, so don't tell the learner it was deleted.
+  const missing = (error as { status?: number } | null)?.status === 404;
+  if (isError && !missing) {
+    return (
+      <div className="mx-auto max-w-3xl">
+        {back}
+        <SectionFallback
+          className="mt-6"
+          title="This transcript couldn't load"
+          description="Check your connection, then try again."
+          onRetry={() => void refetch()}
+        />
       </div>
     );
   }

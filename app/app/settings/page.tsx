@@ -19,6 +19,7 @@ import { saveUserPreferences } from "@/lib/user-preferences";
 import { resetMixpanel } from "@/lib/mixpanel";
 import { ProUpgradeDialog } from "@/components/ProUpgradeDialog";
 import { ErrorBoundary } from "@/components/errors/ErrorBoundary";
+import { SectionFallback } from "@/components/errors/SectionFallback";
 import {
   Dialog,
   DialogContent,
@@ -82,7 +83,7 @@ const LEVEL_OPTIONS = USER_LEVELS.map((l) => ({ value: l.id, label: l.label }));
 export default function SettingsPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { data: profile, isLoading, refetch } = useProfile();
+  const { data: profile, isLoading, isError, refetch } = useProfile();
   const updateProfile = useUpdateProfile();
 
   const [displayName, setDisplayName] = useState("");
@@ -242,6 +243,20 @@ export default function SettingsPage() {
     } finally {
       setDeleting(false);
     }
+  }
+
+  // Checked before the spinner: once retries run out the query is no longer
+  // loading but there is still no profile, which would otherwise spin forever.
+  if (isError && !profile) {
+    return (
+      <div className="mx-auto max-w-3xl py-12">
+        <SectionFallback
+          title="Your settings couldn't load"
+          description="Check your connection, then try again."
+          onRetry={() => void refetch()}
+        />
+      </div>
+    );
   }
 
   if (isLoading || !profile) {

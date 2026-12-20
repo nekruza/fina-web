@@ -326,6 +326,36 @@ export function ConversationClient({ roleplayId, customId, tutorId: tutorParam }
     );
   }
 
+  // A custom roleplay that failed to load, or no longer exists, must not quietly
+  // become a free conversation. Only before the call: a background refetch that
+  // fails mid-call keeps its data, so it never reaches here anyway.
+  // `null` is the lookup's "no such roleplay"; a paused query means offline.
+  const customMissing = customQuery.data === null;
+  const customFailed = !customQuery.data && (customQuery.isError || customQuery.fetchStatus === "paused");
+  if (customId && phase === "setup" && (customMissing || customFailed)) {
+    const failed = customFailed;
+    return (
+      <div className="mx-auto max-w-2xl rounded-[1.75rem] border border-line bg-surface p-8" role={failed ? "alert" : undefined}>
+        <h1 className="font-display text-3xl text-ink">
+          {failed ? "This roleplay couldn't load" : "This roleplay isn't available"}
+        </h1>
+        <p className="mt-2 text-sub">
+          {failed ? "Check your connection, then try again." : "It may have been deleted. Your other roleplays are still there."}
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {failed && (
+            <button type="button" onClick={() => customQuery.refetch()} className={primaryButton}>
+              Try again
+            </button>
+          )}
+          <Link href="/app/roleplay" className={failed ? secondaryButton : primaryButton}>
+            Back to roleplays
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   if (!profile || customPending) {
     return <SetupSkeleton />;
   }
