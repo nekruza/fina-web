@@ -86,7 +86,12 @@ describe("Lessons page", () => {
   });
 
   it("says the learner's AI lessons are still loading while the built-in topics show", () => {
-    vocabulary.useGeneratedLessons.mockReturnValue({ data: undefined, isLoading: true, isError: false, refetch: jest.fn() });
+    vocabulary.useGeneratedLessons.mockReturnValue({
+      data: undefined,
+      isLoading: true,
+      isError: false,
+      refetch: jest.fn(),
+    });
     render(<LessonsPage />);
 
     expect(screen.getByRole("status")).toHaveTextContent("Loading your AI lessons…");

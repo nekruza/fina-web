@@ -76,8 +76,7 @@ export default function RoleplayPage() {
   const showLoadingStatus = isCustomLoading && (filter === "all" || filter === "custom");
   // Same scoping for a failed load: only "all" and "custom" are missing anything.
   const showCustomError = customQuery.isError && !customQuery.data && (filter === "all" || filter === "custom");
-  const showEmptyState =
-    scenarios.length === 0 && !(filter === "custom" && (isCustomLoading || showCustomError));
+  const showEmptyState = scenarios.length === 0 && !(filter === "custom" && (isCustomLoading || showCustomError));
 
   function handleTutorChange(id: TutorId) {
     const previous = optimisticTutorId;
