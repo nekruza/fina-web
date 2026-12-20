@@ -9,6 +9,7 @@ import { isLanguageId } from "@/lib/languages";
 import { FlashcardDeck } from "@/components/vocabulary/FlashcardDeck";
 import { ReviewDeck } from "@/components/vocabulary/ReviewDeck";
 import type { Lesson } from "@/lib/types/vocabulary";
+import { SectionFallback } from "@/components/errors/SectionFallback";
 
 type ViewMode = "practice" | "review";
 
@@ -17,7 +18,7 @@ export default function FavoritesPage() {
   const { data: profile } = useProfile();
   const language = isLanguageId(profile?.targetLanguage) ? profile!.targetLanguage : "english";
 
-  const { data: favorites, isLoading } = useFavorites();
+  const { data: favorites, isLoading, isError, refetch } = useFavorites();
   const { data: favoriteIds } = useFavoriteIds();
   const toggleFavorite = useToggleFavorite();
 
@@ -25,6 +26,18 @@ export default function FavoritesPage() {
 
   if (isLoading) {
     return <p className="text-sm text-sub">Loading your favorite words…</p>;
+  }
+
+  // Without this, a failed load would read as "No favorite words yet".
+  if (isError && !favorites) {
+    return (
+      <SectionFallback
+        className="mx-auto max-w-md"
+        title="Your favorite words couldn't load"
+        description="They're still saved. Try again in a moment."
+        onRetry={() => void refetch()}
+      />
+    );
   }
 
   if (!favorites || favorites.length === 0) {

@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/dialog";
 import type { Lesson } from "@/lib/types/vocabulary";
 import Link from "next/link";
+import { SectionFallback } from "@/components/errors/SectionFallback";
 
 function useDebouncedValue<T>(value: T, delayMs: number): T {
   const [debounced, setDebounced] = useState(value);
@@ -36,7 +37,11 @@ export default function LessonsPage() {
   const isSearching = debouncedQuery.trim().length >= 2;
 
   const { data: completedLessons } = useCompletedLessons();
-  const { data: generatedData } = useGeneratedLessons(debouncedQuery);
+  const {
+    data: generatedData,
+    isError: generatedFailed,
+    refetch: refetchGenerated,
+  } = useGeneratedLessons(debouncedQuery);
   const deleteLesson = useDeleteGeneratedLesson();
 
   const predefinedLessons = useMemo(
@@ -80,6 +85,16 @@ export default function LessonsPage() {
           className="w-full rounded-2xl border border-line bg-surface py-3 pl-11 pr-4 text-[15px] text-ink placeholder:text-sub focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
         />
       </div>
+
+      {/* The built-in topics still show; only the learner's own AI lessons are missing. */}
+      {generatedFailed && !generatedData && (
+        <SectionFallback
+          className="mt-6"
+          title="Your AI lessons couldn't load"
+          description="The topics below still work. Try again to bring back the lessons you generated."
+          onRetry={() => void refetchGenerated()}
+        />
+      )}
 
       {lessons.length > 0 ? (
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
