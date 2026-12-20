@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { toast } from "sonner";
 import { ArrowRight, BookOpen, CalendarDays, MessageSquare, Mic, Sparkles, TrendingUp } from "lucide-react";
 import { useProfile, useUpdateProfile } from "@/lib/queries/profile";
 import { LanguageLevelSwitcher } from "@/components/home/LanguageLevelSwitcher";
@@ -10,6 +11,7 @@ import { StreakCard } from "@/components/home/StreakCard";
 import { StudyPlanCard } from "@/components/home/StudyPlanCard";
 import { TutorWelcomeCard } from "@/components/home/TutorWelcomeCard";
 import { useFeedbackDialog } from "@/components/FeedbackProvider";
+import { ErrorBoundary } from "@/components/errors/ErrorBoundary";
 import { DEFAULT_TUTOR_ID, isTutorId } from "@/lib/tutors";
 import { isLanguageId, type LanguageId } from "@/lib/languages";
 import { isUserLevel, type UserLevel } from "@/lib/levels";
@@ -56,11 +58,11 @@ export function HomeClient() {
   const tutorId = isTutorId(profile?.tutorId) ? profile!.tutorId : DEFAULT_TUTOR_ID;
 
   function handleLanguageChange(id: LanguageId) {
-    updateProfile.mutate({ targetLanguage: id });
+    updateProfile.mutate({ targetLanguage: id }, { onError: () => toast.error("Couldn't change your language. Please try again.") });
   }
 
   function handleLevelChange(next: UserLevel) {
-    updateProfile.mutate({ level: next });
+    updateProfile.mutate({ level: next }, { onError: () => toast.error("Couldn't change your level. Please try again.") });
   }
 
   return (
@@ -103,32 +105,41 @@ export function HomeClient() {
               )}
             </>
           )}
-          <LanguageLevelSwitcher
-            language={language}
-            level={level}
-            onLanguageChange={handleLanguageChange}
-            onLevelChange={handleLevelChange}
-          />
+          {/* Language and level can also be changed in Settings, so hide it on failure. */}
+          <ErrorBoundary name="home.language-level-switcher" fallback={null}>
+            <LanguageLevelSwitcher
+              language={language}
+              level={level}
+              onLanguageChange={handleLanguageChange}
+              onLevelChange={handleLevelChange}
+            />
+          </ErrorBoundary>
         </div>
       </header>
 
-      <TutorWelcomeCard />
+      <ErrorBoundary name="home.tutor-welcome" fallback={null}>
+        <TutorWelcomeCard />
+      </ErrorBoundary>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(320px,0.65fr)]">
         <div className="min-w-0 space-y-6">
-          <StreakCard
-            currentStreak={profile?.streak.current ?? 0}
-            weeklyActivity={profile?.streak.weeklyActivity ?? EMPTY_WEEK}
-            isLoading={isLoading}
-          />
+          <ErrorBoundary name="home.streak-card">
+            <StreakCard
+              currentStreak={profile?.streak.current ?? 0}
+              weeklyActivity={profile?.streak.weeklyActivity ?? EMPTY_WEEK}
+              isLoading={isLoading}
+            />
+          </ErrorBoundary>
 
           {profile && (
-            <StudyPlanCard
-              userId={profile.id}
-              tutorId={tutorId}
-              studyPlanStartDate={profile.studyPlan.startDate}
-              completedDays={profile.studyPlan.completedDays}
-            />
+            <ErrorBoundary name="home.study-plan-card">
+              <StudyPlanCard
+                userId={profile.id}
+                tutorId={tutorId}
+                studyPlanStartDate={profile.studyPlan.startDate}
+                completedDays={profile.studyPlan.completedDays}
+              />
+            </ErrorBoundary>
           )}
         </div>
 

@@ -61,6 +61,8 @@ export function useToggleFavorite() {
   const queryClient = useQueryClient();
 
   return useMutation<void, Error, { word: VocabularyWord; favorite: boolean }, { previous?: Set<string> }>({
+    // Shown by the QueryProvider's mutation cache; the optimistic heart rolls back below.
+    meta: { errorMessage: "Couldn't update your favorite words. Please try again." },
     mutationFn: async ({ word, favorite }) => {
       const userId = await currentUserId();
       if (!userId) throw new Error("Not authenticated");
@@ -109,6 +111,7 @@ export function useDeleteGeneratedLesson() {
   const queryClient = useQueryClient();
 
   return useMutation<void, Error, string>({
+    meta: { errorMessage: "Couldn't delete that lesson. Please try again." },
     mutationFn: async (supabaseId) => {
       const userId = await currentUserId();
       if (!userId) throw new Error("Not authenticated");
@@ -124,6 +127,7 @@ export function useMarkLessonCompleted() {
   const queryClient = useQueryClient();
 
   return useMutation<void, Error, string | number>({
+    meta: { errorMessage: "Couldn't save your lesson progress." },
     mutationFn: async (lessonId) => {
       const userId = await currentUserId();
       if (!userId) throw new Error("Not authenticated");

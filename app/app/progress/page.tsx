@@ -8,6 +8,7 @@ import { useConversations } from "@/lib/queries/conversations";
 import { StreakCard } from "@/components/home/StreakCard";
 import { formatDuration } from "@/components/conversation/AnalysisResults";
 import { getLanguage } from "@/lib/languages";
+import { SectionFallback } from "@/components/errors/SectionFallback";
 
 const EMPTY_WEEK: boolean[] = [false, false, false, false, false, false, false];
 
@@ -27,7 +28,12 @@ const ctaClass =
  */
 export default function ProgressPage() {
   const { data: profile, isLoading: profileLoading } = useProfile();
-  const { data: conversationsData, isLoading: conversationsLoading } = useConversations(20);
+  const {
+    data: conversationsData,
+    isLoading: conversationsLoading,
+    isError: conversationsFailed,
+    refetch: refetchConversations,
+  } = useConversations(20);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const sessions = conversationsData?.sessions ?? [];
@@ -80,6 +86,14 @@ export default function ProgressPage() {
           <p role="status" className="mt-4 text-sm text-sub">
             Loading…
           </p>
+        ) : conversationsFailed && !conversationsData ? (
+          // Without this, a failed load would read as "No saved conversations yet".
+          <SectionFallback
+            className="mt-4"
+            title="Your conversation history couldn't load"
+            description="Your saved conversations are safe. Try again in a moment."
+            onRetry={() => void refetchConversations()}
+          />
         ) : sessions.length === 0 ? (
           <div className="mt-6 flex flex-col items-center rounded-3xl border border-line bg-surface px-6 py-12 text-center">
             <p className="text-base text-ink">No saved conversations yet</p>

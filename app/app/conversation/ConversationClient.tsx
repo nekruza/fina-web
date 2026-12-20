@@ -15,6 +15,7 @@ import {
   type TranscriptSaveStatus,
 } from "@/components/conversation/CallTranscript";
 import { ProUpgradeDialog } from "@/components/ProUpgradeDialog";
+import { ErrorBoundary } from "@/components/errors/ErrorBoundary";
 import { useProfile, useUpdateProfile } from "@/lib/queries/profile";
 import { putTranscript, useConversationUsage } from "@/lib/queries/conversations";
 import { QUERY_KEYS } from "@/lib/queries/keys";
@@ -365,22 +366,32 @@ export function ConversationClient({ roleplayId, customId, tutorId: tutorParam }
           <p className="mt-2 text-sub">{castLine(scenario, tutor)}</p>
         </header>
 
-        <AnalysisResults analysis={analysis} isLoading={analysisLoading} durationSeconds={durationSeconds} />
-        <CallTranscript
-          messages={transcript}
-          tutorName={tutor.name}
-          corrections={analysisLoading ? null : analysis?.corrections ?? []}
-          notice={
-            transcript.length > 0 && sessionId ? (
-              <TranscriptSaveNotice status={saveStatus} onKeep={handleKeepTranscript} />
-            ) : null
-          }
-        />
-        <StreakWeek
-          currentStreak={streakValue.current}
-          weeklyActivity={streakValue.weeklyActivity}
-          isLoading={streakLoading}
-        />
+        {/* Each result section fails on its own, so a bad analysis never hides the transcript. */}
+        <ErrorBoundary
+          name="conversation.analysis"
+          resetKeys={[analysis, analysisLoading]}
+        >
+          <AnalysisResults analysis={analysis} isLoading={analysisLoading} durationSeconds={durationSeconds} />
+        </ErrorBoundary>
+        <ErrorBoundary name="conversation.transcript" resetKeys={[transcript, analysis]}>
+          <CallTranscript
+            messages={transcript}
+            tutorName={tutor.name}
+            corrections={analysisLoading ? null : analysis?.corrections ?? []}
+            notice={
+              transcript.length > 0 && sessionId ? (
+                <TranscriptSaveNotice status={saveStatus} onKeep={handleKeepTranscript} />
+              ) : null
+            }
+          />
+        </ErrorBoundary>
+        <ErrorBoundary name="conversation.streak-week" fallback={null}>
+          <StreakWeek
+            currentStreak={streakValue.current}
+            weeklyActivity={streakValue.weeklyActivity}
+            isLoading={streakLoading}
+          />
+        </ErrorBoundary>
 
         <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
           <button type="button" onClick={handlePracticeAgain} className={primaryButton}>

@@ -18,6 +18,7 @@ import { isBillingPlan, type BillingPlan } from "@/lib/billing";
 import { saveUserPreferences } from "@/lib/user-preferences";
 import { resetMixpanel } from "@/lib/mixpanel";
 import { ProUpgradeDialog } from "@/components/ProUpgradeDialog";
+import { ErrorBoundary } from "@/components/errors/ErrorBoundary";
 import {
   Dialog,
   DialogContent,
@@ -373,7 +374,9 @@ export default function SettingsPage() {
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-sub">Tutor</p>
               <div className="mt-3">
-                <TutorPicker value={tutorId} onChange={setTutorId} size="sm" />
+                <ErrorBoundary name="settings.tutor-picker">
+                  <TutorPicker value={tutorId} onChange={setTutorId} size="sm" />
+                </ErrorBoundary>
               </div>
             </div>
           </div>
@@ -389,9 +392,11 @@ export default function SettingsPage() {
           </button>
         </section>
 
-        <AiPrivacySection>
-          <TranscriptSavingSetting enabled={profile.saveTranscripts} />
-        </AiPrivacySection>
+        <ErrorBoundary name="settings.ai-privacy">
+          <AiPrivacySection>
+            <TranscriptSavingSetting enabled={profile.saveTranscripts} />
+          </AiPrivacySection>
+        </ErrorBoundary>
 
         <section id="subscription" className="scroll-mt-24 rounded-2xl border border-line bg-surface p-6 sm:p-8">
           <h2 className="font-display text-xl text-ink">Subscription</h2>
@@ -437,7 +442,11 @@ export default function SettingsPage() {
               </button>
             )}
           </div>
-          {!profile.pro.isPro && <VoucherRedeemForm onRedeemed={() => void refetch()} />}
+          {!profile.pro.isPro && (
+            <ErrorBoundary name="settings.voucher-form">
+              <VoucherRedeemForm onRedeemed={() => void refetch()} />
+            </ErrorBoundary>
+          )}
         </section>
 
         <section id="account" className="scroll-mt-24 rounded-2xl border border-line bg-surface p-6 sm:p-8">

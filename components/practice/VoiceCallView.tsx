@@ -10,6 +10,8 @@ import { VideoArea } from "./VideoArea"
 import { TranscriptPanel } from "./TranscriptPanel"
 import { ControlBar } from "./ControlBar"
 import { HintOverlay } from "./HintOverlay"
+import { ErrorBoundary } from "@/components/errors/ErrorBoundary"
+import { SectionFallback } from "@/components/errors/SectionFallback"
 import { SessionTimer } from "./SessionTimer"
 import { CallStatusPill } from "./CallStatusPill"
 import { CallUnavailable } from "./CallUnavailable"
@@ -815,6 +817,16 @@ export const VoiceCallView: FC<VoiceCallViewProps> = ({
 		nativeLanguage,
 	}
 
+	// Shown in place of the transcript if it fails; toggling captions retries.
+	const transcriptFallback = (className: string) => (
+		<SectionFallback
+			tone="dark"
+			title="Transcript unavailable"
+			description="The call is still running. Turn captions off and on to retry."
+			className={className}
+		/>
+	)
+
 	// ── Startup failure or unsupported browser ──
 	if (connectionFailed || (!useRealtime && !speech.isSupported)) {
 		return (
@@ -877,24 +889,51 @@ export const VoiceCallView: FC<VoiceCallViewProps> = ({
 						/>
 					)}
 
-					<VideoArea
-						webcamStream={webcamStream}
-						isAISpeaking={convState === "ai_speaking"}
-						isUserSpeaking={convState === "listening" && speech.isListening}
-						analyserData={visualizer.analyserData}
-						caption={videoCaption}
-						tutor={tutor}
-					/>
+					{/* Panels on the call screen fail on their own: the call itself keeps running. */}
+					<ErrorBoundary
+						name="call.video-area"
+						fallback={({ reset }) => (
+							<SectionFallback
+								tone="dark"
+								title="Video couldn't load"
+								description={`You're still connected. Keep talking to ${tutor.name}.`}
+								onRetry={reset}
+								className="flex-1 min-h-0"
+							/>
+						)}
+					>
+						<VideoArea
+							webcamStream={webcamStream}
+							isAISpeaking={convState === "ai_speaking"}
+							isUserSpeaking={convState === "listening" && speech.isListening}
+							analyserData={visualizer.analyserData}
+							caption={videoCaption}
+							tutor={tutor}
+						/>
+					</ErrorBoundary>
 
 					{/* Hint overlay (positioned inside video area) */}
 					<div className="absolute bottom-24 left-0 right-0 flex justify-center pointer-events-none z-20">
 						<div className="pointer-events-auto w-full flex justify-center">
-							<HintOverlay
-								hints={hints}
-								onDismiss={dismissHints}
-								onSpeak={handleSpeakHint}
-								canSpeak={canSpeakHint}
-							/>
+							<ErrorBoundary
+								name="call.hints"
+								resetKeys={[hints]}
+								fallback={
+									<SectionFallback
+										tone="dark"
+										title="Hints couldn't load"
+										description="Ask for a hint again in a moment."
+										className="mx-4 max-w-sm"
+									/>
+								}
+							>
+								<HintOverlay
+									hints={hints}
+									onDismiss={dismissHints}
+									onSpeak={handleSpeakHint}
+									canSpeak={canSpeakHint}
+								/>
+							</ErrorBoundary>
 						</div>
 					</div>
 
@@ -950,11 +989,17 @@ export const VoiceCallView: FC<VoiceCallViewProps> = ({
 					)}
 
 					{/* Transcript bottom sheet — below md only (the side panel covers md+) */}
-					<TranscriptPanel
-						variant="sheet"
-						{...transcriptProps}
-						onClose={() => setShowCaptions(false)}
-					/>
+					<ErrorBoundary
+						name="call.transcript-sheet"
+						resetKeys={[showCaptions]}
+						fallback={showCaptions ? transcriptFallback("md:hidden shrink-0") : null}
+					>
+						<TranscriptPanel
+							variant="sheet"
+							{...transcriptProps}
+							onClose={() => setShowCaptions(false)}
+						/>
+					</ErrorBoundary>
 
 					{/* Control bar */}
 					<div className="shrink-0 flex justify-center">
@@ -1020,7 +1065,13 @@ export const VoiceCallView: FC<VoiceCallViewProps> = ({
 				</div>
 
 				{/* Transcript side panel */}
-				<TranscriptPanel {...transcriptProps} />
+				<ErrorBoundary
+					name="call.transcript-panel"
+					resetKeys={[showCaptions]}
+					fallback={showCaptions ? transcriptFallback("hidden md:block w-80 shrink-0 self-start") : null}
+				>
+					<TranscriptPanel {...transcriptProps} />
+				</ErrorBoundary>
 			</div>
 
 			{showEndModal && (

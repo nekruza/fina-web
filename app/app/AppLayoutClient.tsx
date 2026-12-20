@@ -5,6 +5,7 @@ import { QueryProvider } from "@/components/QueryProvider";
 import { AppSidebar } from "./AppSidebar";
 import { Toaster } from "@/components/ui/sonner";
 import { FeedbackProvider } from "@/components/FeedbackProvider";
+import { UnhandledErrorNotifier } from "@/components/errors/UnhandledErrorNotifier";
 import { identify } from "@/lib/mixpanel";
 
 interface AppLayoutClientProps {
@@ -35,6 +36,7 @@ export function AppLayoutClient({ children, userId, userEmail, avatarUrl }: AppL
           <div className="mx-auto w-full max-w-[1440px] px-5 pb-28 pt-6 sm:px-8 sm:pt-8 md:px-10 md:pb-10 lg:px-12 lg:pt-10">{children}</div>
         </main>
         <Toaster position="top-right" />
+        <UnhandledErrorNotifier />
         {/* Hidden audio element for Inworld Realtime agent voice playback */}
         <audio id="inworld-agent-audio" autoPlay playsInline style={{ display: "none" }} />
       </FeedbackProvider>
