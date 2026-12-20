@@ -54,7 +54,7 @@ export function usePronunciation(language: LanguageId): UsePronunciationResult {
         window.speechSynthesis.speak(utterance);
       });
     },
-    [language]
+    [language],
   );
 
   const play = useCallback(
@@ -103,7 +103,7 @@ export function usePronunciation(language: LanguageId): UsePronunciationResult {
         await speakFallback(text, key);
       }
     },
-    [language, stopCurrent, speakFallback]
+    [language, stopCurrent, speakFallback],
   );
 
   // On unmount: stop any playing audio/speech and release every cached blob

@@ -67,8 +67,20 @@ describe("buildProfileSummary", () => {
         weeklyActivity: [true, false, false, false, false, false, true],
       },
       studyPlan: { startDate: "2026-09-01T00:00:00.000Z", completedDays: [1, 2] },
-      stats: { conversationsCompleted: 5, avgOverallScore: 80, lessonsCompleted: 3, favoriteWords: 7, generatedLessons: 2 },
-      pro: { isPro: true, status: "active", currentPeriodEnd: "2026-10-01T00:00:00.000Z", hasCustomer: true, hasSubscription: true },
+      stats: {
+        conversationsCompleted: 5,
+        avgOverallScore: 80,
+        lessonsCompleted: 3,
+        favoriteWords: 7,
+        generatedLessons: 2,
+      },
+      pro: {
+        isPro: true,
+        status: "active",
+        currentPeriodEnd: "2026-10-01T00:00:00.000Z",
+        hasCustomer: true,
+        hasSubscription: true,
+      },
       usage: { freeConversationsRemaining: 999, freeGenerationsRemaining: 999 },
       createdAt: "2026-08-01T00:00:00.000Z",
     });
@@ -82,7 +94,7 @@ describe("buildProfileSummary", () => {
 
   it("marks voucher-granted Pro as having no Stripe subscription", () => {
     const summary = buildProfileSummary(
-      baseInput({ row: { ...ROW, stripe_subscription_id: null, pro_current_period_end: "2027-09-13T00:00:00.000Z" } })
+      baseInput({ row: { ...ROW, stripe_subscription_id: null, pro_current_period_end: "2027-09-13T00:00:00.000Z" } }),
     );
     expect(summary.pro).toMatchObject({ isPro: true, hasCustomer: true, hasSubscription: false });
   });
@@ -94,7 +106,10 @@ describe("buildProfileSummary", () => {
 
     it("falls back to user_metadata.full_name when the row has none", () => {
       const summary = buildProfileSummary(
-        baseInput({ row: { ...ROW, display_name: null }, user: { id: "u1", email: "jane@example.com", user_metadata: { full_name: "Full Name" } } })
+        baseInput({
+          row: { ...ROW, display_name: null },
+          user: { id: "u1", email: "jane@example.com", user_metadata: { full_name: "Full Name" } },
+        }),
       );
       expect(summary.displayName).toBe("Full Name");
     });
@@ -111,7 +126,15 @@ describe("buildProfileSummary", () => {
   });
 
   describe("defaults for a brand-new profile (row is null)", () => {
-    const summary = buildProfileSummary(baseInput({ row: null, conversations: { completed: 0, avgOverallScore: null, total: 0 }, lessonsCompleted: 0, favoriteWords: 0, generatedLessons: 0 }));
+    const summary = buildProfileSummary(
+      baseInput({
+        row: null,
+        conversations: { completed: 0, avgOverallScore: null, total: 0 },
+        lessonsCompleted: 0,
+        favoriteWords: 0,
+        generatedLessons: 0,
+      }),
+    );
 
     it("defaults nativeLanguage to russian", () => expect(summary.nativeLanguage).toBe("russian"));
     it("defaults tutorId to luna", () => expect(summary.tutorId).toBe("luna"));
@@ -119,9 +142,20 @@ describe("buildProfileSummary", () => {
     it("defaults level to beginner", () => expect(summary.level).toBe("beginner"));
     it("defaults dailyGoalMinutes to 10", () => expect(summary.dailyGoalMinutes).toBe(10));
     it("is not onboarded", () => expect(summary.onboarded).toBe(false));
-    it("is not pro and has no customer", () => expect(summary.pro).toEqual({ isPro: false, status: null, currentPeriodEnd: null, hasCustomer: false, hasSubscription: false }));
+    it("is not pro and has no customer", () =>
+      expect(summary.pro).toEqual({
+        isPro: false,
+        status: null,
+        currentPeriodEnd: null,
+        hasCustomer: false,
+        hasSubscription: false,
+      }));
     it("streak/study plan default to empty", () => {
-      expect(summary.streak).toEqual({ current: 0, lastConversationDate: null, weeklyActivity: [false, false, false, false, false, false, false] });
+      expect(summary.streak).toEqual({
+        current: 0,
+        lastConversationDate: null,
+        weeklyActivity: [false, false, false, false, false, false, false],
+      });
       expect(summary.studyPlan).toEqual({ startDate: null, completedDays: [] });
     });
     it("falls back createdAt to now", () => expect(summary.createdAt).toBe(NOW.toISOString()));
@@ -129,7 +163,9 @@ describe("buildProfileSummary", () => {
 
   describe("onboarded", () => {
     it("is true when target_language is set, even without ai consent", () => {
-      const summary = buildProfileSummary(baseInput({ row: { ...ROW, target_language: "spanish", ai_consent_at: null } }));
+      const summary = buildProfileSummary(
+        baseInput({ row: { ...ROW, target_language: "spanish", ai_consent_at: null } }),
+      );
       expect(summary.onboarded).toBe(true);
     });
 
@@ -152,14 +188,22 @@ describe("buildProfileSummary", () => {
 
     it("computes remaining free conversations/generations for a free user", () => {
       const summary = buildProfileSummary(
-        baseInput({ row: { ...ROW, pro_status: null }, conversations: { completed: 1, avgOverallScore: 80, total: 1 }, generationEvents: 1 })
+        baseInput({
+          row: { ...ROW, pro_status: null },
+          conversations: { completed: 1, avgOverallScore: 80, total: 1 },
+          generationEvents: 1,
+        }),
       );
       expect(summary.usage).toEqual({ freeConversationsRemaining: 2, freeGenerationsRemaining: 2 });
     });
 
     it("floors remaining usage at zero once the free limit is exceeded", () => {
       const summary = buildProfileSummary(
-        baseInput({ row: { ...ROW, pro_status: null }, conversations: { completed: 5, avgOverallScore: 80, total: 5 }, generationEvents: 9 })
+        baseInput({
+          row: { ...ROW, pro_status: null },
+          conversations: { completed: 5, avgOverallScore: 80, total: 5 },
+          generationEvents: 9,
+        }),
       );
       expect(summary.usage).toEqual({ freeConversationsRemaining: 0, freeGenerationsRemaining: 0 });
     });
@@ -168,7 +212,7 @@ describe("buildProfileSummary", () => {
   describe("free generations count events, not surviving lessons", () => {
     it("keeps the allowance used up after the learner deletes their generated lessons", () => {
       const summary = buildProfileSummary(
-        baseInput({ row: { ...ROW, pro_status: null }, generatedLessons: 0, generationEvents: 3 })
+        baseInput({ row: { ...ROW, pro_status: null }, generatedLessons: 0, generationEvents: 3 }),
       );
       expect(summary.usage.freeGenerationsRemaining).toBe(0);
       expect(summary.stats.generatedLessons).toBe(0);
@@ -176,7 +220,7 @@ describe("buildProfileSummary", () => {
 
     it("does not count lessons that exist without a recorded event", () => {
       const summary = buildProfileSummary(
-        baseInput({ row: { ...ROW, pro_status: null }, generatedLessons: 5, generationEvents: 1 })
+        baseInput({ row: { ...ROW, pro_status: null }, generatedLessons: 5, generationEvents: 1 }),
       );
       expect(summary.usage.freeGenerationsRemaining).toBe(2);
       expect(summary.stats.generatedLessons).toBe(5);

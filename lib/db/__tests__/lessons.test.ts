@@ -29,9 +29,9 @@ describe("saveLessonProgress", () => {
 
   it("throws on error", async () => {
     const mock = createSupabaseMock({ tables: { lesson_progress: { data: null, error: { message: "boom" } } } });
-    await expect(
-      saveLessonProgress(mock as never, "u1", { lessonId: "x", currentWordIndex: 0 })
-    ).rejects.toMatchObject({ message: "boom" });
+    await expect(saveLessonProgress(mock as never, "u1", { lessonId: "x", currentWordIndex: 0 })).rejects.toMatchObject(
+      { message: "boom" },
+    );
   });
 });
 
@@ -72,7 +72,9 @@ describe("loadLessonProgress", () => {
   });
 
   it("returns null on PGRST116", async () => {
-    const mock = createSupabaseMock({ tables: { lesson_progress: { data: null, error: { code: "PGRST116", message: "no rows" } } } });
+    const mock = createSupabaseMock({
+      tables: { lesson_progress: { data: null, error: { code: "PGRST116", message: "no rows" } } },
+    });
     expect(await loadLessonProgress(mock as never, "u1", 1)).toBeNull();
   });
 

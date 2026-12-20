@@ -18,7 +18,7 @@ function renderMutation(meta?: Record<string, unknown>) {
           throw new Error("network down");
         },
       }),
-    { wrapper: QueryProvider }
+    { wrapper: QueryProvider },
   );
 }
 

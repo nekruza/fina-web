@@ -26,7 +26,9 @@ export default function VocabularyHomePage() {
           </div>
           <div className="flex flex-1 flex-col justify-center p-5 sm:p-7">
             <p className="font-display text-xl text-ink">Words by Topic</p>
-            <p className="mt-1 max-w-sm text-sm leading-relaxed text-sub">Learn new words and their meanings through interactive lessons.</p>
+            <p className="mt-1 max-w-sm text-sm leading-relaxed text-sub">
+              Learn new words and their meanings through interactive lessons.
+            </p>
           </div>
         </Link>
 

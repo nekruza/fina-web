@@ -7,7 +7,7 @@ describe("computeStreakUpdate", () => {
     const { state, changed } = computeStreakUpdate(
       { currentStreak: 0, lastConversationDate: null, weeklyActivity: week() },
       "2026-09-13",
-      0
+      0,
     );
     expect(changed).toBe(true);
     expect(state).toEqual({ currentStreak: 1, lastConversationDate: "2026-09-13", weeklyActivity: week(0) });
@@ -22,7 +22,7 @@ describe("computeStreakUpdate", () => {
     const { state } = computeStreakUpdate(
       { currentStreak: 4, lastConversationDate: "2026-09-12", weeklyActivity: week(6) },
       "2026-09-13",
-      0
+      0,
     );
     expect(state.currentStreak).toBe(5);
     expect(state.weeklyActivity).toEqual(week(0, 6));
@@ -32,7 +32,7 @@ describe("computeStreakUpdate", () => {
     const { state } = computeStreakUpdate(
       { currentStreak: 9, lastConversationDate: "2026-09-10", weeklyActivity: week(1, 2, 3) },
       "2026-09-13",
-      0
+      0,
     );
     expect(state.currentStreak).toBe(1);
     expect(state.weeklyActivity).toEqual(week(0));
@@ -40,8 +40,11 @@ describe("computeStreakUpdate", () => {
 
   it("handles month boundaries", () => {
     expect(
-      computeStreakUpdate({ currentStreak: 2, lastConversationDate: "2026-08-31", weeklyActivity: week() }, "2026-09-01", 2).state
-        .currentStreak
+      computeStreakUpdate(
+        { currentStreak: 2, lastConversationDate: "2026-08-31", weeklyActivity: week() },
+        "2026-09-01",
+        2,
+      ).state.currentStreak,
     ).toBe(3);
   });
 });

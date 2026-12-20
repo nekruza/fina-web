@@ -300,198 +300,206 @@ export default function SettingsPage() {
         </aside>
 
         <div className="flex min-w-0 flex-col gap-6">
-        <section id="profile" className="scroll-mt-24 rounded-2xl border border-line bg-surface p-6 sm:p-8">
-          <h2 className="font-display text-xl text-ink">Profile</h2>
-          <div className="mt-5 space-y-4">
-            <div>
-              <label htmlFor="settings-name" className="text-[11px] font-semibold uppercase tracking-[0.1em] text-sub">
-                Display name
-              </label>
-              <input
-                id="settings-name"
-                name="displayName"
-                type="text"
-                value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
-                maxLength={100}
-                autoComplete="name"
-                aria-invalid={!displayNameValid}
-                className="mt-2 w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-sub focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
+          <section id="profile" className="scroll-mt-24 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+            <h2 className="font-display text-xl text-ink">Profile</h2>
+            <div className="mt-5 space-y-4">
+              <div>
+                <label
+                  htmlFor="settings-name"
+                  className="text-[11px] font-semibold uppercase tracking-[0.1em] text-sub"
+                >
+                  Display name
+                </label>
+                <input
+                  id="settings-name"
+                  name="displayName"
+                  type="text"
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  maxLength={100}
+                  autoComplete="name"
+                  aria-invalid={!displayNameValid}
+                  className="mt-2 w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-sub focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
+                />
+                {!displayNameValid && (
+                  <p role="alert" className="mt-1.5 text-xs text-hot">
+                    Display name is required.
+                  </p>
+                )}
+              </div>
+              <div>
+                <label
+                  htmlFor="settings-email"
+                  className="text-[11px] font-semibold uppercase tracking-[0.1em] text-sub"
+                >
+                  Email
+                </label>
+                <input
+                  id="settings-email"
+                  name="email"
+                  type="email"
+                  value={profile.email}
+                  readOnly
+                  autoComplete="email"
+                  className="mt-2 w-full cursor-not-allowed rounded-xl border border-line bg-cream px-4 py-3 text-sm text-sub"
+                />
+              </div>
+            </div>
+          </section>
+
+          <section id="learning" className="scroll-mt-24 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+            <h2 className="font-display text-xl text-ink">Learning</h2>
+            <div className="mt-5 space-y-5">
+              <SelectField
+                id="settings-target-language"
+                label="Target language"
+                value={targetLanguage}
+                onChange={(v) => setTargetLanguage(v as LanguageId)}
+                options={LANGUAGE_OPTIONS}
               />
-              {!displayNameValid && (
-                <p role="alert" className="mt-1.5 text-xs text-hot">
-                  Display name is required.
+              <SelectField
+                id="settings-level"
+                label="Level"
+                value={level}
+                onChange={(v) => setLevel(v as UserLevel)}
+                options={LEVEL_OPTIONS}
+              />
+              <SelectField
+                id="settings-native-language"
+                label="Translation language"
+                value={nativeLanguage}
+                onChange={(v) => setNativeLanguage(v as LanguageId)}
+                options={LANGUAGE_OPTIONS}
+              />
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-sub">Daily goal</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {DAILY_GOALS.map((minutes) => {
+                    const selected = dailyGoalMinutes === minutes;
+                    return (
+                      <button
+                        key={minutes}
+                        type="button"
+                        onClick={() => setDailyGoalMinutes(minutes)}
+                        aria-pressed={selected}
+                        className={`rounded-full border px-4 py-2 text-[13px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand ${
+                          selected
+                            ? "border-ink bg-ink text-cream"
+                            : "border-line bg-surface text-sub hover:border-sub/40"
+                        }`}
+                      >
+                        {minutes} min
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-sub">Tutor</p>
+                <div className="mt-3">
+                  <ErrorBoundary name="settings.tutor-picker">
+                    <TutorPicker value={tutorId} onChange={setTutorId} size="sm" />
+                  </ErrorBoundary>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleSave}
+              disabled={!displayNameValid || saving}
+              className="mt-7 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-accent-brand px-6 text-sm font-semibold text-cream transition hover:bg-accent-brand/90 disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
+            >
+              {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
+              {saving ? "Saving…" : "Save changes"}
+            </button>
+          </section>
+
+          <ErrorBoundary name="settings.ai-privacy">
+            <AiPrivacySection>
+              <TranscriptSavingSetting enabled={profile.saveTranscripts} />
+            </AiPrivacySection>
+          </ErrorBoundary>
+
+          <section id="subscription" className="scroll-mt-24 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+            <h2 className="font-display text-xl text-ink">Subscription</h2>
+            <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              {profile.pro.isPro ? (
+                <p className="text-sm text-ink">
+                  <span className="font-semibold">Fina Pro</span> ·{" "}
+                  {!profile.pro.currentPeriodEnd
+                    ? "active"
+                    : profile.pro.hasSubscription
+                      ? `renews ${formatDate(profile.pro.currentPeriodEnd)}`
+                      : `free until ${formatDate(profile.pro.currentPeriodEnd)}`}
+                </p>
+              ) : (
+                <p className="text-sm text-ink">
+                  Free plan — {profile.usage.freeConversationsRemaining} free conversations and{" "}
+                  {profile.usage.freeGenerationsRemaining} free word generations left
                 </p>
               )}
+
+              {/* Pro from a voucher has no Stripe subscription, so nothing to manage. */}
+              {profile.pro.isPro && profile.pro.hasSubscription && (
+                <button
+                  type="button"
+                  onClick={handleManageSubscription}
+                  disabled={openingPortal}
+                  className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-line bg-surface px-5 text-sm font-semibold text-ink transition hover:border-sub/40 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
+                >
+                  {openingPortal && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
+                  Manage subscription
+                </button>
+              )}
+              {!profile.pro.isPro && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUpgradePlan("yearly");
+                    setShowUpgrade(true);
+                  }}
+                  className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-ink px-5 text-sm font-semibold text-cream transition hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
+                >
+                  Upgrade to Pro
+                </button>
+              )}
             </div>
-            <div>
-              <label htmlFor="settings-email" className="text-[11px] font-semibold uppercase tracking-[0.1em] text-sub">
-                Email
-              </label>
-              <input
-                id="settings-email"
-                name="email"
-                type="email"
-                value={profile.email}
-                readOnly
-                autoComplete="email"
-                className="mt-2 w-full cursor-not-allowed rounded-xl border border-line bg-cream px-4 py-3 text-sm text-sub"
-              />
-            </div>
-          </div>
-        </section>
-
-        <section id="learning" className="scroll-mt-24 rounded-2xl border border-line bg-surface p-6 sm:p-8">
-          <h2 className="font-display text-xl text-ink">Learning</h2>
-          <div className="mt-5 space-y-5">
-            <SelectField
-              id="settings-target-language"
-              label="Target language"
-              value={targetLanguage}
-              onChange={(v) => setTargetLanguage(v as LanguageId)}
-              options={LANGUAGE_OPTIONS}
-            />
-            <SelectField
-              id="settings-level"
-              label="Level"
-              value={level}
-              onChange={(v) => setLevel(v as UserLevel)}
-              options={LEVEL_OPTIONS}
-            />
-            <SelectField
-              id="settings-native-language"
-              label="Translation language"
-              value={nativeLanguage}
-              onChange={(v) => setNativeLanguage(v as LanguageId)}
-              options={LANGUAGE_OPTIONS}
-            />
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-sub">Daily goal</p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {DAILY_GOALS.map((minutes) => {
-                  const selected = dailyGoalMinutes === minutes;
-                  return (
-                    <button
-                      key={minutes}
-                      type="button"
-                      onClick={() => setDailyGoalMinutes(minutes)}
-                      aria-pressed={selected}
-                      className={`rounded-full border px-4 py-2 text-[13px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand ${
-                        selected ? "border-ink bg-ink text-cream" : "border-line bg-surface text-sub hover:border-sub/40"
-                      }`}
-                    >
-                      {minutes} min
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-sub">Tutor</p>
-              <div className="mt-3">
-                <ErrorBoundary name="settings.tutor-picker">
-                  <TutorPicker value={tutorId} onChange={setTutorId} size="sm" />
-                </ErrorBoundary>
-              </div>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleSave}
-            disabled={!displayNameValid || saving}
-            className="mt-7 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-accent-brand px-6 text-sm font-semibold text-cream transition hover:bg-accent-brand/90 disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
-          >
-            {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
-            {saving ? "Saving…" : "Save changes"}
-          </button>
-        </section>
-
-        <ErrorBoundary name="settings.ai-privacy">
-          <AiPrivacySection>
-            <TranscriptSavingSetting enabled={profile.saveTranscripts} />
-          </AiPrivacySection>
-        </ErrorBoundary>
-
-        <section id="subscription" className="scroll-mt-24 rounded-2xl border border-line bg-surface p-6 sm:p-8">
-          <h2 className="font-display text-xl text-ink">Subscription</h2>
-          <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            {profile.pro.isPro ? (
-              <p className="text-sm text-ink">
-                <span className="font-semibold">Fina Pro</span> ·{" "}
-                {!profile.pro.currentPeriodEnd
-                  ? "active"
-                  : profile.pro.hasSubscription
-                    ? `renews ${formatDate(profile.pro.currentPeriodEnd)}`
-                    : `free until ${formatDate(profile.pro.currentPeriodEnd)}`}
-              </p>
-            ) : (
-              <p className="text-sm text-ink">
-                Free plan — {profile.usage.freeConversationsRemaining} free conversations and{" "}
-                {profile.usage.freeGenerationsRemaining} free word generations left
-              </p>
-            )}
-
-            {/* Pro from a voucher has no Stripe subscription, so nothing to manage. */}
-            {profile.pro.isPro && profile.pro.hasSubscription && (
-              <button
-                type="button"
-                onClick={handleManageSubscription}
-                disabled={openingPortal}
-                className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-line bg-surface px-5 text-sm font-semibold text-ink transition hover:border-sub/40 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
-              >
-                {openingPortal && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
-                Manage subscription
-              </button>
-            )}
             {!profile.pro.isPro && (
+              <ErrorBoundary name="settings.voucher-form">
+                <VoucherRedeemForm onRedeemed={() => void refetch()} />
+              </ErrorBoundary>
+            )}
+          </section>
+
+          <section id="account" className="scroll-mt-24 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+            <h2 className="font-display text-xl text-ink">Account</h2>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                onClick={() => {
-                  setUpgradePlan("yearly");
-                  setShowUpgrade(true);
-                }}
-                className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-ink px-5 text-sm font-semibold text-cream transition hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
+                onClick={handleSignOut}
+                className="rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-sub/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
               >
-                Upgrade to Pro
+                Sign out
               </button>
-            )}
-          </div>
-          {!profile.pro.isPro && (
-            <ErrorBoundary name="settings.voucher-form">
-              <VoucherRedeemForm onRedeemed={() => void refetch()} />
-            </ErrorBoundary>
-          )}
-        </section>
-
-        <section id="account" className="scroll-mt-24 rounded-2xl border border-line bg-surface p-6 sm:p-8">
-          <h2 className="font-display text-xl text-ink">Account</h2>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-sub/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
-            >
-              Sign out
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowDeleteDialog(true)}
-              className="rounded-full border border-hot/30 bg-surface px-5 py-2.5 text-sm font-semibold text-hot transition hover:bg-hot/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hot"
-            >
-              Delete account
-            </button>
-          </div>
-          <p className="mt-6 text-xs text-sub">
-            <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
-              Privacy
-            </Link>
-            <span className="mx-2">·</span>
-            <Link href="/terms" className="underline underline-offset-2 hover:text-ink">
-              Terms
-            </Link>
-          </p>
-        </section>
+              <button
+                type="button"
+                onClick={() => setShowDeleteDialog(true)}
+                className="rounded-full border border-hot/30 bg-surface px-5 py-2.5 text-sm font-semibold text-hot transition hover:bg-hot/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hot"
+              >
+                Delete account
+              </button>
+            </div>
+            <p className="mt-6 text-xs text-sub">
+              <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
+                Privacy
+              </Link>
+              <span className="mx-2">·</span>
+              <Link href="/terms" className="underline underline-offset-2 hover:text-ink">
+                Terms
+              </Link>
+            </p>
+          </section>
         </div>
       </div>
 
@@ -513,8 +521,8 @@ export default function SettingsPage() {
           <DialogHeader>
             <DialogTitle className="font-display text-xl font-normal text-ink">Delete your account?</DialogTitle>
             <DialogDescription className="text-sm text-sub">
-              This permanently deletes your account and everything in it, including conversations, vocabulary, and progress.
-              This cannot be undone. Type {DELETE_CONFIRM_WORD} to confirm.
+              This permanently deletes your account and everything in it, including conversations, vocabulary, and
+              progress. This cannot be undone. Type {DELETE_CONFIRM_WORD} to confirm.
             </DialogDescription>
           </DialogHeader>
           <div>

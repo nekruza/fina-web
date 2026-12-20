@@ -43,7 +43,10 @@ beforeEach(() => {
 
 describe("useConversations", () => {
   it("fetches from /api/conversations with no query string by default", async () => {
-    (global.fetch as jest.Mock).mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({ sessions: [SESSION] }) });
+    (global.fetch as jest.Mock).mockResolvedValueOnce({
+      ok: true,
+      json: () => Promise.resolve({ sessions: [SESSION] }),
+    });
 
     const { result } = renderHook(() => useConversations(), { wrapper: createWrapper() });
 
@@ -62,7 +65,11 @@ describe("useConversations", () => {
   });
 
   it("throws on a non-ok response", async () => {
-    (global.fetch as jest.Mock).mockResolvedValueOnce({ ok: false, status: 401, json: () => Promise.resolve({ error: "Unauthorized" }) });
+    (global.fetch as jest.Mock).mockResolvedValueOnce({
+      ok: false,
+      status: 401,
+      json: () => Promise.resolve({ error: "Unauthorized" }),
+    });
 
     const { result } = renderHook(() => useConversations(), { wrapper: createWrapper() });
 
@@ -83,7 +90,11 @@ describe("useConversationUsage", () => {
   });
 
   it("throws on a non-ok response", async () => {
-    (global.fetch as jest.Mock).mockResolvedValueOnce({ ok: false, status: 401, json: () => Promise.resolve({ error: "Unauthorized" }) });
+    (global.fetch as jest.Mock).mockResolvedValueOnce({
+      ok: false,
+      status: 401,
+      json: () => Promise.resolve({ error: "Unauthorized" }),
+    });
 
     const { result } = renderHook(() => useConversationUsage(), { wrapper: createWrapper() });
 

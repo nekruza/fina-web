@@ -11,9 +11,7 @@ import { test, expect } from "../support/test";
  */
 
 test.describe("sign in", () => {
-  test("Google sign-in round-trips through the callback and lands on the requested page", async ({
-    page,
-  }) => {
+  test("Google sign-in round-trips through the callback and lands on the requested page", async ({ page }) => {
     await page.goto("/login?next=/app/progress");
     await page.getByRole("button", { name: "Continue with Google" }).click();
 
@@ -38,7 +36,7 @@ test.describe("sign in", () => {
         status: 400,
         contentType: "application/json",
         body: JSON.stringify({ error: "invalid_grant", error_description: "Invalid login credentials" }),
-      })
+      }),
     );
     await page.goto("/login");
 
@@ -64,16 +62,12 @@ test.describe("sign in", () => {
 });
 
 test.describe("account recovery and signup", () => {
-  test("forgot password sends a reset link and confirms without revealing the account", async ({
-    page,
-  }) => {
+  test("forgot password sends a reset link and confirms without revealing the account", async ({ page }) => {
     await page.goto("/login");
     await page.getByRole("link", { name: "Forgot password?" }).click();
     await expect(page.getByRole("heading", { name: "Reset password" })).toBeVisible();
 
-    const recover = page.waitForRequest(
-      (req) => req.url().includes("/auth/v1/recover") && req.method() === "POST"
-    );
+    const recover = page.waitForRequest((req) => req.url().includes("/auth/v1/recover") && req.method() === "POST");
     await page.getByLabel("Email").fill("someone@example.com");
     await page.getByRole("button", { name: "Send Reset Link" }).click();
 
@@ -98,7 +92,7 @@ test.describe("account recovery and signup", () => {
           user_metadata: {},
           identities: [],
         }),
-      })
+      }),
     );
     await page.goto("/signup?next=/onboarding/complete");
 
@@ -106,17 +100,13 @@ test.describe("account recovery and signup", () => {
     await page.getByLabel("Password").fill("a-long-enough-password");
     await page.getByRole("button", { name: "Create account" }).click();
 
-    await expect(
-      page.getByRole("heading", { name: "Check your email to confirm your account." })
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Check your email to confirm your account." })).toBeVisible();
     await expect(page.getByText("new@example.com")).toBeVisible();
   });
 });
 
 test.describe("public pages", () => {
-  test("privacy policy and terms are readable while signed out and link to each other", async ({
-    page,
-  }) => {
+  test("privacy policy and terms are readable while signed out and link to each other", async ({ page }) => {
     await page.goto("/terms");
     await expect(page).toHaveURL(/\/terms$/);
     await expect(page.getByRole("heading", { name: "Terms of Service", level: 1 })).toBeVisible();

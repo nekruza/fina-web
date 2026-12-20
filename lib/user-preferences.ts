@@ -42,9 +42,7 @@ function readRaw(userId: string | null | undefined): Partial<UserPreferences> {
     const raw = window.localStorage.getItem(keyFor(userId));
     if (!raw) return {};
     const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
-      ? (parsed as Partial<UserPreferences>)
-      : {};
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Partial<UserPreferences>) : {};
   } catch {
     return {};
   }

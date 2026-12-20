@@ -1,5 +1,10 @@
 import type { NextRequest } from "next/server";
-import { createSupabaseMock, writePayload, type SupabaseMock, type SupabaseMockConfig } from "@/test-utils/supabase-mock";
+import {
+  createSupabaseMock,
+  writePayload,
+  type SupabaseMock,
+  type SupabaseMockConfig,
+} from "@/test-utils/supabase-mock";
 
 jest.mock("@/lib/supabase/server", () => ({ createClient: jest.fn() }));
 jest.mock("@/lib/supabase/admin", () => ({ createAdminClient: jest.fn() }));

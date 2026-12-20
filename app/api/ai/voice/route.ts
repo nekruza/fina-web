@@ -141,9 +141,7 @@ export async function POST(req: Request) {
           maxTokens: 300,
           temperature: 0.7,
         })) {
-          controller.enqueue(
-            encoder.encode(`data: ${JSON.stringify({ text: chunk })}\n\n`)
-          );
+          controller.enqueue(encoder.encode(`data: ${JSON.stringify({ text: chunk })}\n\n`));
         }
 
         controller.enqueue(encoder.encode("data: [DONE]\n\n"));
@@ -152,9 +150,7 @@ export async function POST(req: Request) {
         // Provider error text can carry request details, so it stays in the
         // server log and the client gets a generic message.
         console.error("[ai/voice] stream error:", err);
-        controller.enqueue(
-          encoder.encode(`data: ${JSON.stringify({ error: "AI service error" })}\n\n`)
-        );
+        controller.enqueue(encoder.encode(`data: ${JSON.stringify({ error: "AI service error" })}\n\n`));
         controller.close();
       }
     },

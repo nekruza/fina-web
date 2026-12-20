@@ -29,7 +29,7 @@ function renderWithCaption(text = "Where did you go last weekend?") {
       analyserData={new Uint8Array(0)}
       caption={{ text, role: "assistant" }}
       tutor={getTutorById("luna")}
-    />
+    />,
   );
 }
 

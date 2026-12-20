@@ -34,7 +34,14 @@ const FILTERS: { id: RoleplayFilter; label: string }[] = [
 ];
 
 function isRoleplayFilter(value: string | null): value is RoleplayFilter {
-  return value === "all" || value === "custom" || value === "life" || value === "food" || value === "travel" || value === "work";
+  return (
+    value === "all" ||
+    value === "custom" ||
+    value === "life" ||
+    value === "food" ||
+    value === "travel" ||
+    value === "work"
+  );
 }
 
 export default function RoleplayPage() {
@@ -58,10 +65,7 @@ export default function RoleplayPage() {
   const customScenarios = useMemo(() => (customQuery.data ?? []).map(customToScenario), [customQuery.data]);
   const customIds = useMemo(() => new Set(customScenarios.map((s) => s.id)), [customScenarios]);
 
-  const scenarios = useMemo(
-    () => filterScenarios(filter, roleplays, customScenarios),
-    [filter, customScenarios]
-  );
+  const scenarios = useMemo(() => filterScenarios(filter, roleplays, customScenarios), [filter, customScenarios]);
   const customCount = scenarios.filter((s) => customIds.has(s.id)).length;
 
   // Predefined scenarios never depend on the custom-roleplays query, so they render immediately
@@ -104,7 +108,9 @@ export default function RoleplayPage() {
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-brand">Practice in context</p>
           <h1 className="mt-2 font-display text-3xl leading-tight text-ink sm:text-4xl">Roleplay</h1>
-          <p className="mt-2 max-w-[55ch] text-sm leading-relaxed text-sub">Pick a situation, then build confidence by speaking it through.</p>
+          <p className="mt-2 max-w-[55ch] text-sm leading-relaxed text-sub">
+            Pick a situation, then build confidence by speaking it through.
+          </p>
         </div>
 
         <Link
@@ -116,10 +122,15 @@ export default function RoleplayPage() {
         </Link>
       </header>
 
-      <section className="mt-8 rounded-[1.75rem] border border-line bg-surface p-5 sm:p-7" aria-labelledby="tutor-heading">
+      <section
+        className="mt-8 rounded-[1.75rem] border border-line bg-surface p-5 sm:p-7"
+        aria-labelledby="tutor-heading"
+      >
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xs">
-            <h2 id="tutor-heading" className="font-display text-xl text-ink">Choose your tutor</h2>
+            <h2 id="tutor-heading" className="font-display text-xl text-ink">
+              Choose your tutor
+            </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-sub">Your tutor stays with you across every scenario.</p>
           </div>
           <TutorPicker value={tutorId} onChange={handleTutorChange} />

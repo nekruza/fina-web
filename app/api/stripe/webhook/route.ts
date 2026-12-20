@@ -24,13 +24,9 @@ class WebhookHandlingError extends Error {}
 async function updateProfileForSubscription(
   admin: SupabaseClient,
   sub: Stripe.Subscription,
-  fields: Record<string, unknown>
+  fields: Record<string, unknown>,
 ): Promise<void> {
-  const { data, error } = await admin
-    .from("profiles")
-    .update(fields)
-    .eq("stripe_subscription_id", sub.id)
-    .select("id");
+  const { data, error } = await admin.from("profiles").update(fields).eq("stripe_subscription_id", sub.id).select("id");
 
   if (error) {
     console.error("[stripe/webhook] profiles update (by subscription id) error:", error);
@@ -62,7 +58,7 @@ async function updateProfileForSubscription(
  * Fetching current state makes delivery order irrelevant.
  */
 async function currentSubscriptionFields(
-  sub: Stripe.Subscription
+  sub: Stripe.Subscription,
 ): Promise<{ subscription: Stripe.Subscription; fields: ReturnType<typeof subscriptionToProfileFields> }> {
   const current = await getStripe().subscriptions.retrieve(sub.id);
   return { subscription: current, fields: subscriptionToProfileFields(current) };
@@ -137,7 +133,7 @@ export async function POST(req: NextRequest) {
         } catch (err) {
           console.error(
             "[stripe/webhook] could not re-retrieve the deleted subscription, writing canceled status from the event:",
-            err
+            err,
           );
         }
         await updateProfileForSubscription(admin, subscription, fields);

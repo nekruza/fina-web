@@ -47,8 +47,7 @@ export default function ForgotPasswordPage() {
         </div>
         <h2 className="font-display text-2xl font-bold text-ink mb-2">Check your email</h2>
         <p className="text-sm mb-6 text-sub">
-          If an account exists for <span className="font-medium text-ink">{email}</span>, we sent a password reset
-          link.
+          If an account exists for <span className="font-medium text-ink">{email}</span>, we sent a password reset link.
         </p>
         <Link href="/login" className="text-sm font-semibold text-accent-brand hover:underline">
           Back to Sign In

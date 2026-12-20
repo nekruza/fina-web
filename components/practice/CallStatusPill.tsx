@@ -12,11 +12,7 @@ interface CallStatusPillProps {
 
 /** Live-region pill in the call header saying whose turn it is. */
 export const CallStatusPill: FC<CallStatusPillProps> = ({ state, tutorName }) => (
-  <div
-    role="status"
-    aria-live="polite"
-    className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5"
-  >
+  <div role="status" aria-live="polite" className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5">
     {state === "listening" && (
       <>
         <Mic className="w-3.5 h-3.5" style={{ color: YOUR_TURN }} aria-hidden />

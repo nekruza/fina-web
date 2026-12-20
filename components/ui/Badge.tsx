@@ -7,11 +7,7 @@ export interface BadgeProps {
   className?: string;
 }
 
-export const Badge: FC<BadgeProps> = ({
-  variant = "primary",
-  children,
-  className,
-}) => {
+export const Badge: FC<BadgeProps> = ({ variant = "primary", children, className }) => {
   const variantStyles = {
     primary: "bg-primary/10 text-primary",
     secondary: "bg-secondary/10 text-secondary",
@@ -20,13 +16,7 @@ export const Badge: FC<BadgeProps> = ({
   };
 
   return (
-    <span
-      className={cn(
-        "inline-block px-4 py-2 rounded-full text-sm font-bold",
-        variantStyles[variant],
-        className
-      )}
-    >
+    <span className={cn("inline-block px-4 py-2 rounded-full text-sm font-bold", variantStyles[variant], className)}>
       {children}
     </span>
   );

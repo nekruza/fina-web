@@ -79,7 +79,7 @@ export function parseGeneratedWords(raw: string, topic: string, difficulty: Word
   const list: unknown[] | null = Array.isArray(parsed)
     ? parsed
     : parsed != null && typeof parsed === "object" && Array.isArray((parsed as { words?: unknown }).words)
-      ? ((parsed as { words: unknown[] }).words)
+      ? (parsed as { words: unknown[] }).words
       : null;
 
   if (!list) {
@@ -92,11 +92,7 @@ export function parseGeneratedWords(raw: string, topic: string, difficulty: Word
     if (raw == null || typeof raw !== "object") return;
     const item = raw as Record<string, unknown>;
 
-    if (
-      typeof item.word !== "string" ||
-      typeof item.definition !== "string" ||
-      typeof item.example !== "string"
-    ) {
+    if (typeof item.word !== "string" || typeof item.definition !== "string" || typeof item.example !== "string") {
       return;
     }
 

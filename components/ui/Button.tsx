@@ -7,23 +7,15 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
 }
 
-export const Button: FC<ButtonProps> = ({
-  variant = "primary",
-  size = "md",
-  className,
-  children,
-  ...props
-}) => {
+export const Button: FC<ButtonProps> = ({ variant = "primary", size = "md", className, children, ...props }) => {
   const baseStyles =
     "inline-flex items-center justify-center font-bold rounded-2xl transition-all duration-100 active:translate-y-1 active:shadow-[2px_2px_0px_0px_#1A1A1A] cursor-pointer";
 
   const variantStyles = {
-    primary:
-      "bg-primary text-secondary shadow-[4px_4px_0px_0px_#1A1A1A] hover:brightness-95",
+    primary: "bg-primary text-secondary shadow-[4px_4px_0px_0px_#1A1A1A] hover:brightness-95",
     secondary:
       "bg-secondary text-white shadow-[4px_4px_0px_0px_#374151] hover:brightness-110 active:shadow-[2px_2px_0px_0px_#374151]",
-    outline:
-      "border-2 border-secondary text-secondary shadow-[4px_4px_0px_0px_#1A1A1A] hover:bg-neutral-100",
+    outline: "border-2 border-secondary text-secondary shadow-[4px_4px_0px_0px_#1A1A1A] hover:bg-neutral-100",
   };
 
   const sizeStyles = {
@@ -33,15 +25,7 @@ export const Button: FC<ButtonProps> = ({
   };
 
   return (
-    <button
-      className={cn(
-        baseStyles,
-        variantStyles[variant],
-        sizeStyles[size],
-        className
-      )}
-      {...props}
-    >
+    <button className={cn(baseStyles, variantStyles[variant], sizeStyles[size], className)} {...props}>
       {children}
     </button>
   );

@@ -61,10 +61,7 @@ export function createQueryBuilder(result: QueryResult = { data: null, error: nu
   // PostgrestBuilder is a thenable, so `await supabase.from(t).update(...).eq(...)`
   // resolves without an explicit terminal call.
   builder.then = (onFulfilled?: unknown, onRejected?: unknown) =>
-    Promise.resolve(result).then(
-      onFulfilled as never,
-      onRejected as never
-    );
+    Promise.resolve(result).then(onFulfilled as never, onRejected as never);
 
   return builder as MockQueryBuilder;
 }
@@ -137,7 +134,7 @@ export function createSupabaseMock(config: SupabaseMockConfig = {}): SupabaseMoc
       if (!matches[index]) {
         throw new Error(
           `No .from("${table}") call at index ${index}; saw ${matches.length} call(s). ` +
-            `Tables queried: ${calls.map((c) => c.table).join(", ") || "none"}`
+            `Tables queried: ${calls.map((c) => c.table).join(", ") || "none"}`,
         );
       }
       return matches[index].builder;
@@ -149,12 +146,7 @@ export function createSupabaseMock(config: SupabaseMockConfig = {}): SupabaseMoc
 }
 
 /** Payload passed to the nth insert/update on a table. */
-export function writePayload(
-  mock: SupabaseMock,
-  table: string,
-  method: "insert" | "update" | "upsert",
-  index = 0
-) {
+export function writePayload(mock: SupabaseMock, table: string, method: "insert" | "update" | "upsert", index = 0) {
   const matches = mock.calls
     .filter((c) => c.table === table)
     .map((c) => c.builder)

@@ -156,27 +156,37 @@ describe("PATCH /api/conversations", () => {
         localDate: "2026-09-13",
         dayOfWeek: 0,
         analysis: { overall: 85 },
-      })
+      }),
     );
 
     expect(res.status).toBe(200);
     await expect(res.json()).resolves.toEqual({
       ok: true,
-      streak: { current: 1, weeklyActivity: [true, false, false, false, false, false, false], lastConversationDate: "2026-09-13" },
+      streak: {
+        current: 1,
+        weeklyActivity: [true, false, false, false, false, false, false],
+        lastConversationDate: "2026-09-13",
+      },
     });
     expect(mock.callCountFor("conversation_sessions")).toBe(0);
-    expect(mock.calls.filter((c) => c.table === "profiles" && (c.builder.update as jest.Mock).mock.calls.length > 0)).toHaveLength(1);
+    expect(
+      mock.calls.filter((c) => c.table === "profiles" && (c.builder.update as jest.Mock).mock.calls.length > 0),
+    ).toHaveLength(1);
   });
 
   it("does not update the streak for a silent session", async () => {
-    const mock = mockSupabase({ profile: { current_streak: 2, last_conversation_date: "2026-09-12", weekly_activity: null } });
+    const mock = mockSupabase({
+      profile: { current_streak: 2, last_conversation_date: "2026-09-12", weekly_activity: null },
+    });
 
     const res = await PATCH(
-      patchReq({ sessionId: "s1", durationSeconds: 10, messageCount: 0, localDate: "2026-09-13", dayOfWeek: 0 })
+      patchReq({ sessionId: "s1", durationSeconds: 10, messageCount: 0, localDate: "2026-09-13", dayOfWeek: 0 }),
     );
 
     expect(res.status).toBe(200);
-    expect(mock.calls.filter((c) => c.table === "profiles" && (c.builder.update as jest.Mock).mock.calls.length > 0)).toHaveLength(0);
+    expect(
+      mock.calls.filter((c) => c.table === "profiles" && (c.builder.update as jest.Mock).mock.calls.length > 0),
+    ).toHaveLength(0);
   });
 
   it("sanitizes the analysis: clamps scores, caps lists, and stringifies fields", async () => {
@@ -197,7 +207,7 @@ describe("PATCH /api/conversations", () => {
           strengths: ["a", "b", "c", "d"],
           corrections: [null, { original: "goed", corrected: "went", explanation: "irregular" }, {}, {}, {}, {}],
         },
-      })
+      }),
     );
 
     const analysis = completeConversation.mock.calls[0][3].analysis;
@@ -243,14 +253,16 @@ describe("PATCH /api/conversations", () => {
   it("falls back to the server date and weekday when the client sends invalid ones", async () => {
     mockSupabase({ profile: null });
 
-    const res = await PATCH(
-      patchReq({ sessionId: "s1", messageCount: 3, localDate: "13/09/2026", dayOfWeek: 9 })
-    );
+    const res = await PATCH(patchReq({ sessionId: "s1", messageCount: 3, localDate: "13/09/2026", dayOfWeek: 9 }));
 
     // Fake time is Sunday 2026-09-13, so the server-side fallback marks index 0.
     await expect(res.json()).resolves.toEqual({
       ok: true,
-      streak: { current: 1, weeklyActivity: [true, false, false, false, false, false, false], lastConversationDate: "2026-09-13" },
+      streak: {
+        current: 1,
+        weeklyActivity: [true, false, false, false, false, false, false],
+        lastConversationDate: "2026-09-13",
+      },
     });
   });
 
@@ -262,7 +274,9 @@ describe("PATCH /api/conversations", () => {
     const res = await PATCH(patchReq({ sessionId: "s1", messageCount: 5, localDate: "2026-09-13", dayOfWeek: 0 }));
 
     expect((await res.json()).streak.current).toBe(4);
-    expect(mock.calls.filter((c) => c.table === "profiles" && (c.builder.update as jest.Mock).mock.calls.length > 0)).toHaveLength(0);
+    expect(
+      mock.calls.filter((c) => c.table === "profiles" && (c.builder.update as jest.Mock).mock.calls.length > 0),
+    ).toHaveLength(0);
   });
 });
 

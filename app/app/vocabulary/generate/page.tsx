@@ -8,7 +8,13 @@ import { ProUpgradeDialog } from "@/components/ProUpgradeDialog";
 import { useQueryClient } from "@tanstack/react-query";
 import type { Lesson } from "@/lib/types/vocabulary";
 
-const POPULAR_TOPICS = ["Business meetings", "Hiking & nature", "Cooking verbs", "Small talk at parties", "Airport & travel"];
+const POPULAR_TOPICS = [
+  "Business meetings",
+  "Hiking & nature",
+  "Cooking verbs",
+  "Small talk at parties",
+  "Airport & travel",
+];
 
 const DIFFICULTIES: { id: WordDifficulty; label: string }[] = [
   { id: "easy", label: "Easy" },

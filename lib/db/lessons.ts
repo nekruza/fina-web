@@ -11,7 +11,7 @@ export async function saveLessonProgress(
     timeSpent?: number;
     accuracy?: number;
     isCompleted?: boolean;
-  }
+  },
 ): Promise<void> {
   const { error } = await sb.from("lesson_progress").upsert(
     {
@@ -24,7 +24,7 @@ export async function saveLessonProgress(
       last_accessed: new Date().toISOString(),
       is_completed: p.isCompleted,
     },
-    { onConflict: "user_id,lesson_id" }
+    { onConflict: "user_id,lesson_id" },
   );
 
   if (error) throw error;
@@ -33,7 +33,7 @@ export async function saveLessonProgress(
 export async function loadLessonProgress(
   sb: SupabaseClient,
   userId: string,
-  lessonId: string | number
+  lessonId: string | number,
 ): Promise<LessonProgress | null> {
   const { data, error } = await sb
     .from("lesson_progress")
@@ -65,7 +65,7 @@ export async function loadLessonProgress(
 export async function markLessonCompleted(
   sb: SupabaseClient,
   userId: string,
-  lessonId: string | number
+  lessonId: string | number,
 ): Promise<void> {
   const { error } = await sb.from("lesson_progress").upsert(
     {
@@ -74,7 +74,7 @@ export async function markLessonCompleted(
       is_completed: true,
       last_accessed: new Date().toISOString(),
     },
-    { onConflict: "user_id,lesson_id" }
+    { onConflict: "user_id,lesson_id" },
   );
 
   if (error) throw error;

@@ -37,8 +37,7 @@ const NO_SPEECH_RESULT: LanguageAnalysis = {
   vocabulary: 0,
   engagement: 0,
   relevancy: 0,
-  summary:
-    "We didn't catch any speech this time. Check your microphone and try speaking a few sentences next session.",
+  summary: "We didn't catch any speech this time. Check your microphone and try speaking a few sentences next session.",
   strengths: [],
   corrections: [],
 };
@@ -50,8 +49,7 @@ const FALLBACK_RESULT: LanguageAnalysis = {
   vocabulary: 70,
   engagement: 70,
   relevancy: 70,
-  summary:
-    "Analysis is unavailable right now, but your practice still counts toward your streak.",
+  summary: "Analysis is unavailable right now, but your practice still counts toward your streak.",
   strengths: [],
   corrections: [],
 };

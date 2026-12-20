@@ -34,7 +34,7 @@ function mockSupabase(
     user?: SupabaseMockConfig["user"];
     saveTranscripts?: boolean | null;
     saved?: QueryResult;
-  } = {}
+  } = {},
 ) {
   const { user = USER, saveTranscripts = true, saved = { data: null, error: null } } = opts;
   const mock = createSupabaseMock({
@@ -128,7 +128,7 @@ describe("PUT /api/conversations/[id]", () => {
     const withAnalysis = mockSupabase();
     await PUT(
       putReq({ ...VALID_BODY, analysis: { overall: 140, corrections: [{ original: "a", corrected: "b" }] } }),
-      params()
+      params(),
     );
     expect(writePayload(withAnalysis, "saved_conversations", "upsert").analysis).toMatchObject({
       overall: 100,

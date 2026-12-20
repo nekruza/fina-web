@@ -91,8 +91,7 @@ export function ConversationClient({ roleplayId, customId, tutorId: tutorParam }
   });
 
   const customPending =
-    !!customId &&
-    (profileQuery.isLoading || (customQuery.isPending && customQuery.fetchStatus === "fetching"));
+    !!customId && (profileQuery.isLoading || (customQuery.isPending && customQuery.fetchStatus === "fetching"));
 
   const scenario: RoleplayScenario = useMemo(() => {
     if (customId) return customQuery.data ?? GENERAL;
@@ -100,20 +99,19 @@ export function ConversationClient({ roleplayId, customId, tutorId: tutorParam }
   }, [customId, customQuery.data, roleplayId]);
 
   // ── Learner settings ──
-  const tutorId = isTutorId(tutorParam) ? tutorParam : profile?.tutorId ?? "luna";
+  const tutorId = isTutorId(tutorParam) ? tutorParam : (profile?.tutorId ?? "luna");
   const tutor = getTutorById(tutorId);
   const language = profile?.targetLanguage ?? "english";
   const level = profile?.level ?? "beginner";
   const nativeLanguage = profile?.nativeLanguage ?? "english";
   const dailyGoalMinutes = profile?.dailyGoalMinutes ?? 10;
   const isPro = usageQuery.data?.isPro ?? profile?.pro.isPro ?? false;
-  const freeRemaining =
-    usageQuery.data?.freeRemaining ?? profile?.usage.freeConversationsRemaining ?? 0;
+  const freeRemaining = usageQuery.data?.freeRemaining ?? profile?.usage.freeConversationsRemaining ?? 0;
   const saveTranscripts = profile?.saveTranscripts ?? false;
 
   const transcriptMeta = useMemo(
     () => ({ roleplayId: scenario.id, roleplayTitle: scenario.title, tutorId, language, level }),
-    [scenario.id, scenario.title, tutorId, language, level]
+    [scenario.id, scenario.title, tutorId, language, level],
   );
 
   // ── Start ──
@@ -187,7 +185,7 @@ export function ConversationClient({ roleplayId, customId, tutorId: tutorParam }
       setSaveStatus(canSave ? "saving" : "off");
       if (canSave) {
         void putTranscript(sessionId, { ...transcriptMeta, durationSeconds: seconds, messages }).then((ok) =>
-          setSaveStatus(ok ? "saved" : "error")
+          setSaveStatus(ok ? "saved" : "error"),
         );
       }
 
@@ -246,7 +244,7 @@ export function ConversationClient({ roleplayId, customId, tutorId: tutorParam }
         overall_score: result?.overall ?? null,
       });
     },
-    [sessionId, language, level, scenario.id, tutorId, queryClient, saveTranscripts, transcriptMeta]
+    [sessionId, language, level, scenario.id, tutorId, queryClient, saveTranscripts, transcriptMeta],
   );
 
   // Once the transcript is stored and feedback has arrived, store the feedback
@@ -299,7 +297,7 @@ export function ConversationClient({ roleplayId, customId, tutorId: tutorParam }
       if (!saveTranscripts || !sessionId) return;
       void putTranscript(sessionId, { ...transcriptMeta, durationSeconds: seconds, messages }, { keepalive: true });
     },
-    [saveTranscripts, sessionId, transcriptMeta]
+    [saveTranscripts, sessionId, transcriptMeta],
   );
 
   const handlePracticeAgain = useCallback(() => {
@@ -397,17 +395,14 @@ export function ConversationClient({ roleplayId, customId, tutorId: tutorParam }
         </header>
 
         {/* Each result section fails on its own, so a bad analysis never hides the transcript. */}
-        <ErrorBoundary
-          name="conversation.analysis"
-          resetKeys={[analysis, analysisLoading]}
-        >
+        <ErrorBoundary name="conversation.analysis" resetKeys={[analysis, analysisLoading]}>
           <AnalysisResults analysis={analysis} isLoading={analysisLoading} durationSeconds={durationSeconds} />
         </ErrorBoundary>
         <ErrorBoundary name="conversation.transcript" resetKeys={[transcript, analysis]}>
           <CallTranscript
             messages={transcript}
             tutorName={tutor.name}
-            corrections={analysisLoading ? null : analysis?.corrections ?? []}
+            corrections={analysisLoading ? null : (analysis?.corrections ?? [])}
             notice={
               transcript.length > 0 && sessionId ? (
                 <TranscriptSaveNotice status={saveStatus} onKeep={handleKeepTranscript} />

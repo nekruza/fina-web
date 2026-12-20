@@ -6,11 +6,7 @@ export async function POST(req: NextRequest) {
   const { supabase, user, response } = await requireUser();
   if (!user) return response;
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("stripe_customer_id")
-    .eq("id", user.id)
-    .single();
+  const { data: profile } = await supabase.from("profiles").select("stripe_customer_id").eq("id", user.id).single();
 
   if (!profile?.stripe_customer_id) {
     return NextResponse.json({ error: "No billing account" }, { status: 404 });

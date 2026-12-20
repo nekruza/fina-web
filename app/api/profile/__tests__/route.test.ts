@@ -100,7 +100,13 @@ describe("GET /api/profile", () => {
       tutorId: "henry",
       dailyGoalMinutes: 20,
       onboarded: true,
-      stats: { conversationsCompleted: 0, avgOverallScore: null, lessonsCompleted: 2, favoriteWords: 1, generatedLessons: 1 },
+      stats: {
+        conversationsCompleted: 0,
+        avgOverallScore: null,
+        lessonsCompleted: 2,
+        favoriteWords: 1,
+        generatedLessons: 1,
+      },
       pro: { isPro: false },
       usage: { freeConversationsRemaining: 3, freeGenerationsRemaining: 2 },
     });
@@ -266,7 +272,13 @@ describe("PATCH /api/profile", () => {
     const mock = mockSupabase({});
 
     const res = await PATCH(
-      patchRequest({ level: "advanced", targetLanguage: "japanese", nativeLanguage: "english", dailyGoalMinutes: 30, tutorId: "jake" })
+      patchRequest({
+        level: "advanced",
+        targetLanguage: "japanese",
+        nativeLanguage: "english",
+        dailyGoalMinutes: 30,
+        tutorId: "jake",
+      }),
     );
 
     expect(res.status).toBe(200);

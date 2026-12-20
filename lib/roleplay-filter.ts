@@ -35,7 +35,7 @@ export function customToScenario(c: CustomRoleplayRecord): RoleplayScenario {
 export function filterScenarios(
   filter: RoleplayFilter,
   predefined: RoleplayScenario[],
-  custom: RoleplayScenario[]
+  custom: RoleplayScenario[],
 ): RoleplayScenario[] {
   if (filter === "custom") return custom;
   if (filter === "all") return [...custom, ...predefined];

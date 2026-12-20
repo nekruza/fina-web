@@ -63,7 +63,13 @@ function profile(overrides: Partial<ProfileSummary> = {}): ProfileSummary {
     saveTranscripts: false,
     streak: { current: 0, lastConversationDate: null, weeklyActivity: [] },
     studyPlan: { startDate: null, completedDays: [] },
-    stats: { conversationsCompleted: 0, avgOverallScore: null, lessonsCompleted: 0, favoriteWords: 0, generatedLessons: 0 },
+    stats: {
+      conversationsCompleted: 0,
+      avgOverallScore: null,
+      lessonsCompleted: 0,
+      favoriteWords: 0,
+      generatedLessons: 0,
+    },
     pro: { isPro: false, status: null, currentPeriodEnd: null, hasCustomer: false, hasSubscription: false },
     usage: { freeConversationsRemaining: 2, freeGenerationsRemaining: 1 },
     createdAt: "2026-01-01T00:00:00.000Z",
@@ -157,14 +163,20 @@ describe("rendering", () => {
     setup({ usage: { freeConversationsRemaining: 2, freeGenerationsRemaining: 1 } });
     render(<SettingsPage />);
 
-    expect(
-      screen.getByText("Free plan — 2 free conversations and 1 free word generations left")
-    ).toBeInTheDocument();
+    expect(screen.getByText("Free plan — 2 free conversations and 1 free word generations left")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Upgrade to Pro" })).toBeInTheDocument();
   });
 
   it("shows the renewal date and manage-subscription action for a Pro account", () => {
-    setup({ pro: { isPro: true, status: "active", currentPeriodEnd: "2027-03-15T00:00:00.000Z", hasCustomer: true, hasSubscription: true } });
+    setup({
+      pro: {
+        isPro: true,
+        status: "active",
+        currentPeriodEnd: "2027-03-15T00:00:00.000Z",
+        hasCustomer: true,
+        hasSubscription: true,
+      },
+    });
     render(<SettingsPage />);
 
     expect(screen.getByText(/renews Mar 15, 2027/)).toBeInTheDocument();
@@ -172,7 +184,15 @@ describe("rendering", () => {
   });
 
   it("shows voucher Pro as free until its end date, with nothing to manage", () => {
-    setup({ pro: { isPro: true, status: "active", currentPeriodEnd: "2027-10-18T00:00:00.000Z", hasCustomer: false, hasSubscription: false } });
+    setup({
+      pro: {
+        isPro: true,
+        status: "active",
+        currentPeriodEnd: "2027-10-18T00:00:00.000Z",
+        hasCustomer: false,
+        hasSubscription: false,
+      },
+    });
     render(<SettingsPage />);
 
     expect(screen.getByText(/free until Oct 18, 2027/)).toBeInTheDocument();
@@ -214,7 +234,7 @@ describe("voucher codes", () => {
     await waitFor(() => expect(refetch).toHaveBeenCalled());
     expect(global.fetch).toHaveBeenCalledWith(
       "/api/vouchers/redeem",
-      expect.objectContaining({ method: "POST", body: JSON.stringify({ code: "fina-2026" }) })
+      expect.objectContaining({ method: "POST", body: JSON.stringify({ code: "fina-2026" }) }),
     );
     expect(toast.success).toHaveBeenCalledWith("Code redeemed — welcome to Fina Pro!");
     expect(screen.getByLabelText("Have a voucher code?")).toHaveValue("");
@@ -249,7 +269,7 @@ describe("saving profile and learning fields", () => {
         displayName: "Jane Austen",
         level: "beginner",
         targetLanguage: "spanish",
-      })
+      }),
     );
     expect(JSON.parse(window.localStorage.getItem("fina_user_preferences:user-1")!)).toMatchObject({
       nativeLanguage: "english",
@@ -292,14 +312,20 @@ describe("saving profile and learning fields", () => {
 
 describe("upgrade dialog preselection", () => {
   it("opens the upgrade dialog when ?plan= is present for a free user", () => {
-    setup({ pro: { isPro: false, status: null, currentPeriodEnd: null, hasCustomer: false, hasSubscription: false } }, "plan=monthly");
+    setup(
+      { pro: { isPro: false, status: null, currentPeriodEnd: null, hasCustomer: false, hasSubscription: false } },
+      "plan=monthly",
+    );
     render(<SettingsPage />);
 
     expect(screen.getByTestId("upgrade-dialog")).toBeInTheDocument();
   });
 
   it("does not open the upgrade dialog for a Pro user even with ?plan=", () => {
-    setup({ pro: { isPro: true, status: "active", currentPeriodEnd: null, hasCustomer: true, hasSubscription: true } }, "plan=monthly");
+    setup(
+      { pro: { isPro: true, status: "active", currentPeriodEnd: null, hasCustomer: true, hasSubscription: true } },
+      "plan=monthly",
+    );
     render(<SettingsPage />);
 
     expect(screen.queryByTestId("upgrade-dialog")).not.toBeInTheDocument();
@@ -319,7 +345,9 @@ describe("?upgraded=1 handling", () => {
     useRouter.mockReturnValue({ push, replace, refresh });
     useSearchParams.mockReturnValue(new URLSearchParams("upgraded=1"));
     useProfile.mockReturnValue({
-      data: profile({ pro: { isPro: false, status: null, currentPeriodEnd: null, hasCustomer: false, hasSubscription: false } }),
+      data: profile({
+        pro: { isPro: false, status: null, currentPeriodEnd: null, hasCustomer: false, hasSubscription: false },
+      }),
       isLoading: false,
       refetch,
     });
@@ -330,10 +358,14 @@ describe("?upgraded=1 handling", () => {
     const refetch = jest
       .fn()
       .mockResolvedValueOnce({
-        data: profile({ pro: { isPro: false, status: null, currentPeriodEnd: null, hasCustomer: false, hasSubscription: false } }),
+        data: profile({
+          pro: { isPro: false, status: null, currentPeriodEnd: null, hasCustomer: false, hasSubscription: false },
+        }),
       })
       .mockResolvedValueOnce({
-        data: profile({ pro: { isPro: true, status: "active", currentPeriodEnd: null, hasCustomer: true, hasSubscription: true } }),
+        data: profile({
+          pro: { isPro: true, status: "active", currentPeriodEnd: null, hasCustomer: true, hasSubscription: true },
+        }),
       });
     setupUpgraded(refetch);
 
@@ -356,7 +388,9 @@ describe("?upgraded=1 handling", () => {
 
   it("shows a processing toast and removes the param after 5 polls with no Pro yet", async () => {
     const refetch = jest.fn().mockResolvedValue({
-      data: profile({ pro: { isPro: false, status: null, currentPeriodEnd: null, hasCustomer: false, hasSubscription: false } }),
+      data: profile({
+        pro: { isPro: false, status: null, currentPeriodEnd: null, hasCustomer: false, hasSubscription: false },
+      }),
     });
     setupUpgraded(refetch);
 

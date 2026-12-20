@@ -51,7 +51,7 @@ export function FlashcardDeck({
       setCurrentIndex(next);
       if (next < total) onIndexChange?.(next);
     },
-    [total, onIndexChange]
+    [total, onIndexChange],
   );
 
   const goNext = useCallback(() => goTo(currentIndex + 1), [goTo, currentIndex]);
@@ -162,7 +162,9 @@ export function FlashcardDeck({
                 language={cardLanguage}
                 isFavorite={favoriteIds.has(currentWord.id)}
                 onToggleFavorite={() => onToggleFavorite(currentWord, !favoriteIds.has(currentWord.id))}
-                playState={loadingKey === currentWord.id ? "loading" : playingKey === currentWord.id ? "playing" : "idle"}
+                playState={
+                  loadingKey === currentWord.id ? "loading" : playingKey === currentWord.id ? "playing" : "idle"
+                }
                 onPlay={() => play(currentWord.word, currentWord.id)}
               />
             )}

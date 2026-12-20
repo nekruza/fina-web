@@ -26,7 +26,7 @@ describe("OnboardingCompletePage", () => {
     global.fetch = jest.fn().mockResolvedValue({ ok: true });
     window.localStorage.setItem(
       ONBOARDING_KEY,
-      JSON.stringify({ tutor: "henry", language: "spanish", level: "some", motivation: "travel", goal: 10 })
+      JSON.stringify({ tutor: "henry", language: "spanish", level: "some", motivation: "travel", goal: 10 }),
     );
   });
 
@@ -44,9 +44,7 @@ describe("OnboardingCompletePage", () => {
 
   it("retains answers after a failed save and completes when retry succeeds", async () => {
     const answers = window.localStorage.getItem(ONBOARDING_KEY);
-    global.fetch = jest.fn()
-      .mockResolvedValueOnce({ ok: false, status: 500 })
-      .mockResolvedValueOnce({ ok: true });
+    global.fetch = jest.fn().mockResolvedValueOnce({ ok: false, status: 500 }).mockResolvedValueOnce({ ok: true });
 
     render(<OnboardingCompletePage />);
 

@@ -10,7 +10,12 @@ jest.mock("@/lib/supabase/server", () => ({ createClient: jest.fn() }));
 jest.mock("@/lib/db/profile", () => ({ getProfileRow: jest.fn() }));
 jest.mock("@/lib/onboarding-storage", () => ({ needsOnboarding: jest.fn() }));
 jest.mock("../AppLayoutClient", () => ({
-  AppLayoutClient: ({ children, userId, userEmail, avatarUrl }: {
+  AppLayoutClient: ({
+    children,
+    userId,
+    userEmail,
+    avatarUrl,
+  }: {
     children: React.ReactNode;
     userId: string | null;
     userEmail: string | null;
@@ -19,7 +24,7 @@ jest.mock("../AppLayoutClient", () => ({
     React.createElement(
       "div",
       { "data-user-id": userId, "data-user-email": userEmail, "data-avatar-url": avatarUrl },
-      children
+      children,
     ),
 }));
 
@@ -45,7 +50,8 @@ describe("/app layout temporary development auth bypass", () => {
   it("renders the app shell with the temporary user without reading a session", async () => {
     const child = React.createElement("span", null, "content");
     const result = await AppLayout({ children: child });
-    const shell = (result as React.ReactElement<{ children: React.ReactElement }>).props.children as React.ReactElement<{
+    const shell = (result as React.ReactElement<{ children: React.ReactElement }>).props
+      .children as React.ReactElement<{
       userId: string | null;
       userEmail: string | null;
       avatarUrl: string | null;

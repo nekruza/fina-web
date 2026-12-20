@@ -19,17 +19,15 @@ describe("profiles billing-column protection (C1)", () => {
   });
 
   it("recreates the trigger idempotently, before insert or update on profiles", () => {
+    expect(normalized).toContain("drop trigger if exists protect_profile_billing_columns on public.profiles");
     expect(normalized).toContain(
-      "drop trigger if exists protect_profile_billing_columns on public.profiles"
-    );
-    expect(normalized).toContain(
-      "create trigger protect_profile_billing_columns before insert or update on public.profiles for each row execute function public.protect_profile_billing_columns()"
+      "create trigger protect_profile_billing_columns before insert or update on public.profiles for each row execute function public.protect_profile_billing_columns()",
     );
   });
 
   it("can't be called directly through the REST API", () => {
     expect(normalized).toContain(
-      "revoke all on function public.protect_profile_billing_columns() from public, anon, authenticated"
+      "revoke all on function public.protect_profile_billing_columns() from public, anon, authenticated",
     );
   });
 

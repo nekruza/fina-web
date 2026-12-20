@@ -12,7 +12,13 @@ import { isLanguageId } from "@/lib/languages";
 import { isUserLevel } from "@/lib/levels";
 import { isTutorId } from "@/lib/tutors";
 import { hasProAccess, FREE_CONVERSATIONS } from "@/lib/billing";
-import { computeStreakUpdate, isValidDateString, localDateString, parseWeeklyActivity, type StreakState } from "@/lib/streak";
+import {
+  computeStreakUpdate,
+  isValidDateString,
+  localDateString,
+  parseWeeklyActivity,
+  type StreakState,
+} from "@/lib/streak";
 import { sanitizeAnalysis } from "@/lib/transcripts";
 
 const ROLEPLAY_TITLE_MAX = 120;
@@ -45,7 +51,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "limit_reached" }, { status: 403 });
   }
 
-  const sessionId = await createConversation(supabase, user.id, { roleplayId, roleplayTitle, tutorId, language, level });
+  const sessionId = await createConversation(supabase, user.id, {
+    roleplayId,
+    roleplayTitle,
+    tutorId,
+    language,
+    level,
+  });
 
   return NextResponse.json({ sessionId });
 }

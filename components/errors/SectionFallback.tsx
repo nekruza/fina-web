@@ -30,19 +30,14 @@ export function SectionFallback({
       className={cn(
         "rounded-2xl border p-5",
         dark ? "border-white/10 bg-white/[0.04] text-white" : "border-line bg-surface text-ink",
-        className
+        className,
       )}
     >
       <div className="flex items-start gap-3">
-        <AlertTriangle
-          className={cn("mt-0.5 h-5 w-5 shrink-0", dark ? "text-amber-300" : "text-hot")}
-          aria-hidden
-        />
+        <AlertTriangle className={cn("mt-0.5 h-5 w-5 shrink-0", dark ? "text-amber-300" : "text-hot")} aria-hidden />
         <div className="min-w-0">
           <p className={cn("text-sm font-semibold", dark ? "text-white" : "text-ink")}>{title}</p>
-          <p className={cn("mt-1 text-sm leading-relaxed", dark ? "text-white/60" : "text-sub")}>
-            {description}
-          </p>
+          <p className={cn("mt-1 text-sm leading-relaxed", dark ? "text-white/60" : "text-sub")}>{description}</p>
           {onRetry && (
             <button
               type="button"
@@ -51,7 +46,7 @@ export function SectionFallback({
                 "mt-3 inline-flex min-h-9 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2",
                 dark
                   ? "border-white/15 text-white hover:bg-white/10 focus-visible:outline-[#4ade80]"
-                  : "border-line text-ink hover:bg-cream focus-visible:outline-accent-brand"
+                  : "border-line text-ink hover:bg-cream focus-visible:outline-accent-brand",
               )}
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden />

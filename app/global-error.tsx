@@ -8,13 +8,7 @@ import { useEffect } from "react";
  * It replaces the whole document, so it can't rely on globals.css or the
  * layout's fonts — styles are inline, using the Fina palette.
  */
-export default function GlobalError({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     Sentry.captureException(error);
   }, [error]);

@@ -82,7 +82,7 @@ test.describe("custom roleplays", () => {
     await page.getByRole("button", { name: "Intermediate" }).click();
 
     const insert = page.waitForRequest(
-      (req) => req.url().includes("/rest/v1/custom_roleplays") && req.method() === "POST"
+      (req) => req.url().includes("/rest/v1/custom_roleplays") && req.method() === "POST",
     );
     await submit.click();
 
@@ -95,7 +95,7 @@ test.describe("custom roleplays", () => {
     });
     await expect(page).toHaveURL(/\/app\/roleplay\?filter=custom$/);
     await expect(
-      page.getByRole("group", { name: "Filter roleplays" }).getByRole("button", { name: "Custom" })
+      page.getByRole("group", { name: "Filter roleplays" }).getByRole("button", { name: "Custom" }),
     ).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByText("I'm at the airport and my flight is cancelled").first()).toBeVisible();
   });
@@ -116,7 +116,7 @@ test.describe("custom roleplays", () => {
     await page.getByRole("button", { name: "Set the scene" }).click();
 
     await expect(
-      page.getByRole("alert").filter({ hasText: "You already have a roleplay with this title." })
+      page.getByRole("alert").filter({ hasText: "You already have a roleplay with this title." }),
     ).toBeVisible();
     await expect(page).toHaveURL(/\/app\/roleplay\/new$/);
     expect(inserts).toHaveLength(0);
@@ -133,7 +133,7 @@ test.describe("custom roleplays", () => {
     await expect(dialog).toContainText("Flight cancelled at the gate");
 
     const remove = page.waitForRequest(
-      (req) => req.url().includes("/rest/v1/custom_roleplays") && req.method() === "DELETE"
+      (req) => req.url().includes("/rest/v1/custom_roleplays") && req.method() === "DELETE",
     );
     await dialog.getByRole("button", { name: "Delete", exact: true }).click();
 

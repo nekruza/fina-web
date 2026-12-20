@@ -16,7 +16,7 @@ import type {
 export async function createConversation(
   sb: SupabaseClient,
   userId: string,
-  input: { roleplayId: string; roleplayTitle: string; tutorId: string; language: string; level: string }
+  input: { roleplayId: string; roleplayTitle: string; tutorId: string; language: string; level: string },
 ): Promise<string> {
   void sb;
   void userId;
@@ -28,7 +28,7 @@ export async function completeConversation(
   sb: SupabaseClient,
   userId: string,
   id: string,
-  input: { durationSeconds: number; analysis: LanguageAnalysis | null; messageCount: number }
+  input: { durationSeconds: number; analysis: LanguageAnalysis | null; messageCount: number },
 ): Promise<void> {
   void sb;
   void userId;
@@ -83,7 +83,7 @@ function toSession(row: SavedConversationRow): ConversationSession {
 export async function listConversations(
   sb: SupabaseClient,
   userId: string,
-  limit = 20
+  limit = 20,
 ): Promise<ConversationSession[]> {
   const { data, error } = await sb
     .from(SAVED)
@@ -98,7 +98,7 @@ export async function listConversations(
 export async function getSavedConversation(
   sb: SupabaseClient,
   userId: string,
-  id: string
+  id: string,
 ): Promise<SavedConversation | null> {
   const { data, error } = await sb
     .from(SAVED)
@@ -121,7 +121,7 @@ export async function upsertSavedConversation(
   sb: SupabaseClient,
   userId: string,
   id: string,
-  input: SaveTranscriptInput
+  input: SaveTranscriptInput,
 ): Promise<void> {
   const row: Record<string, unknown> = {
     id,
@@ -166,7 +166,7 @@ export async function countConversations(sb: SupabaseClient, userId: string): Pr
 
 export async function conversationStats(
   sb: SupabaseClient,
-  userId: string
+  userId: string,
 ): Promise<{ completed: number; avgOverallScore: number | null }> {
   void sb;
   void userId;
@@ -184,7 +184,7 @@ export type ActiveSessionCheck = { ok: true } | { ok: false; error: "invalid_ses
 export async function requireActiveSession(
   sb: SupabaseClient,
   userId: string,
-  sessionId: unknown
+  sessionId: unknown,
 ): Promise<ActiveSessionCheck> {
   void sb;
   void userId;

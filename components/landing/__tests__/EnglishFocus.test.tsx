@@ -24,7 +24,7 @@ describe("English-first landing page", () => {
         <HowItWorks />
         <Features />
         <FinalCta />
-      </>
+      </>,
     );
     const text = container.textContent ?? "";
 

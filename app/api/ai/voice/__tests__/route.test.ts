@@ -101,9 +101,7 @@ describe("validation", () => {
 
     await (await POST(voiceRequest({ ...TURN, language: "klingon" }))).text();
 
-    expect(streamLLM.mock.calls[0][0].systemPrompt).toContain(
-      "Speak ONLY in American English."
-    );
+    expect(streamLLM.mock.calls[0][0].systemPrompt).toContain("Speak ONLY in American English.");
   });
 
   it("defaults to beginner when level is missing or invalid", async () => {
@@ -111,9 +109,7 @@ describe("validation", () => {
 
     await (await POST(voiceRequest({ ...TURN, level: "expert" }))).text();
 
-    expect(streamLLM.mock.calls[0][0].systemPrompt).toContain(
-      "LEARNER LEVEL: Beginner"
-    );
+    expect(streamLLM.mock.calls[0][0].systemPrompt).toContain("LEARNER LEVEL: Beginner");
   });
 });
 
@@ -177,13 +173,11 @@ describe("conversation turn", () => {
             aiRole: "Waiter",
             scenario: "A customer orders food from a waiter",
           },
-        })
+        }),
       )
     ).text();
 
-    expect(streamLLM.mock.calls[0][0].systemPrompt).toContain(
-      "You are playing Waiter"
-    );
+    expect(streamLLM.mock.calls[0][0].systemPrompt).toContain("You are playing Waiter");
   });
 
   it("uses general-mode wording for the general roleplay (aiRole AI)", async () => {
@@ -194,13 +188,11 @@ describe("conversation turn", () => {
         voiceRequest({
           ...TURN,
           roleplay: { title: "General", userRole: "You", aiRole: "AI", scenario: "..." },
-        })
+        }),
       )
     ).text();
 
-    expect(streamLLM.mock.calls[0][0].systemPrompt).toContain(
-      "friendly Spanish conversation partner"
-    );
+    expect(streamLLM.mock.calls[0][0].systemPrompt).toContain("friendly Spanish conversation partner");
   });
 
   it("reports a model failure in-band with a generic message, logging the provider detail server-side", async () => {
@@ -216,7 +208,7 @@ describe("conversation turn", () => {
     expect(body).not.toContain("[DONE]");
     expect(console.error).toHaveBeenCalledWith(
       "[ai/voice] stream error:",
-      expect.objectContaining({ message: "Gemini timed out: key sk-live-123 rejected" })
+      expect.objectContaining({ message: "Gemini timed out: key sk-live-123 rejected" }),
     );
   });
 
@@ -364,7 +356,7 @@ describe("hint mode", () => {
           { role: "assistant", content: "¡Hola! ¿Cómo te llamas?" },
           { role: "user", content: "Me llamo Ana." },
         ],
-      })
+      }),
     );
 
     const transcript = streamLLM.mock.calls[0][0].messages[0].content;

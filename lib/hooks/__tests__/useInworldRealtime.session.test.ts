@@ -94,11 +94,8 @@ beforeEach(() => {
   stream = micStream();
   getUserMedia = jest.fn(async () => stream);
 
-  (global as unknown as { RTCPeerConnection: unknown }).RTCPeerConnection =
-    MockPeerConnection;
-  (global as unknown as { MediaStream: unknown }).MediaStream = jest.fn(
-    (tracks) => ({ tracks })
-  );
+  (global as unknown as { RTCPeerConnection: unknown }).RTCPeerConnection = MockPeerConnection;
+  (global as unknown as { MediaStream: unknown }).MediaStream = jest.fn((tracks) => ({ tracks }));
   Object.defineProperty(navigator, "mediaDevices", {
     value: { getUserMedia },
     writable: true,
@@ -109,10 +106,7 @@ beforeEach(() => {
 });
 
 /** Connect and return the live data channel. */
-async function connected(
-  result: { current: ReturnType<typeof useInworldRealtime> },
-  config: RealtimeConfig = CONFIG
-) {
+async function connected(result: { current: ReturnType<typeof useInworldRealtime> }, config: RealtimeConfig = CONFIG) {
   await act(async () => {
     await result.current.connect(config);
   });
@@ -130,9 +124,7 @@ describe("connect", () => {
     });
 
     expect(mockFetch().mock.calls[0][0]).toBe("/api/realtime/config?sessionId=session-1");
-    expect(MockPeerConnection.last.config.iceServers).toEqual([
-      { urls: "stun:example" },
-    ]);
+    expect(MockPeerConnection.last.config.iceServers).toEqual([{ urls: "stun:example" }]);
   });
 
   it("adds the microphone track to the connection", async () => {
@@ -143,10 +135,7 @@ describe("connect", () => {
     });
 
     expect(getUserMedia).toHaveBeenCalledWith({ audio: true });
-    expect(MockPeerConnection.last.addTrack).toHaveBeenCalledWith(
-      stream.track,
-      stream
-    );
+    expect(MockPeerConnection.last.addTrack).toHaveBeenCalledWith(stream.track, stream);
   });
 
   it("exchanges the local offer for a remote answer", async () => {
@@ -301,30 +290,36 @@ describe("hybrid (text) mode", () => {
 describe("connection failures", () => {
   it("rejects a missing session before requesting configuration or microphone access", async () => {
     const { result } = renderHook(() => useInworldRealtime());
-    await expect(result.current.connect({ ...CONFIG, sessionId: "" })).rejects.toThrow("Start a conversation before connecting");
+    await expect(result.current.connect({ ...CONFIG, sessionId: "" })).rejects.toThrow(
+      "Start a conversation before connecting",
+    );
     expect(mockFetch()).not.toHaveBeenCalled();
     expect(getUserMedia).not.toHaveBeenCalled();
   });
 
   it("includes the server reason when configuration is rejected", async () => {
-    mockFetch().mockReset().mockResolvedValueOnce({
-      ok: false,
-      status: 403,
-      json: async () => ({ error: "invalid_session" }),
-    });
+    mockFetch()
+      .mockReset()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 403,
+        json: async () => ({ error: "invalid_session" }),
+      });
     const { result } = renderHook(() => useInworldRealtime());
     await expect(result.current.connect(CONFIG)).rejects.toThrow("403 — invalid_session");
     expect(getUserMedia).not.toHaveBeenCalled();
   });
 
   it("throws when the config endpoint fails", async () => {
-    mockFetch().mockReset().mockResolvedValueOnce({ ok: false, status: 500, json: async () => ({}) });
+    mockFetch()
+      .mockReset()
+      .mockResolvedValueOnce({ ok: false, status: 500, json: async () => ({}) });
     const { result } = renderHook(() => useInworldRealtime());
 
     await expect(
       act(async () => {
         await result.current.connect(CONFIG);
-      })
+      }),
     ).rejects.toThrow("Failed to fetch realtime config");
   });
 
@@ -361,7 +356,7 @@ describe("connection failures", () => {
     await expect(
       act(async () => {
         await result.current.connect(CONFIG);
-      })
+      }),
     ).rejects.toThrow(/503 — upstream down/);
   });
 
@@ -372,7 +367,7 @@ describe("connection failures", () => {
     await expect(
       act(async () => {
         await result.current.connect(CONFIG);
-      })
+      }),
     ).rejects.toThrow("Permission denied");
   });
 
@@ -407,7 +402,12 @@ describe("server events", () => {
     const { result } = renderHook(() => useInworldRealtime());
     const dc = await connected(result);
     dc.send.mockClear();
-    act(() => dc.deliver({ type: "response.done", response: { status: "failed", status_details: { error: { message: "Model unavailable" } } } }));
+    act(() =>
+      dc.deliver({
+        type: "response.done",
+        response: { status: "failed", status_details: { error: { message: "Model unavailable" } } },
+      }),
+    );
     expect(result.current.error).toBe("Model unavailable");
     expect(dc.send).not.toHaveBeenCalled();
   });
@@ -422,7 +422,13 @@ describe("server events", () => {
   // A cancel can cross with the response finishing on the server; the
   // provider then reports there was nothing to cancel. That is harmless.
   it.each([
-    [{ type: "invalid_request_error", code: "response_cancel_not_active", message: "Cancellation failed: no active response found" }],
+    [
+      {
+        type: "invalid_request_error",
+        code: "response_cancel_not_active",
+        message: "Cancellation failed: no active response found",
+      },
+    ],
     [{ message: "Cancellation failed: no active response found" }],
   ])("ignores the provider's 'nothing to cancel' error (%p)", async (providerError) => {
     const { result } = renderHook(() => useInworldRealtime());
@@ -526,12 +532,10 @@ describe("server events", () => {
             { type: "audio", transcript: "a hard decision." },
           ],
         },
-      })
+      }),
     );
 
-    expect(result.current.messages).toEqual([
-      { role: "assistant", content: "Tell me about a hard decision." },
-    ]);
+    expect(result.current.messages).toEqual([{ role: "assistant", content: "Tell me about a hard decision." }]);
   });
 
   it("does not duplicate a transcript shared by text and audio output", async () => {
@@ -549,12 +553,10 @@ describe("server events", () => {
             { type: "output_audio", transcript },
           ],
         },
-      })
+      }),
     );
 
-    expect(result.current.messages).toEqual([
-      { role: "assistant", content: transcript },
-    ]);
+    expect(result.current.messages).toEqual([{ role: "assistant", content: transcript }]);
   });
 
   it("ignores an assistant item with no transcript", async () => {
@@ -565,7 +567,7 @@ describe("server events", () => {
       dc.deliver({
         type: "response.output_item.done",
         item: { role: "assistant", content: [{ type: "audio" }] },
-      })
+      }),
     );
 
     expect(result.current.messages).toEqual([]);
@@ -579,7 +581,7 @@ describe("server events", () => {
       dc.deliver({
         type: "response.output_item.done",
         item: { role: "user", content: [{ type: "audio", transcript: "hi" }] },
-      })
+      }),
     );
 
     expect(result.current.messages).toEqual([]);
@@ -593,12 +595,10 @@ describe("server events", () => {
       dc.deliver({
         type: "conversation.item.input_audio_transcription.completed",
         transcript: "  I led the migration.  ",
-      })
+      }),
     );
 
-    expect(result.current.messages).toEqual([
-      { role: "user", content: "I led the migration." },
-    ]);
+    expect(result.current.messages).toEqual([{ role: "user", content: "I led the migration." }]);
   });
 
   it("ignores an empty speech transcript", async () => {
@@ -609,7 +609,7 @@ describe("server events", () => {
       dc.deliver({
         type: "conversation.item.input_audio_transcription.completed",
         transcript: "   ",
-      })
+      }),
     );
 
     expect(result.current.messages).toEqual([]);
@@ -623,7 +623,7 @@ describe("server events", () => {
       dc.deliver({
         type: "conversation.item.input_audio_transcription.completed",
         transcript: "typed answer",
-      })
+      }),
     );
 
     expect(result.current.messages).toEqual([]);
@@ -657,9 +657,7 @@ describe("outgoing controls", () => {
 
     act(() => result.current.sendText("Typed answer"));
 
-    expect(result.current.messages).toEqual([
-      { role: "user", content: "Typed answer" },
-    ]);
+    expect(result.current.messages).toEqual([{ role: "user", content: "Typed answer" }]);
   });
 
   it("sendText is a no-op when the channel is not open", async () => {
@@ -786,7 +784,7 @@ describe("disconnect", () => {
       dc.deliver({
         type: "conversation.item.input_audio_transcription.completed",
         transcript: "an answer",
-      })
+      }),
     );
 
     act(() => result.current.disconnect());

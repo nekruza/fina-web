@@ -92,12 +92,7 @@ function SignupForm() {
         <p className="text-sm text-sub">Save your plan and pick up where you left off, on any device.</p>
       </div>
 
-      <SocialSignInButtons
-        next={next}
-        disabled={loading}
-        onError={setError}
-        onPendingChange={setOauthLoading}
-      />
+      <SocialSignInButtons next={next} disabled={loading} onError={setError} onPendingChange={setOauthLoading} />
 
       <div className="flex items-center gap-3 my-6">
         <div className="h-px flex-1 bg-line" />
@@ -156,7 +151,10 @@ function SignupForm() {
 
       <p className="text-center text-sm mt-6 text-sub">
         Already have an account?{" "}
-        <Link href={`/login?next=${encodeURIComponent(next)}`} className="font-semibold text-accent-brand hover:underline">
+        <Link
+          href={`/login?next=${encodeURIComponent(next)}`}
+          className="font-semibold text-accent-brand hover:underline"
+        >
           Log in
         </Link>
       </p>

@@ -13,7 +13,9 @@ const normalized = SQL.replace(/--.*$/gm, "").replace(/\s+/g, " ").toLowerCase()
 
 describe("czech migration", () => {
   it("replaces the constraint idempotently", () => {
-    expect(normalized).toContain("alter table public.profiles drop constraint if exists profiles_target_language_check");
+    expect(normalized).toContain(
+      "alter table public.profiles drop constraint if exists profiles_target_language_check",
+    );
     expect(normalized).toContain("alter table public.profiles add constraint profiles_target_language_check");
   });
 

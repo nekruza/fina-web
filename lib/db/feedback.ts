@@ -4,7 +4,7 @@ export type FeedbackType = "bug" | "feature" | "improvement" | "compliment";
 
 export async function submitFeedback(
   sb: SupabaseClient,
-  f: { type: FeedbackType; message: string; userId: string | null; userEmail: string | null }
+  f: { type: FeedbackType; message: string; userId: string | null; userEmail: string | null },
 ): Promise<void> {
   const { error } = await sb.from("feedback").insert({
     type: f.type,

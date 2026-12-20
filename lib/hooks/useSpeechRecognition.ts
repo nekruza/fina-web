@@ -16,18 +16,13 @@ export function useSpeechRecognition(lang: string = "en-US") {
   }, [lang]);
 
   // Check support without useEffect (avoids Strict Mode issues)
-  const isSupported =
-    typeof window !== "undefined" &&
-    !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  const isSupported = typeof window !== "undefined" && !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 
   // Lazily create (or return existing) SpeechRecognition instance
   const ensureRecognition = useCallback(() => {
     if (recognitionRef.current) return recognitionRef.current;
 
-    const SR =
-      typeof window !== "undefined"
-        ? window.SpeechRecognition || window.webkitSpeechRecognition
-        : null;
+    const SR = typeof window !== "undefined" ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
     if (!SR) return null;
 
     const recognition = new SR();

@@ -7,7 +7,7 @@ describe("EndCallDialog", () => {
   it("only promises to save the transcript when saving is on", () => {
     const { rerender } = render(<EndCallDialog onCancel={jest.fn()} onConfirm={jest.fn()} saveTranscripts />);
     expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
-      "We'll analyze your conversation and save the transcript."
+      "We'll analyze your conversation and save the transcript.",
     );
 
     rerender(<EndCallDialog onCancel={jest.fn()} onConfirm={jest.fn()} saveTranscripts={false} />);

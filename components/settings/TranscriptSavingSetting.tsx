@@ -56,7 +56,8 @@ export function TranscriptSavingSetting({ enabled }: { enabled: boolean }) {
               Progress
             </Link>
             , find new words, and see where you got stuck. Voice recordings are never stored.
-            {on && " Turning this off stops saving new calls; transcripts you already saved stay until you delete them."}
+            {on &&
+              " Turning this off stops saving new calls; transcripts you already saved stay until you delete them."}
           </p>
         </div>
         <button

@@ -158,14 +158,17 @@ describe("useToggleFavorite", () => {
     const { Wrapper, queryClient } = createWrapper();
     queryClient.setQueryData(QUERY_KEYS.favoriteIds, new Set<string>());
     let resolveAdd: () => void = () => {};
-    addFavorite.mockImplementation(() => new Promise<void>((resolve) => { resolveAdd = resolve; }));
+    addFavorite.mockImplementation(
+      () =>
+        new Promise<void>((resolve) => {
+          resolveAdd = resolve;
+        }),
+    );
 
     const { result } = renderHook(() => useToggleFavorite(), { wrapper: Wrapper });
     result.current.mutate({ word: WORD, favorite: true });
 
-    await waitFor(() =>
-      expect(queryClient.getQueryData<Set<string>>(QUERY_KEYS.favoriteIds)?.has("w1")).toBe(true)
-    );
+    await waitFor(() => expect(queryClient.getQueryData<Set<string>>(QUERY_KEYS.favoriteIds)?.has("w1")).toBe(true));
 
     resolveAdd();
     await waitFor(() => expect(result.current.isSuccess).toBe(true));

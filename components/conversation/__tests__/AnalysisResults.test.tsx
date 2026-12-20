@@ -31,8 +31,7 @@ const NO_SPEECH: LanguageAnalysis = {
   vocabulary: 0,
   engagement: 0,
   relevancy: 0,
-  summary:
-    "We didn't catch any speech this time. Check your microphone and try speaking a few sentences next session.",
+  summary: "We didn't catch any speech this time. Check your microphone and try speaking a few sentences next session.",
   strengths: [],
   corrections: [],
 };
@@ -84,9 +83,7 @@ describe("AnalysisResults", () => {
   });
 
   it("shows an empty state when there are no corrections", () => {
-    render(
-      <AnalysisResults analysis={{ ...ANALYSIS, corrections: [] }} isLoading={false} durationSeconds={60} />
-    );
+    render(<AnalysisResults analysis={{ ...ANALYSIS, corrections: [] }} isLoading={false} durationSeconds={60} />);
     expect(screen.queryByRole("list", { name: "Corrections" })).not.toBeInTheDocument();
     expect(screen.getByText(/no corrections this time/i)).toBeInTheDocument();
   });
@@ -105,6 +102,8 @@ describe("AnalysisResults", () => {
 
   it("explains that the conversation was still saved when analysis is unavailable", () => {
     render(<AnalysisResults analysis={null} isLoading={false} durationSeconds={60} />);
-    expect(screen.getByText(/couldn't analyze this conversation, but it still counts toward your streak/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/couldn't analyze this conversation, but it still counts toward your streak/i),
+    ).toBeInTheDocument();
   });
 });

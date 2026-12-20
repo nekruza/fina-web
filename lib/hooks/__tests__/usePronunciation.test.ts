@@ -72,7 +72,11 @@ async function playAndFinish(result: { current: ReturnType<typeof usePronunciati
 }
 
 /** Starts `play` expecting the fallback path, waits for an utterance, fires its onend, then awaits completion. */
-async function playAndFinishFallback(result: { current: ReturnType<typeof usePronunciation> }, text: string, key: string) {
+async function playAndFinishFallback(
+  result: { current: ReturnType<typeof usePronunciation> },
+  text: string,
+  key: string,
+) {
   const promise = result.current.play(text, key);
   await waitFor(() => expect(MockUtterance.instances.length).toBeGreaterThan(0));
   act(() => MockUtterance.instances[MockUtterance.instances.length - 1].onend?.());
@@ -100,13 +104,17 @@ describe("primary path — /api/tts", () => {
       expect.objectContaining({
         method: "POST",
         body: JSON.stringify({ text: "hola", voiceId: "Diego", language: "spanish" }),
-      })
+      }),
     );
   });
 
   it("sets loadingKey while the request is in flight, then playingKey once playback starts", async () => {
     let resolveFetch: (v: unknown) => void = () => {};
-    mockFetch().mockReturnValue(new Promise((resolve) => { resolveFetch = resolve; }));
+    mockFetch().mockReturnValue(
+      new Promise((resolve) => {
+        resolveFetch = resolve;
+      }),
+    );
 
     const { result } = renderHook(() => usePronunciation("english"));
 

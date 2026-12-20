@@ -48,9 +48,8 @@ function completeSession(overrides: Record<string, unknown> = {}) {
 function seedProfileLookup(row: Record<string, unknown> | null) {
   supabaseAdmin.calls.length = 0;
   supabaseAdmin.from.mockImplementation((table: string) => {
-    const { createQueryBuilder } = jest.requireActual<typeof import("@/test-utils/supabase-mock")>(
-      "@/test-utils/supabase-mock"
-    );
+    const { createQueryBuilder } =
+      jest.requireActual<typeof import("@/test-utils/supabase-mock")>("@/test-utils/supabase-mock");
     const builder = createQueryBuilder({ data: row, error: null });
     supabaseAdmin.calls.push({ table, builder });
     return builder;
@@ -66,9 +65,8 @@ beforeEach(() => {
   retrieveSession.mockResolvedValue(completeSession());
   supabaseAdmin.calls.length = 0;
   supabaseAdmin.from.mockImplementation((table: string) => {
-    const { createQueryBuilder } = jest.requireActual<typeof import("@/test-utils/supabase-mock")>(
-      "@/test-utils/supabase-mock"
-    );
+    const { createQueryBuilder } =
+      jest.requireActual<typeof import("@/test-utils/supabase-mock")>("@/test-utils/supabase-mock");
     const builder = createQueryBuilder({ data: null, error: null });
     supabaseAdmin.calls.push({ table, builder });
     return builder;
@@ -189,8 +187,13 @@ describe("stale-session guard", () => {
     seedProfileLookup({ stripe_subscription_id: "sub_1", pro_status: "canceled" });
     retrieveSession.mockResolvedValue(
       completeSession({
-        subscription: { id: "sub_2", status: "active", customer: "cus_123", items: { data: [{ current_period_end: 1_700_000_000 }] } },
-      })
+        subscription: {
+          id: "sub_2",
+          status: "active",
+          customer: "cus_123",
+          items: { data: [{ current_period_end: 1_700_000_000 }] },
+        },
+      }),
     );
 
     await GET(verifyRequest(`?session_id=${STRIPE_SESSION_ID}`));
@@ -205,8 +208,13 @@ describe("stale-session guard", () => {
     seedProfileLookup({ stripe_subscription_id: "sub_2", pro_status: "active" });
     retrieveSession.mockResolvedValue(
       completeSession({
-        subscription: { id: "sub_1", status: "active", customer: "cus_123", items: { data: [{ current_period_end: 1_700_000_000 }] } },
-      })
+        subscription: {
+          id: "sub_1",
+          status: "active",
+          customer: "cus_123",
+          items: { data: [{ current_period_end: 1_700_000_000 }] },
+        },
+      }),
     );
 
     await GET(verifyRequest(`?session_id=${STRIPE_SESSION_ID}`));

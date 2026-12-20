@@ -58,11 +58,17 @@ export function HomeClient() {
   const tutorId = isTutorId(profile?.tutorId) ? profile!.tutorId : DEFAULT_TUTOR_ID;
 
   function handleLanguageChange(id: LanguageId) {
-    updateProfile.mutate({ targetLanguage: id }, { onError: () => toast.error("Couldn't change your language. Please try again.") });
+    updateProfile.mutate(
+      { targetLanguage: id },
+      { onError: () => toast.error("Couldn't change your language. Please try again.") },
+    );
   }
 
   function handleLevelChange(next: UserLevel) {
-    updateProfile.mutate({ level: next }, { onError: () => toast.error("Couldn't change your level. Please try again.") });
+    updateProfile.mutate(
+      { level: next },
+      { onError: () => toast.error("Couldn't change your level. Please try again.") },
+    );
   }
 
   return (
@@ -144,11 +150,16 @@ export function HomeClient() {
         </div>
 
         <aside className="min-w-0">
-          <section className="rounded-[1.75rem] border border-line bg-surface p-5 sm:p-6" aria-labelledby="quick-start-heading">
+          <section
+            className="rounded-[1.75rem] border border-line bg-surface p-5 sm:p-6"
+            aria-labelledby="quick-start-heading"
+          >
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-brand">Quick start</p>
-                <h2 id="quick-start-heading" className="mt-1 font-display text-xl text-ink">Choose your next step</h2>
+                <h2 id="quick-start-heading" className="mt-1 font-display text-xl text-ink">
+                  Choose your next step
+                </h2>
               </div>
               <CalendarDays className="mt-1 h-5 w-5 text-sub" aria-hidden />
             </div>
@@ -163,9 +174,14 @@ export function HomeClient() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-semibold text-ink">Start speaking</span>
-                  <span className="mt-0.5 block text-xs leading-relaxed text-sub">Choose a roleplay and practice aloud</span>
+                  <span className="mt-0.5 block text-xs leading-relaxed text-sub">
+                    Choose a roleplay and practice aloud
+                  </span>
                 </span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-sub transition-transform group-hover:translate-x-0.5" aria-hidden />
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 text-sub transition-transform group-hover:translate-x-0.5"
+                  aria-hidden
+                />
               </Link>
 
               <Link
@@ -177,9 +193,14 @@ export function HomeClient() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-semibold text-ink">Review words</span>
-                  <span className="mt-0.5 block text-xs leading-relaxed text-sub">Learn and manage your vocabulary</span>
+                  <span className="mt-0.5 block text-xs leading-relaxed text-sub">
+                    Learn and manage your vocabulary
+                  </span>
                 </span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-sub transition-transform group-hover:translate-x-0.5" aria-hidden />
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 text-sub transition-transform group-hover:translate-x-0.5"
+                  aria-hidden
+                />
               </Link>
 
               <Link
@@ -193,7 +214,10 @@ export function HomeClient() {
                   <span className="block text-sm font-semibold text-ink">See your progress</span>
                   <span className="mt-0.5 block text-xs leading-relaxed text-sub">Look back at recent practice</span>
                 </span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-sub transition-transform group-hover:translate-x-0.5" aria-hidden />
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 text-sub transition-transform group-hover:translate-x-0.5"
+                  aria-hidden
+                />
               </Link>
 
               <button
@@ -208,7 +232,10 @@ export function HomeClient() {
                   <span className="block text-sm font-semibold text-ink">Share feedback</span>
                   <span className="mt-0.5 block text-xs leading-relaxed text-sub">Help make Fina better</span>
                 </span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-sub transition-transform group-hover:translate-x-0.5" aria-hidden />
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 text-sub transition-transform group-hover:translate-x-0.5"
+                  aria-hidden
+                />
               </button>
             </div>
           </section>
@@ -225,10 +252,15 @@ export function HomeClient() {
             <MessageSquare className="h-5 w-5" aria-hidden />
           </span>
           <span className="min-w-0 flex-1">
-            <span id="mobile-feedback-heading" className="block text-sm font-semibold text-ink">Give us feedback</span>
+            <span id="mobile-feedback-heading" className="block text-sm font-semibold text-ink">
+              Give us feedback
+            </span>
             <span className="mt-0.5 block text-xs leading-relaxed text-sub">Help make Fina better</span>
           </span>
-          <ArrowRight className="h-4 w-4 shrink-0 text-sub transition-transform group-hover:translate-x-0.5" aria-hidden />
+          <ArrowRight
+            className="h-4 w-4 shrink-0 text-sub transition-transform group-hover:translate-x-0.5"
+            aria-hidden
+          />
         </button>
       </section>
 

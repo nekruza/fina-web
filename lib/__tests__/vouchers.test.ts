@@ -12,11 +12,11 @@ describe("normalizeVoucherCode / isValidVoucherCode", () => {
   it("trims and upper-cases", () => expect(normalizeVoucherCode("  fina-2026 ")).toBe("FINA-2026"));
 
   it.each(["FINA", "FINA-7KQ2-M9XD", "SUMMER_2026", "A".repeat(40)])("accepts %s", (code) =>
-    expect(isValidVoucherCode(code)).toBe(true)
+    expect(isValidVoucherCode(code)).toBe(true),
   );
 
   it.each(["", "ABC", "A".repeat(41), "fina-2026", "FINA 2026", "FINA!"])("rejects %p", (code) =>
-    expect(isValidVoucherCode(code)).toBe(false)
+    expect(isValidVoucherCode(code)).toBe(false),
   );
 });
 
@@ -38,7 +38,9 @@ describe("generateVoucherCode", () => {
 });
 
 describe("isRedeemStatus", () => {
-  it.each(["ok", "invalid", "exhausted", "has_subscription"])("accepts %s", (s) => expect(isRedeemStatus(s)).toBe(true));
+  it.each(["ok", "invalid", "exhausted", "has_subscription"])("accepts %s", (s) =>
+    expect(isRedeemStatus(s)).toBe(true),
+  );
   it.each(["nope", null, undefined, 1, "toString"])("rejects %p", (s) => expect(isRedeemStatus(s)).toBe(false));
 });
 
@@ -101,7 +103,12 @@ describe("parseVoucherCreate", () => {
 
   it("treats blank strings as unset", () => {
     const r = parseVoucherCreate({ code: "", maxRedemptions: "", startsAt: "", expiresAt: "", durationDays: "" });
-    expect(r.ok && r.value).toMatchObject({ max_redemptions: null, starts_at: null, expires_at: null, duration_days: 365 });
+    expect(r.ok && r.value).toMatchObject({
+      max_redemptions: null,
+      starts_at: null,
+      expires_at: null,
+      duration_days: 365,
+    });
   });
 
   it.each([

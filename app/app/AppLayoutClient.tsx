@@ -33,7 +33,9 @@ export function AppLayoutClient({ children, userId, userEmail, avatarUrl }: AppL
         </a>
         <AppSidebar userEmail={userEmail} avatarUrl={avatarUrl} />
         <main id="main-content" className="min-w-0 flex-1">
-          <div className="mx-auto w-full max-w-[1440px] px-5 pb-28 pt-6 sm:px-8 sm:pt-8 md:px-10 md:pb-10 lg:px-12 lg:pt-10">{children}</div>
+          <div className="mx-auto w-full max-w-[1440px] px-5 pb-28 pt-6 sm:px-8 sm:pt-8 md:px-10 md:pb-10 lg:px-12 lg:pt-10">
+            {children}
+          </div>
         </main>
         <Toaster position="top-right" />
         <UnhandledErrorNotifier />

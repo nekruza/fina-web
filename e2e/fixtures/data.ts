@@ -75,7 +75,7 @@ export function analysisFixture(overrides: Partial<LanguageAnalysis> = {}): Lang
       {
         original: "Yo tiene hambre",
         corrected: "Yo tengo hambre",
-        explanation: "The first person singular of \"tener\" is \"tengo\".",
+        explanation: 'The first person singular of "tener" is "tengo".',
       },
     ],
     ...overrides,

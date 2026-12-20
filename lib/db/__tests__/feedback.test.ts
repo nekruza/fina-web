@@ -27,7 +27,12 @@ describe("submitFeedback", () => {
   it("throws on error", async () => {
     const mock = createSupabaseMock({ tables: { feedback: { data: null, error: { message: "boom" } } } });
     await expect(
-      submitFeedback(mock as never, { type: "compliment", message: "Nice app", userId: "u1", userEmail: "u1@test.com" })
+      submitFeedback(mock as never, {
+        type: "compliment",
+        message: "Nice app",
+        userId: "u1",
+        userEmail: "u1@test.com",
+      }),
     ).rejects.toMatchObject({ message: "boom" });
   });
 });

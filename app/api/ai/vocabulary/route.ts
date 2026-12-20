@@ -36,8 +36,10 @@ export async function POST(req: NextRequest) {
   }
 
   const profileRow = await getProfileRow(supabase, user.id);
-  const language: LanguageId = isLanguageId(profileRow?.target_language) ? profileRow!.target_language as LanguageId : "english";
-  const level: UserLevel = isUserLevel(profileRow?.user_level) ? profileRow!.user_level as UserLevel : "beginner";
+  const language: LanguageId = isLanguageId(profileRow?.target_language)
+    ? (profileRow!.target_language as LanguageId)
+    : "english";
+  const level: UserLevel = isUserLevel(profileRow?.user_level) ? (profileRow!.user_level as UserLevel) : "beginner";
 
   const existing = await findExistingLesson(supabase, user.id, topic.toLowerCase(), difficulty);
   if (existing) {

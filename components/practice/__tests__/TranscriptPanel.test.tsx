@@ -23,7 +23,7 @@ function renderPanel(messages: Message[] = MESSAGES) {
       isVisible
       tutorName="Luna"
       nativeLanguage="spanish"
-    />
+    />,
   );
 }
 
@@ -46,9 +46,7 @@ describe("TranscriptPanel copy", () => {
     fireEvent.click(screen.getByRole("button", { name: "Copy transcript" }));
 
     await waitFor(() =>
-      expect(writeText).toHaveBeenCalledWith(
-        "Luna: Hello! How are you today?\nYou: I am good, thanks."
-      )
+      expect(writeText).toHaveBeenCalledWith("Luna: Hello! How are you today?\nYou: I am good, thanks."),
     );
     expect(toast.success).toHaveBeenCalledWith("Transcript copied");
   });
@@ -94,10 +92,7 @@ describe("TranscriptPanel", () => {
     expect(await screen.findByText("¡Hola! ¿Cómo estás hoy?")).toBeInTheDocument();
     expect(screen.queryByText("Hello! How are you today?")).not.toBeInTheDocument();
 
-    expect(global.fetch).toHaveBeenCalledWith(
-      "/api/ai/translate",
-      expect.objectContaining({ method: "POST" })
-    );
+    expect(global.fetch).toHaveBeenCalledWith("/api/ai/translate", expect.objectContaining({ method: "POST" }));
     const body = JSON.parse((global.fetch as jest.Mock).mock.calls[0][1].body);
     expect(body).toEqual({ text: "Hello! How are you today?", targetLanguage: "spanish" });
 
@@ -152,7 +147,7 @@ describe("TranscriptPanel", () => {
           tutorName="Luna"
           nativeLanguage="spanish"
           onClose={onClose}
-        />
+        />,
       );
       return onClose;
     }
@@ -197,7 +192,7 @@ describe("TranscriptPanel", () => {
           tutorName="Luna"
           nativeLanguage="spanish"
           onClose={jest.fn()}
-        />
+        />,
       );
       expect(container).toBeEmptyDOMElement();
     });
@@ -218,7 +213,7 @@ describe("TranscriptPanel", () => {
         isVisible={false}
         tutorName="Luna"
         nativeLanguage="spanish"
-      />
+      />,
     );
     expect(container).toBeEmptyDOMElement();
   });

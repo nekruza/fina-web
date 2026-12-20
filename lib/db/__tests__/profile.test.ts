@@ -44,7 +44,9 @@ describe("getProfileRow", () => {
   });
 
   it("returns null when the row does not exist (PGRST116)", async () => {
-    const mock = createSupabaseMock({ tables: { profiles: { data: null, error: { message: "no rows", code: "PGRST116" } } } });
+    const mock = createSupabaseMock({
+      tables: { profiles: { data: null, error: { message: "no rows", code: "PGRST116" } } },
+    });
     const row = await getProfileRow(mock as never, "missing");
     expect(row).toBeNull();
   });
@@ -62,7 +64,7 @@ describe("upsertProfile", () => {
     const builder = mock.builderFor("profiles");
     expect(builder.upsert).toHaveBeenCalledWith(
       { id: "u1", email: "u1@test.com" },
-      { onConflict: "id", ignoreDuplicates: false }
+      { onConflict: "id", ignoreDuplicates: false },
     );
   });
 
@@ -97,7 +99,12 @@ describe("parseCompletedDays", () => {
 describe("markStudyPlanDayComplete", () => {
   it("merges the new day with existing days, sorted", async () => {
     const mock = createSupabaseMock({
-      tables: { profiles: [{ data: ROW, error: null }, { data: null, error: null }] },
+      tables: {
+        profiles: [
+          { data: ROW, error: null },
+          { data: null, error: null },
+        ],
+      },
     });
     const days = await markStudyPlanDayComplete(mock as never, "u1", 5);
     expect(days).toEqual([1, 2, 5]);
@@ -106,7 +113,12 @@ describe("markStudyPlanDayComplete", () => {
 
   it("starts from an empty list when the profile has none", async () => {
     const mock = createSupabaseMock({
-      tables: { profiles: [{ data: { ...ROW, study_plan_completed_days: null }, error: null }, { data: null, error: null }] },
+      tables: {
+        profiles: [
+          { data: { ...ROW, study_plan_completed_days: null }, error: null },
+          { data: null, error: null },
+        ],
+      },
     });
     const days = await markStudyPlanDayComplete(mock as never, "u1", 3);
     expect(days).toEqual([3]);
@@ -123,7 +135,12 @@ describe("ensureStudyPlanStartDate", () => {
 
   it("sets and returns a new start date when missing", async () => {
     const mock = createSupabaseMock({
-      tables: { profiles: [{ data: { ...ROW, study_plan_start_date: null }, error: null }, { data: null, error: null }] },
+      tables: {
+        profiles: [
+          { data: { ...ROW, study_plan_start_date: null }, error: null },
+          { data: null, error: null },
+        ],
+      },
     });
     const date = await ensureStudyPlanStartDate(mock as never, "u1");
     expect(date).toMatch(/^\d{4}-\d{2}-\d{2}T/);
@@ -152,7 +169,11 @@ describe("updateStreak", () => {
   it("throws on error", async () => {
     const mock = createSupabaseMock({ tables: { profiles: { data: null, error: { message: "boom" } } } });
     await expect(
-      updateStreak(mock as never, "u1", { currentStreak: 1, lastConversationDate: "2026-09-13", weeklyActivity: [] as boolean[] })
+      updateStreak(mock as never, "u1", {
+        currentStreak: 1,
+        lastConversationDate: "2026-09-13",
+        weeklyActivity: [] as boolean[],
+      }),
     ).rejects.toMatchObject({ message: "boom" });
   });
 });

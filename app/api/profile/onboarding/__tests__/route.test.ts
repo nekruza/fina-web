@@ -16,10 +16,7 @@ const VALID_BODY = {
   goal: 10,
 };
 
-function mockSupabase(opts: {
-  user?: SupabaseMockConfig["user"];
-  existingProfile?: Record<string, unknown> | null;
-}) {
+function mockSupabase(opts: { user?: SupabaseMockConfig["user"]; existingProfile?: Record<string, unknown> | null }) {
   const { user = USER, existingProfile = null } = opts;
   const mock = createSupabaseMock({
     user,
@@ -77,7 +74,7 @@ describe("POST /api/profile/onboarding", () => {
       const res = await POST(req({ ...VALID_BODY, motivation }));
       expect(res.status).toBe(200);
       expect(writePayload(mock, "profiles", "update").learning_motivation).toBe(motivation);
-    }
+    },
   );
 
   it.each([0, 1, 2])("returns a safe JSON error if database operation %i fails", async (failedOperation) => {
@@ -86,24 +83,29 @@ describe("POST /api/profile/onboarding", () => {
       message: 'new row violates check constraint "profiles_learning_motivation_check"',
       details: "Private row contents",
     };
-    createClient.mockResolvedValue(createSupabaseMock({
-      user: USER,
-      tables: {
-        profiles: [0, 1, 2].map((operation) => ({
-          data: null,
-          error: operation === failedOperation ? databaseError : null,
-        })),
-      },
-    }));
+    createClient.mockResolvedValue(
+      createSupabaseMock({
+        user: USER,
+        tables: {
+          profiles: [0, 1, 2].map((operation) => ({
+            data: null,
+            error: operation === failedOperation ? databaseError : null,
+          })),
+        },
+      }),
+    );
     const log = jest.spyOn(console, "error").mockImplementation(() => {});
     try {
       const res = await POST(req(VALID_BODY));
       expect(res.status).toBe(500);
       await expect(res.json()).resolves.toEqual({ error: "Unable to save your plan. Please try again." });
-      expect(log).toHaveBeenCalledWith("[onboarding] Profile setup failed " + JSON.stringify({
-        code: databaseError.code,
-        message: databaseError.message,
-      }));
+      expect(log).toHaveBeenCalledWith(
+        "[onboarding] Profile setup failed " +
+          JSON.stringify({
+            code: databaseError.code,
+            message: databaseError.message,
+          }),
+      );
     } finally {
       log.mockRestore();
     }
@@ -187,7 +189,9 @@ describe("POST /api/profile/onboarding", () => {
 
     // Only the onboarding update should have written to `profiles`; ensureStudyPlanStartDate
     // must not issue a second update when the row already has a start date.
-    const updateCalls = mock.calls.filter((c) => c.table === "profiles" && (c.builder.update as jest.Mock).mock.calls.length > 0);
+    const updateCalls = mock.calls.filter(
+      (c) => c.table === "profiles" && (c.builder.update as jest.Mock).mock.calls.length > 0,
+    );
     expect(updateCalls).toHaveLength(1);
   });
 
@@ -197,7 +201,7 @@ describe("POST /api/profile/onboarding", () => {
     await POST(req(VALID_BODY));
 
     expect(writePayload(mock, "profiles", "update", 1)).toEqual(
-      expect.objectContaining({ study_plan_start_date: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T/) })
+      expect.objectContaining({ study_plan_start_date: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T/) }),
     );
   });
 

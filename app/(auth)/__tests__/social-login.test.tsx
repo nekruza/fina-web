@@ -34,10 +34,12 @@ describe.each([
     const provider = "Google";
     render(<Page />);
     fireEvent.click(screen.getByRole("button", { name: `Continue with ${provider}` }));
-    await waitFor(() => expect(signInWithOAuth).toHaveBeenCalledWith({
-      provider: provider.toLowerCase(),
-      options: { redirectTo: `${window.location.origin}/auth/callback?next=%2Fapp%2Fstudy-plan` },
-    }));
+    await waitFor(() =>
+      expect(signInWithOAuth).toHaveBeenCalledWith({
+        provider: provider.toLowerCase(),
+        options: { redirectTo: `${window.location.origin}/auth/callback?next=%2Fapp%2Fstudy-plan` },
+      }),
+    );
     expect(track).toHaveBeenCalledWith("Auth Started", { method: provider.toLowerCase() });
     expect(screen.getByRole("button", { name: "Redirecting…" })).toBeDisabled();
     expect(screen.getByRole("button", { name: emailButton })).toBeDisabled();
@@ -56,10 +58,12 @@ describe.each([
     useSearchParams.mockReturnValue(new URLSearchParams("next=https://example.com"));
     render(<Page />);
     fireEvent.click(screen.getByRole("button", { name: "Continue with Google" }));
-    await waitFor(() => expect(signInWithOAuth).toHaveBeenCalledWith({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/auth/callback?next=%2Fapp` },
-    }));
+    await waitFor(() =>
+      expect(signInWithOAuth).toHaveBeenCalledWith({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}/auth/callback?next=%2Fapp` },
+      }),
+    );
   });
 
   it("shows a provider error and allows a retry", async () => {

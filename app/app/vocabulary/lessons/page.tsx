@@ -46,8 +46,9 @@ export default function LessonsPage() {
   const deleteLesson = useDeleteGeneratedLesson();
 
   const predefinedLessons = useMemo(
-    () => (isSearching ? searchPredefinedLessons(debouncedQuery, targetLanguage) : getPredefinedLessons(targetLanguage)),
-    [isSearching, debouncedQuery, targetLanguage]
+    () =>
+      isSearching ? searchPredefinedLessons(debouncedQuery, targetLanguage) : getPredefinedLessons(targetLanguage),
+    [isSearching, debouncedQuery, targetLanguage],
   );
 
   const generatedLessons = generatedData?.lessons ?? [];
@@ -61,7 +62,9 @@ export default function LessonsPage() {
   }
 
   function hrefFor(lesson: Lesson): string {
-    return lesson.isUserGenerated ? `/app/vocabulary/lessons/g-${lesson.supabaseId}` : `/app/vocabulary/lessons/${lesson.id}`;
+    return lesson.isUserGenerated
+      ? `/app/vocabulary/lessons/g-${lesson.supabaseId}`
+      : `/app/vocabulary/lessons/${lesson.id}`;
   }
 
   function confirmDelete() {

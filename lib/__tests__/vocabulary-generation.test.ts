@@ -134,11 +134,7 @@ describe("parseGeneratedWords", () => {
   });
 
   it("drops items missing required fields", () => {
-    const words = parseGeneratedWords(
-      JSON.stringify([VALID_ITEM, { word: "onlyWord" }]),
-      "greetings",
-      "easy"
-    );
+    const words = parseGeneratedWords(JSON.stringify([VALID_ITEM, { word: "onlyWord" }]), "greetings", "easy");
     expect(words).toHaveLength(1);
   });
 
@@ -146,17 +142,13 @@ describe("parseGeneratedWords", () => {
     const words = parseGeneratedWords(
       JSON.stringify([{ ...VALID_ITEM, difficulty: "impossible" }]),
       "greetings",
-      "hard"
+      "hard",
     );
     expect(words[0].difficulty).toBe("hard");
   });
 
   it("drops an invalid partOfSpeech rather than the whole item", () => {
-    const words = parseGeneratedWords(
-      JSON.stringify([{ ...VALID_ITEM, partOfSpeech: "gerund" }]),
-      "greetings",
-      "easy"
-    );
+    const words = parseGeneratedWords(JSON.stringify([{ ...VALID_ITEM, partOfSpeech: "gerund" }]), "greetings", "easy");
     expect(words).toHaveLength(1);
     expect(words[0].partOfSpeech).toBeUndefined();
   });
@@ -206,7 +198,13 @@ describe("lessonFromWords", () => {
   });
 
   it("records the language the lesson was generated in", () => {
-    const lesson = lessonFromWords({ id: "abc", topic: "greetings", difficulty: "easy", words, language: "english_uk" });
+    const lesson = lessonFromWords({
+      id: "abc",
+      topic: "greetings",
+      difficulty: "easy",
+      words,
+      language: "english_uk",
+    });
     expect(lesson.language).toBe("english_uk");
   });
 

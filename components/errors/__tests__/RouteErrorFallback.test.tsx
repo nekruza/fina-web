@@ -59,7 +59,10 @@ describe("route error pages", () => {
     const error = new Error("boom");
     render(<Page error={error} reset={jest.fn()} />);
 
-    expect(captureException).toHaveBeenCalledWith(error, expect.objectContaining({ tags: { error_boundary: boundary } }));
+    expect(captureException).toHaveBeenCalledWith(
+      error,
+      expect.objectContaining({ tags: { error_boundary: boundary } }),
+    );
     expect(screen.getByRole("alert")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: link[0] })).toHaveAttribute("href", link[1]);

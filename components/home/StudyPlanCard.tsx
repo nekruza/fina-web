@@ -84,7 +84,10 @@ export function StudyPlanCard({ userId, tutorId, studyPlanStartDate, completedDa
   const weekStart = (week - 1) * 7;
 
   return (
-    <section className="overflow-hidden rounded-[1.75rem] border border-line bg-surface" aria-labelledby="study-plan-heading">
+    <section
+      className="overflow-hidden rounded-[1.75rem] border border-line bg-surface"
+      aria-labelledby="study-plan-heading"
+    >
       <div className="px-5 pt-5 pb-3 sm:px-7">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-brand">

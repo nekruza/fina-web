@@ -39,9 +39,7 @@ export const GoalReachedBanner: FC<GoalReachedBannerProps> = ({ minutes, onKeepT
     role="status"
     className="flex flex-wrap items-center gap-2 px-4 py-2.5 rounded-xl bg-[#4ade80]/10 border border-[#4ade80]/25"
   >
-    <p className="flex-1 min-w-[12rem] text-sm text-white/90">
-      {`🎉 You reached your ${minutes}-minute goal!`}
-    </p>
+    <p className="flex-1 min-w-[12rem] text-sm text-white/90">{`🎉 You reached your ${minutes}-minute goal!`}</p>
     <button
       type="button"
       onClick={onKeepTalking}

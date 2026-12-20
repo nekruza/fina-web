@@ -65,226 +65,239 @@ export function useInworldRealtime(): UseInworldRealtimeReturn {
    */
   const responseActiveRef = useRef(false);
 
-  const handleDataChannelMessage = useCallback((event: MessageEvent) => {
-    let parsed: Record<string, unknown>;
-    try {
-      parsed = JSON.parse(event.data as string);
-    } catch {
-      return;
-    }
+  const handleDataChannelMessage = useCallback(
+    (event: MessageEvent) => {
+      let parsed: Record<string, unknown>;
+      try {
+        parsed = JSON.parse(event.data as string);
+      } catch {
+        return;
+      }
 
-    const type = parsed.type as string;
-    console.log("[inworld event]", type, parsed);
+      const type = parsed.type as string;
+      console.log("[inworld event]", type, parsed);
 
-    if (type === "response.created") responseActiveRef.current = true;
-    if (type === "response.done") responseActiveRef.current = false;
+      if (type === "response.created") responseActiveRef.current = true;
+      if (type === "response.done") responseActiveRef.current = false;
 
-    if (type === "error") {
-      const providerError = parsed.error as { message?: string; code?: string } | undefined;
-      // A cancel that crosses with the response finishing on the server is
-      // answered with "nothing to cancel". The call is fine, so don't end it.
-      if (isCancelNotActive(providerError)) return;
-      setError(providerError?.message ?? "Your tutor couldn’t respond. Please start a new conversation.");
-      setAgentState("idle");
-      return;
-    }
-
-    if (type === "response.done") {
-      const response = parsed.response as {
-        status?: string;
-        status_details?: { error?: { message?: string } };
-      } | undefined;
-      if (response?.status === "failed") {
-        setError((previous) => previous ?? response.status_details?.error?.message ?? "Your tutor couldn’t respond. Please start a new conversation.");
+      if (type === "error") {
+        const providerError = parsed.error as { message?: string; code?: string } | undefined;
+        // A cancel that crosses with the response finishing on the server is
+        // answered with "nothing to cancel". The call is fine, so don't end it.
+        if (isCancelNotActive(providerError)) return;
+        setError(providerError?.message ?? "Your tutor couldn’t respond. Please start a new conversation.");
         setAgentState("idle");
         return;
       }
-    }
 
-    if (type === "session.updated") {
-      if (!greetingDoneRef.current) {
-        sendEvent({
-          type: "conversation.item.create",
-          item: {
-            type: "message",
-            role: "user",
-            content: [{ type: "input_text", text: "[BEGIN]" }],
-          },
-        });
-        sendEvent({ type: "response.create" });
+      if (type === "response.done") {
+        const response = parsed.response as
+          | {
+              status?: string;
+              status_details?: { error?: { message?: string } };
+            }
+          | undefined;
+        if (response?.status === "failed") {
+          setError(
+            (previous) =>
+              previous ??
+              response.status_details?.error?.message ??
+              "Your tutor couldn’t respond. Please start a new conversation.",
+          );
+          setAgentState("idle");
+          return;
+        }
       }
-    } else if (type === "response.done" && !greetingDoneRef.current) {
-      greetingDoneRef.current = true;
-      setAgentState("idle");
-      if (!hybridModeRef.current) {
-        // Re-enable interrupt_response now that greeting is complete
-        sendEvent({
-          type: "session.update",
-          session: {
-            audio: {
-              input: {
-                turn_detection: {
-                  type: "semantic_vad",
-                  eagerness: "low",
-                  create_response: true,
-                  interrupt_response: true,
+
+      if (type === "session.updated") {
+        if (!greetingDoneRef.current) {
+          sendEvent({
+            type: "conversation.item.create",
+            item: {
+              type: "message",
+              role: "user",
+              content: [{ type: "input_text", text: "[BEGIN]" }],
+            },
+          });
+          sendEvent({ type: "response.create" });
+        }
+      } else if (type === "response.done" && !greetingDoneRef.current) {
+        greetingDoneRef.current = true;
+        setAgentState("idle");
+        if (!hybridModeRef.current) {
+          // Re-enable interrupt_response now that greeting is complete
+          sendEvent({
+            type: "session.update",
+            session: {
+              audio: {
+                input: {
+                  turn_detection: {
+                    type: "semantic_vad",
+                    eagerness: "low",
+                    create_response: true,
+                    interrupt_response: true,
+                  },
                 },
               },
             },
-          },
-        });
-      }
-    } else if (type === "response.created") {
-      setAgentState("processing");
-    } else if (type === "response.output_audio.started") {
-      setAgentState("speaking");
-    } else if (type === "input_audio_buffer.speech_started") {
-      setAgentState("listening");
-    } else if (type === "input_audio_buffer.speech_stopped") {
-      setAgentState("processing");
-    } else if (type === "response.done") {
-      setAgentState("idle");
-    } else if (type === "response.output_item.done") {
-      // Inworld sends full transcript here (no streaming text deltas)
-      const item = parsed.item as {
-        role?: string;
-        content?: { type: string; text?: string; transcript?: string }[];
-      } | undefined;
-      if (item?.role === "assistant" && item.content) {
-        // The same assistant turn can contain matching output_text and
-        // output_audio parts. Prefer the text part so the caption is added once;
-        // audio-only responses may still arrive as multiple transcript chunks.
-        const textPart = item.content.find(
-          (c) => c.type === "output_text" && (c.text || c.transcript)
-        );
-        const transcript = textPart
-          ? (textPart.text || textPart.transcript || "").trim()
-          : item.content
-              .filter((c) => c.transcript)
-              .map((c) => c.transcript)
-              .join(" ")
-              .trim();
-        if (transcript) {
-          setMessages((prev) => [...prev, { role: "assistant", content: transcript }]);
+          });
         }
-      }
-    } else if (type === "conversation.item.input_audio_transcription.completed") {
-      if (hybridModeRef.current) return; // text items are added directly by sendText()
-      const transcript = (parsed.transcript as string)?.trim();
-      if (transcript) {
-        setMessages((prev) => [...prev, { role: "user", content: transcript }]);
-      }
-    }
-  }, [sendEvent]);
-
-  const connect = useCallback(async (config: RealtimeConfig) => {
-    if (pcRef.current) return;
-    if (!config.sessionId) throw new Error("Start a conversation before connecting");
-    setError(null);
-
-    hybridModeRef.current = config.hybridMode ?? false;
-
-    const configRes = await fetch(`/api/realtime/config?${new URLSearchParams({ sessionId: config.sessionId })}`);
-    if (!configRes.ok) {
-      const body = await configRes.json().catch(() => ({})) as { error?: string };
-      throw new Error(`Failed to fetch realtime config: ${configRes.status} — ${body.error ?? "unknown"}`);
-    }
-    const { iceServers } = await configRes.json() as { iceServers: RTCIceServer[] };
-
-    let micStream: MediaStream | null = null;
-    try {
-      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      micStreamRef.current = micStream;
-
-      const pc = new RTCPeerConnection({ iceServers });
-      pcRef.current = pc;
-
-      const audioTrack = micStream.getAudioTracks()[0];
-      if (config.hybridMode) {
-        // Mute immediately — sends silence so Inworld's VAD never fires,
-        // but the sendrecv SDP connection is identical to normal mode so
-        // AI audio is received and played back correctly.
-        audioTrack.enabled = false;
-      }
-      pc.addTrack(audioTrack, micStream);
-
-      pc.ontrack = (event: RTCTrackEvent) => {
-        if (event.track.kind === "audio") {
-          const remoteStream = new MediaStream([event.track]);
-          setAgentAudioStream(remoteStream);
-          const audio = document.getElementById("inworld-agent-audio") as HTMLAudioElement | null;
-          if (audio) {
-            audio.srcObject = remoteStream;
-            audio.play().catch(() => {});
+      } else if (type === "response.created") {
+        setAgentState("processing");
+      } else if (type === "response.output_audio.started") {
+        setAgentState("speaking");
+      } else if (type === "input_audio_buffer.speech_started") {
+        setAgentState("listening");
+      } else if (type === "input_audio_buffer.speech_stopped") {
+        setAgentState("processing");
+      } else if (type === "response.done") {
+        setAgentState("idle");
+      } else if (type === "response.output_item.done") {
+        // Inworld sends full transcript here (no streaming text deltas)
+        const item = parsed.item as
+          | {
+              role?: string;
+              content?: { type: string; text?: string; transcript?: string }[];
+            }
+          | undefined;
+        if (item?.role === "assistant" && item.content) {
+          // The same assistant turn can contain matching output_text and
+          // output_audio parts. Prefer the text part so the caption is added once;
+          // audio-only responses may still arrive as multiple transcript chunks.
+          const textPart = item.content.find((c) => c.type === "output_text" && (c.text || c.transcript));
+          const transcript = textPart
+            ? (textPart.text || textPart.transcript || "").trim()
+            : item.content
+                .filter((c) => c.transcript)
+                .map((c) => c.transcript)
+                .join(" ")
+                .trim();
+          if (transcript) {
+            setMessages((prev) => [...prev, { role: "assistant", content: transcript }]);
           }
         }
-      };
+      } else if (type === "conversation.item.input_audio_transcription.completed") {
+        if (hybridModeRef.current) return; // text items are added directly by sendText()
+        const transcript = (parsed.transcript as string)?.trim();
+        if (transcript) {
+          setMessages((prev) => [...prev, { role: "user", content: transcript }]);
+        }
+      }
+    },
+    [sendEvent],
+  );
 
-      const dc = pc.createDataChannel("oai-events");
-      dcRef.current = dc;
+  const connect = useCallback(
+    async (config: RealtimeConfig) => {
+      if (pcRef.current) return;
+      if (!config.sessionId) throw new Error("Start a conversation before connecting");
+      setError(null);
 
-      dc.onopen = () => {
-        const sessionUpdate: Record<string, unknown> = {
-          type: "realtime",
-          model: config.model,
-          instructions: config.instructions,
-          output_modalities: ["audio", "text"],
-          audio: {
-            output: {
-              model: config.ttsModel ?? DEFAULT_TTS_MODEL,
-              voice: config.voice,
-            },
-          },
+      hybridModeRef.current = config.hybridMode ?? false;
+
+      const configRes = await fetch(`/api/realtime/config?${new URLSearchParams({ sessionId: config.sessionId })}`);
+      if (!configRes.ok) {
+        const body = (await configRes.json().catch(() => ({}))) as { error?: string };
+        throw new Error(`Failed to fetch realtime config: ${configRes.status} — ${body.error ?? "unknown"}`);
+      }
+      const { iceServers } = (await configRes.json()) as { iceServers: RTCIceServer[] };
+
+      let micStream: MediaStream | null = null;
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        micStreamRef.current = micStream;
+
+        const pc = new RTCPeerConnection({ iceServers });
+        pcRef.current = pc;
+
+        const audioTrack = micStream.getAudioTracks()[0];
+        if (config.hybridMode) {
+          // Mute immediately — sends silence so Inworld's VAD never fires,
+          // but the sendrecv SDP connection is identical to normal mode so
+          // AI audio is received and played back correctly.
+          audioTrack.enabled = false;
+        }
+        pc.addTrack(audioTrack, micStream);
+
+        pc.ontrack = (event: RTCTrackEvent) => {
+          if (event.track.kind === "audio") {
+            const remoteStream = new MediaStream([event.track]);
+            setAgentAudioStream(remoteStream);
+            const audio = document.getElementById("inworld-agent-audio") as HTMLAudioElement | null;
+            if (audio) {
+              audio.srcObject = remoteStream;
+              audio.play().catch(() => {});
+            }
+          }
         };
 
-        if (config.ttsLanguage) {
-          sessionUpdate.providerData = { tts: { language: config.ttsLanguage } };
-        }
+        const dc = pc.createDataChannel("oai-events");
+        dcRef.current = dc;
 
-        // Only include audio input config (VAD/transcription) when NOT in hybrid mode
-        if (!config.hybridMode) {
-          (sessionUpdate.audio as Record<string, unknown>).input = {
-            transcription: { model: "assemblyai/universal-streaming-multilingual" },
-            turn_detection: {
-              type: "semantic_vad",
-              eagerness: "low",
-              create_response: true,
-              interrupt_response: false,
+        dc.onopen = () => {
+          const sessionUpdate: Record<string, unknown> = {
+            type: "realtime",
+            model: config.model,
+            instructions: config.instructions,
+            output_modalities: ["audio", "text"],
+            audio: {
+              output: {
+                model: config.ttsModel ?? DEFAULT_TTS_MODEL,
+                voice: config.voice,
+              },
             },
           };
+
+          if (config.ttsLanguage) {
+            sessionUpdate.providerData = { tts: { language: config.ttsLanguage } };
+          }
+
+          // Only include audio input config (VAD/transcription) when NOT in hybrid mode
+          if (!config.hybridMode) {
+            (sessionUpdate.audio as Record<string, unknown>).input = {
+              transcription: { model: "assemblyai/universal-streaming-multilingual" },
+              turn_detection: {
+                type: "semantic_vad",
+                eagerness: "low",
+                create_response: true,
+                interrupt_response: false,
+              },
+            };
+          }
+
+          sendEvent({ type: "session.update", session: sessionUpdate });
+          setIsConnected(true);
+        };
+
+        dc.onmessage = handleDataChannelMessage;
+
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+
+        const sdpRes = await fetch("/api/realtime/connect", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sdp: offer.sdp, sessionId: config.sessionId }),
+        });
+
+        if (!sdpRes.ok) {
+          const errBody = (await sdpRes.json().catch(() => ({}))) as { error?: string; detail?: string };
+          console.error("[useInworldRealtime] SDP error:", sdpRes.status, errBody);
+          throw new Error(`SDP exchange failed: ${sdpRes.status} — ${errBody.detail ?? errBody.error ?? "unknown"}`);
         }
 
-        sendEvent({ type: "session.update", session: sessionUpdate });
-        setIsConnected(true);
-      };
-
-      dc.onmessage = handleDataChannelMessage;
-
-      const offer = await pc.createOffer();
-      await pc.setLocalDescription(offer);
-
-      const sdpRes = await fetch("/api/realtime/connect", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sdp: offer.sdp, sessionId: config.sessionId }),
-      });
-
-      if (!sdpRes.ok) {
-        const errBody = await sdpRes.json().catch(() => ({})) as { error?: string; detail?: string };
-        console.error("[useInworldRealtime] SDP error:", sdpRes.status, errBody);
-        throw new Error(`SDP exchange failed: ${sdpRes.status} — ${errBody.detail ?? errBody.error ?? "unknown"}`);
+        const answerSdp = await sdpRes.text();
+        await pc.setRemoteDescription({ type: "answer", sdp: answerSdp });
+      } catch (err) {
+        micStream?.getTracks().forEach((t) => t.stop());
+        micStreamRef.current = null;
+        pcRef.current?.close();
+        pcRef.current = null;
+        throw err;
       }
-
-      const answerSdp = await sdpRes.text();
-      await pc.setRemoteDescription({ type: "answer", sdp: answerSdp });
-    } catch (err) {
-      micStream?.getTracks().forEach((t) => t.stop());
-      micStreamRef.current = null;
-      pcRef.current?.close();
-      pcRef.current = null;
-      throw err;
-    }
-  }, [sendEvent, handleDataChannelMessage]);
+    },
+    [sendEvent, handleDataChannelMessage],
+  );
 
   const disconnect = useCallback(() => {
     dcRef.current?.close();
@@ -304,17 +317,20 @@ export function useInworldRealtime(): UseInworldRealtimeReturn {
     setMessages([]);
   }, []);
 
-  const sendTextMessage = useCallback((text: string) => {
-    sendEvent({
-      type: "conversation.item.create",
-      item: {
-        type: "message",
-        role: "user",
-        content: [{ type: "input_text", text }],
-      },
-    });
-    sendEvent({ type: "response.create" });
-  }, [sendEvent]);
+  const sendTextMessage = useCallback(
+    (text: string) => {
+      sendEvent({
+        type: "conversation.item.create",
+        item: {
+          type: "message",
+          role: "user",
+          content: [{ type: "input_text", text }],
+        },
+      });
+      sendEvent({ type: "response.create" });
+    },
+    [sendEvent],
+  );
 
   const cancelResponse = useCallback(() => {
     if (!responseActiveRef.current) return;
@@ -329,19 +345,22 @@ export function useInworldRealtime(): UseInworldRealtimeReturn {
     });
   }, []);
 
-  const sendText = useCallback((text: string) => {
-    if (!dcRef.current || dcRef.current.readyState !== "open") return;
-    sendEvent({
-      type: "conversation.item.create",
-      item: {
-        type: "message",
-        role: "user",
-        content: [{ type: "input_text", text }],
-      },
-    });
-    sendEvent({ type: "response.create" });
-    setMessages((prev) => [...prev, { role: "user", content: text }]);
-  }, [sendEvent]);
+  const sendText = useCallback(
+    (text: string) => {
+      if (!dcRef.current || dcRef.current.readyState !== "open") return;
+      sendEvent({
+        type: "conversation.item.create",
+        item: {
+          type: "message",
+          role: "user",
+          content: [{ type: "input_text", text }],
+        },
+      });
+      sendEvent({ type: "response.create" });
+      setMessages((prev) => [...prev, { role: "user", content: text }]);
+    },
+    [sendEvent],
+  );
 
   const interrupt = useCallback(() => {
     cancelResponse();

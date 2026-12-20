@@ -33,8 +33,7 @@ export function buildProfileSummary(input: BuildProfileSummaryInput): ProfileSum
 
   const email = user.email ?? row?.email ?? "";
 
-  const fullName =
-    typeof user.user_metadata?.full_name === "string" ? (user.user_metadata.full_name as string) : null;
+  const fullName = typeof user.user_metadata?.full_name === "string" ? (user.user_metadata.full_name as string) : null;
   const displayName = row?.display_name || fullName || (email ? email.split("@")[0] : "") || "there";
 
   const rawLevel = row?.user_level ?? null;

@@ -129,7 +129,7 @@ describe("DELETE /api/account", () => {
         expect(cancelSubscription).toHaveBeenCalledWith("sub_123");
         expect(res.status).toBe(200);
         await expect(res.json()).resolves.toEqual({ ok: true, authDeleted: false });
-      }
+      },
     );
 
     it("returns 502 and deletes nothing when cancellation fails", async () => {

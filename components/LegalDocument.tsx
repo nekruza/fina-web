@@ -49,7 +49,10 @@ export function LegalSection({ title, children }: { title: string; children: Rea
   const id = slugify(title);
   return (
     <section aria-labelledby={id} className="mt-14 scroll-mt-24 first:mt-0">
-      <h2 id={id} className="font-display fina-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em] text-ink">
+      <h2
+        id={id}
+        className="font-display fina-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em] text-ink"
+      >
         {title}
       </h2>
       <div className="mt-4 space-y-4 text-[16px] leading-[1.7] text-ink/85">{children}</div>

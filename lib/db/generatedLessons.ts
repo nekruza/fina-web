@@ -11,7 +11,10 @@ import type { Lesson } from "@/lib/types/vocabulary";
  */
 export function sanitizeSearchQuery(raw: string | null | undefined): string {
   if (!raw) return "";
-  const cleaned = raw.replace(/[,()%*"]/g, "").trim().slice(0, 50);
+  const cleaned = raw
+    .replace(/[,()%*"]/g, "")
+    .trim()
+    .slice(0, 50);
   return cleaned.length >= 2 ? cleaned : "";
 }
 
@@ -20,7 +23,7 @@ export async function saveGeneratedLesson(
   userId: string,
   lesson: Lesson,
   topic: string,
-  difficulty: string
+  difficulty: string,
 ): Promise<string> {
   const { data, error } = await sb
     .from("generated_lessons")
@@ -36,23 +39,20 @@ export async function saveGeneratedLesson(
 export async function listGeneratedLessons(
   sb: SupabaseClient,
   userId: string,
-  opts: { page?: number; pageSize?: number; query?: string } = {}
+  opts: { page?: number; pageSize?: number; query?: string } = {},
 ): Promise<{ lessons: Lesson[]; totalCount: number }> {
   const page = opts.page ?? 1;
   const pageSize = opts.pageSize ?? 50;
   const from = (page - 1) * pageSize;
   const to = from + pageSize - 1;
 
-  let query = sb
-    .from("generated_lessons")
-    .select("*", { count: "exact" })
-    .or(`user_id.eq.${userId},is_global.eq.true`);
+  let query = sb.from("generated_lessons").select("*", { count: "exact" }).or(`user_id.eq.${userId},is_global.eq.true`);
 
   const search = sanitizeSearchQuery(opts.query);
   if (search) {
     const pattern = `%${search}%`;
     query = query.or(
-      `topic.ilike.${pattern},lesson_data->>title.ilike.${pattern},lesson_data->>description.ilike.${pattern}`
+      `topic.ilike.${pattern},lesson_data->>title.ilike.${pattern},lesson_data->>description.ilike.${pattern}`,
     );
   }
 
@@ -72,7 +72,7 @@ export async function listGeneratedLessons(
 export async function getGeneratedLesson(
   sb: SupabaseClient,
   userId: string,
-  supabaseId: string
+  supabaseId: string,
 ): Promise<Lesson | null> {
   const { data, error } = await sb
     .from("generated_lessons")
@@ -98,7 +98,7 @@ export async function findExistingLesson(
   sb: SupabaseClient,
   userId: string,
   topic: string,
-  difficulty: string
+  difficulty: string,
 ): Promise<Lesson | null> {
   const { data, error } = await sb
     .from("generated_lessons")

@@ -5,7 +5,11 @@ import { sectionHeading, shell } from "./styles";
 
 export function FAQ() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20 border-t border-line px-4 py-20 sm:px-6 md:py-28">
+    <section
+      id="faq"
+      aria-labelledby="faq-title"
+      className="scroll-mt-20 border-t border-line px-4 py-20 sm:px-6 md:py-28"
+    >
       <div className={`${shell} grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20`}>
         <div className="self-start lg:sticky lg:top-28">
           <h2 id="faq-title" className={sectionHeading}>

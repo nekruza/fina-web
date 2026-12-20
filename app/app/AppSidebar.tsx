@@ -7,16 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useFeedbackDialog } from "@/components/FeedbackProvider";
 import { VoucherButton } from "@/components/VoucherButton";
 import { resetMixpanel } from "@/lib/mixpanel";
-import {
-  Home,
-  Mic,
-  BookOpen,
-  CalendarDays,
-  TrendingUp,
-  LogOut,
-  MessageSquare,
-  UserPlus,
-} from "lucide-react";
+import { Home, Mic, BookOpen, CalendarDays, TrendingUp, LogOut, MessageSquare, UserPlus } from "lucide-react";
 
 const navItems = [
   { href: "/app", label: "Home", icon: Home },
@@ -36,7 +27,15 @@ interface AppSidebarProps {
   avatarUrl: string | null;
 }
 
-function UserAvatar({ avatarUrl, initials, size = "md" }: { avatarUrl: string | null; initials: string; size?: "sm" | "md" }) {
+function UserAvatar({
+  avatarUrl,
+  initials,
+  size = "md",
+}: {
+  avatarUrl: string | null;
+  initials: string;
+  size?: "sm" | "md";
+}) {
   const dimensions = size === "sm" ? 32 : 40;
 
   return (
@@ -155,7 +154,10 @@ export const AppSidebar: FC<AppSidebarProps> = ({ userEmail, avatarUrl }) => {
       </aside>
 
       <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-line bg-cream/95 px-5 backdrop-blur md:hidden">
-        <Link href="/app" className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand">
+        <Link
+          href="/app"
+          className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
+        >
           <Image src="/logo.png" alt="Fina" width={32} height={32} className="rounded-lg" priority />
           <span className="font-display text-xl text-ink">Fina</span>
         </Link>
@@ -171,14 +173,23 @@ export const AppSidebar: FC<AppSidebarProps> = ({ userEmail, avatarUrl }) => {
             </Link>
           </div>
         ) : (
-          <Link href="/login" className="rounded-md text-sm font-semibold text-accent-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-brand">
+          <Link
+            href="/login"
+            className="rounded-md text-sm font-semibold text-accent-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-brand"
+          >
             Sign in
           </Link>
         )}
       </header>
 
-      <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface/95 px-2 backdrop-blur md:hidden">
-        <div className="flex items-center justify-around gap-1" style={{ paddingBottom: "max(8px, env(safe-area-inset-bottom))", paddingTop: "8px" }}>
+      <nav
+        aria-label="Mobile navigation"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface/95 px-2 backdrop-blur md:hidden"
+      >
+        <div
+          className="flex items-center justify-around gap-1"
+          style={{ paddingBottom: "max(8px, env(safe-area-inset-bottom))", paddingTop: "8px" }}
+        >
           {navItems.map(({ href, label, icon: Icon }) => {
             const active = isActive(pathname, href);
             return (

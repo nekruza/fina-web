@@ -102,10 +102,7 @@ export function isTutorId(v: unknown): v is TutorId {
 }
 
 export function getTutorById(id?: string | null): Tutor {
-  return (
-    TUTORS.find((t) => t.id === id) ??
-    TUTORS.find((t) => t.id === DEFAULT_TUTOR_ID)!
-  );
+  return TUTORS.find((t) => t.id === id) ?? TUTORS.find((t) => t.id === DEFAULT_TUTOR_ID)!;
 }
 
 export function tutorVoice(tutor: Tutor, language: LanguageId): string {

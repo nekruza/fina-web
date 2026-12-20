@@ -17,14 +17,10 @@ export const AudioWaveform: FC<AudioWaveformProps> = ({
   variant,
   className = "",
 }) => {
-  const [aiBars, setAiBars] = useState<number[]>(() =>
-    Array.from({ length: barCount }, () => 4)
-  );
+  const [aiBars, setAiBars] = useState<number[]>(() => Array.from({ length: barCount }, () => 4));
   const rafRef = useRef<number | null>(null);
   // Per-bar independent phase offsets so they don't move in sync
-  const phaseRef = useRef<number[]>(
-    Array.from({ length: barCount }, (_, i) => i * 1.3)
-  );
+  const phaseRef = useRef<number[]>(Array.from({ length: barCount }, (_, i) => i * 1.3));
 
   useEffect(() => {
     if (variant !== "ai") return;
@@ -32,10 +28,7 @@ export const AudioWaveform: FC<AudioWaveformProps> = ({
     if (!isActive) return;
 
     // Each bar has its own speed so they feel independent
-    const speeds = Array.from(
-      { length: barCount },
-      (_, i) => 0.04 + (i % 3) * 0.018
-    );
+    const speeds = Array.from({ length: barCount }, (_, i) => 0.04 + (i % 3) * 0.018);
 
     const tick = () => {
       phaseRef.current = phaseRef.current.map((p, i) => p + speeds[i]);

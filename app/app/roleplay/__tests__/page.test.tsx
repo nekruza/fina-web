@@ -75,10 +75,13 @@ describe("RoleplayPage delete confirmation", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Delete" }));
 
-    expect(mutate).toHaveBeenCalledWith("custom-1", expect.objectContaining({
-      onSuccess: expect.any(Function),
-      onError: expect.any(Function),
-    }));
+    expect(mutate).toHaveBeenCalledWith(
+      "custom-1",
+      expect.objectContaining({
+        onSuccess: expect.any(Function),
+        onError: expect.any(Function),
+      }),
+    );
     expect(toast.success).toHaveBeenCalledWith("Roleplay deleted");
     expect(toast.error).not.toHaveBeenCalled();
     expect(screen.queryByText("Delete roleplay?")).not.toBeInTheDocument();

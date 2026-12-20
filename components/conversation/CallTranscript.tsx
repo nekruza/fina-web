@@ -26,9 +26,7 @@ function CorrectionNote({ correction }: { correction: Correction }) {
         <span className="sr-only">Better: </span>
         <ins className="font-semibold text-accent-brand no-underline">{correction.corrected}</ins>
       </p>
-      {correction.explanation && (
-        <p className="mt-0.5 text-sm leading-relaxed text-sub">{correction.explanation}</p>
-      )}
+      {correction.explanation && <p className="mt-0.5 text-sm leading-relaxed text-sub">{correction.explanation}</p>}
     </div>
   );
 }
@@ -43,10 +41,7 @@ export function CallTranscript({ messages, tutorName, corrections, notice }: Cal
   const copiedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(copiedTimer.current), []);
 
-  const { byIndex, unmatched } = useMemo(
-    () => matchCorrections(messages, corrections ?? []),
-    [messages, corrections]
-  );
+  const { byIndex, unmatched } = useMemo(() => matchCorrections(messages, corrections ?? []), [messages, corrections]);
 
   const handleCopy = async () => {
     try {
@@ -98,14 +93,18 @@ export function CallTranscript({ messages, tutorName, corrections, notice }: Cal
               return (
                 <li
                   key={i}
-                  className={marks ? "border-l-2 border-hot pl-3" : isUser ? "border-l-2 border-line pl-3" : "pl-[14px]"}
+                  className={
+                    marks ? "border-l-2 border-hot pl-3" : isUser ? "border-l-2 border-line pl-3" : "pl-[14px]"
+                  }
                 >
                   <p className={speakerClass}>
                     {isUser ? "You" : tutorName}
                     {marks && <span className="ml-2 normal-case tracking-normal text-hot">Worth fixing</span>}
                   </p>
                   <p className="mt-1 whitespace-pre-wrap text-[15px] leading-relaxed text-ink">{m.content}</p>
-                  {marks?.map((c, j) => <CorrectionNote key={j} correction={c} />)}
+                  {marks?.map((c, j) => (
+                    <CorrectionNote key={j} correction={c} />
+                  ))}
                 </li>
               );
             })}
@@ -165,9 +164,7 @@ export function TranscriptSaveNotice({ status, onKeep }: { status: TranscriptSav
   return (
     <div className="flex flex-col gap-3 rounded-2xl bg-cream p-4 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-sm leading-relaxed text-ink" aria-live="polite">
-        {status === "error"
-          ? "Couldn't save this transcript."
-          : "This transcript disappears when you leave this page."}
+        {status === "error" ? "Couldn't save this transcript." : "This transcript disappears when you leave this page."}
       </p>
       <button type="button" onClick={onKeep} className={actionClass}>
         {status === "error" ? "Try again" : "Keep my transcripts"}

@@ -33,7 +33,5 @@ export default async function globalSetup() {
     }
   }
 
-  console.log(
-    `[e2e] warmed ${ROUTES.length} routes in ${Math.round((Date.now() - started) / 1000)}s`
-  );
+  console.log(`[e2e] warmed ${ROUTES.length} routes in ${Math.round((Date.now() - started) / 1000)}s`);
 }

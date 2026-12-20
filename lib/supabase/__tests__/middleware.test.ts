@@ -4,9 +4,7 @@ import { updateSession } from "../middleware";
 const getUser = jest.fn();
 let capturedCookieHandlers: {
   getAll: () => Array<{ name: string; value: string }>;
-  setAll: (
-    cookies: Array<{ name: string; value: string; options?: object }>
-  ) => void;
+  setAll: (cookies: Array<{ name: string; value: string; options?: object }>) => void;
 };
 
 jest.mock("@supabase/ssr", () => ({
@@ -40,9 +38,7 @@ describe("pathname forwarding", () => {
 
     const res = await updateSession(request("/app/dashboard"));
 
-    expect(res.headers.get("x-middleware-request-x-pathname")).toBe(
-      "/app/dashboard"
-    );
+    expect(res.headers.get("x-middleware-request-x-pathname")).toBe("/app/dashboard");
   });
 
   it("forwards the pathname on public routes too", async () => {
@@ -53,17 +49,15 @@ describe("pathname forwarding", () => {
 });
 
 describe("protected app routes", () => {
-  it.each([
-    "/app",
-    "/app/dashboard",
-    "/app/settings",
-    "/app/sessions/abc",
-  ])("redirects a signed-out visitor from %s to login", async (pathname) => {
-    const res = await updateSession(request(pathname));
+  it.each(["/app", "/app/dashboard", "/app/settings", "/app/sessions/abc"])(
+    "redirects a signed-out visitor from %s to login",
+    async (pathname) => {
+      const res = await updateSession(request(pathname));
 
-    expect(res.status).toBe(307);
-    expect(new URL(res.headers.get("location")!).pathname).toBe("/login");
-  });
+      expect(res.status).toBe(307);
+      expect(new URL(res.headers.get("location")!).pathname).toBe("/login");
+    },
+  );
 
   it("preserves the original path as a next param", async () => {
     const res = await updateSession(request("/app/vocabulary"));
@@ -117,14 +111,11 @@ describe("temporary development auth bypass", () => {
 });
 
 describe("public routes", () => {
-  it.each(["/", "/pricing", "/login"])(
-    "does not gate %s",
-    async (pathname) => {
-      const res = await updateSession(request(pathname));
+  it.each(["/", "/pricing", "/login"])("does not gate %s", async (pathname) => {
+    const res = await updateSession(request(pathname));
 
-      expect(res.headers.get("location")).toBeNull();
-    }
-  );
+    expect(res.headers.get("location")).toBeNull();
+  });
 
   // The guard is a raw `startsWith("/app")`, so any future top-level route
   // beginning with "app" (e.g. /application-form) would be gated too. No such
@@ -148,11 +139,7 @@ describe("session refresh", () => {
   it("builds the client with the public project credentials", async () => {
     await updateSession(request("/"));
 
-    expect(createServerClient).toHaveBeenCalledWith(
-      "https://project.supabase.co",
-      "anon-key",
-      expect.any(Object)
-    );
+    expect(createServerClient).toHaveBeenCalledWith("https://project.supabase.co", "anon-key", expect.any(Object));
   });
 
   it("reads the request cookies for the session", async () => {
@@ -164,9 +151,7 @@ describe("session refresh", () => {
 
   it("writes refreshed cookies onto the response", async () => {
     getUser.mockImplementation(async () => {
-      capturedCookieHandlers.setAll([
-        { name: "sb-access-token", value: "fresh-token", options: { path: "/" } },
-      ]);
+      capturedCookieHandlers.setAll([{ name: "sb-access-token", value: "fresh-token", options: { path: "/" } }]);
       return { data: { user: { id: "user-1" } } };
     });
 

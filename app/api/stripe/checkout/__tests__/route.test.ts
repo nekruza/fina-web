@@ -149,7 +149,7 @@ describe("checkout session creation", () => {
             },
           },
         ],
-      })
+      }),
     );
   });
 
@@ -188,9 +188,7 @@ describe("checkout session creation", () => {
     await POST(checkoutRequest({ plan: "monthly" }));
 
     const args = createCheckoutSession.mock.calls[0][0];
-    expect(args.success_url).toBe(
-      "http://localhost/api/stripe/verify-purchase?session_id={CHECKOUT_SESSION_ID}"
-    );
+    expect(args.success_url).toBe("http://localhost/api/stripe/verify-purchase?session_id={CHECKOUT_SESSION_ID}");
     expect(args.cancel_url).toBe("http://localhost/app/settings?canceled=1");
   });
 

@@ -5,16 +5,10 @@ import { needsOnboarding } from "@/lib/onboarding-storage";
 import { isAuthDisabled, TEMPORARY_AUTH_USER } from "@/lib/auth-config";
 import { AppLayoutClient } from "./AppLayoutClient";
 
-export default async function AppLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const bypassAuth = isAuthDisabled();
   const supabase = bypassAuth ? null : await createClient();
-  const user = bypassAuth
-    ? TEMPORARY_AUTH_USER
-    : (await supabase!.auth.getUser()).data.user;
+  const user = bypassAuth ? TEMPORARY_AUTH_USER : (await supabase!.auth.getUser()).data.user;
 
   if (!user) redirect("/login");
 
@@ -38,11 +32,7 @@ export default async function AppLayout({
 
   return (
     <div className="flex min-h-screen flex-col bg-cream md:flex-row">
-      <AppLayoutClient
-        userId={user.id}
-        userEmail={user.email ?? null}
-        avatarUrl={avatarUrl}
-      >
+      <AppLayoutClient userId={user.id} userEmail={user.email ?? null} avatarUrl={avatarUrl}>
         {children}
       </AppLayoutClient>
     </div>

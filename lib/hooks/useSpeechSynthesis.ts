@@ -18,13 +18,7 @@ export function useSpeechSynthesis() {
 
     const loadVoices = () => {
       const voices = window.speechSynthesis.getVoices();
-      const preferred = [
-        "Google US English",
-        "Daniel",
-        "Alex",
-        "Microsoft David",
-        "Google UK English Male",
-      ];
+      const preferred = ["Google US English", "Daniel", "Alex", "Microsoft David", "Google UK English Male"];
       for (const name of preferred) {
         const found = voices.find((v) => v.name.includes(name));
         if (found) {
@@ -115,13 +109,13 @@ export function useSpeechSynthesis() {
               index++;
               speakNext();
             },
-            lang
+            lang,
           );
         };
         speakNext();
       });
     },
-    [speakChunk]
+    [speakChunk],
   );
 
   // ── Kokoro primary + Web Speech fallback ────────────────────────────────────
@@ -182,7 +176,7 @@ export function useSpeechSynthesis() {
         setIsSpeaking(false);
       }
     },
-    [speakFallback]
+    [speakFallback],
   );
 
   const cancel = useCallback(() => {

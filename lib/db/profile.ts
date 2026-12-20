@@ -15,7 +15,7 @@ export async function getProfileRow(sb: SupabaseClient, userId: string): Promise
 
 export async function upsertProfile(
   sb: SupabaseClient,
-  row: { id: string; email: string | null } & ProfileUpdate
+  row: { id: string; email: string | null } & ProfileUpdate,
 ): Promise<void> {
   const { error } = await sb.from("profiles").upsert(row, { onConflict: "id", ignoreDuplicates: false });
   if (error) throw error;

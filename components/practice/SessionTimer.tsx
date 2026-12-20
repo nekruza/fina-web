@@ -8,10 +8,7 @@ interface SessionTimerProps {
   isRunning: boolean;
 }
 
-export const SessionTimer: FC<SessionTimerProps> = ({
-  formatted,
-  isRunning,
-}) => (
+export const SessionTimer: FC<SessionTimerProps> = ({ formatted, isRunning }) => (
   <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-sm">
     <div className="relative">
       <Clock className="w-3.5 h-3.5 text-white/60" aria-hidden />

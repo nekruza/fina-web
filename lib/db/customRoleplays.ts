@@ -43,7 +43,7 @@ export async function listCustomRoleplays(sb: SupabaseClient, userId: string): P
 export async function getCustomRoleplay(
   sb: SupabaseClient,
   userId: string,
-  id: string
+  id: string,
 ): Promise<CustomRoleplayRecord | null> {
   const { data, error } = await sb.from("custom_roleplays").select("*").eq("user_id", userId).eq("id", id).single();
 
@@ -58,7 +58,7 @@ export async function getCustomRoleplay(
 export async function saveCustomRoleplay(
   sb: SupabaseClient,
   userId: string,
-  data: CustomRoleplayData
+  data: CustomRoleplayData,
 ): Promise<string> {
   const { data: row, error } = await sb
     .from("custom_roleplays")

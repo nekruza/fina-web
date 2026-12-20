@@ -51,7 +51,7 @@ it.each([{}, { code: 123 }, { code: "ab" }, { code: "has spaces" }, "not json"])
     expect(res.status).toBe(400);
     await expect(res.json()).resolves.toEqual({ error: REDEEM_ERRORS.invalid.message, status: "invalid" });
     expect(rpc).not.toHaveBeenCalled();
-  }
+  },
 );
 
 it("normalizes the code and redeems it for the signed-in user", async () => {

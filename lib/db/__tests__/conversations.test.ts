@@ -52,7 +52,7 @@ describe("stateless conversations", () => {
         durationSeconds: 120,
         analysis: ANALYSIS,
         messageCount: 10,
-      })
+      }),
     ).resolves.toBeUndefined();
 
     expect(mock.callCountFor("conversation_sessions")).toBe(0);
@@ -173,7 +173,7 @@ describe("saved conversations", () => {
         analysis: ANALYSIS,
         updated_at: expect.any(String),
       }),
-      { onConflict: "id" }
+      { onConflict: "id" },
     );
   });
 
@@ -204,7 +204,7 @@ describe("saved conversations", () => {
         level: "beginner",
         durationSeconds: 0,
         messages: [],
-      })
+      }),
     ).rejects.toEqual({ message: "rls" });
   });
 
@@ -249,6 +249,6 @@ describe("requireActiveSession", () => {
         error: "invalid_session",
       });
       expect(mock.callCountFor("conversation_sessions")).toBe(0);
-    }
+    },
   );
 });

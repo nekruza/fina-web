@@ -2,9 +2,7 @@ import { isAuthDisabled, TEMPORARY_AUTH_USER } from "@/lib/auth-config";
 
 describe("temporary auth configuration", () => {
   it("enables the bypass only when development mode and the explicit flag are both set", () => {
-    expect(
-      isAuthDisabled({ NODE_ENV: "development", NEXT_PUBLIC_FINA_AUTH_DISABLED: "true" })
-    ).toBe(true);
+    expect(isAuthDisabled({ NODE_ENV: "development", NEXT_PUBLIC_FINA_AUTH_DISABLED: "true" })).toBe(true);
   });
 
   it.each([

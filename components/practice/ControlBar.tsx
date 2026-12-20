@@ -1,15 +1,7 @@
 "use client";
 
 import { FC } from "react";
-import {
-  Subtitles,
-  Lightbulb,
-  Square,
-  Video,
-  VideoOff,
-  StopCircle,
-  MessageSquare,
-} from "lucide-react";
+import { Subtitles, Lightbulb, Square, Video, VideoOff, StopCircle, MessageSquare } from "lucide-react";
 
 interface ControlBarProps {
   onToggleCaptions: () => void;
@@ -37,15 +29,7 @@ interface ControlButtonProps {
   disabled?: boolean;
 }
 
-const ControlButton: FC<ControlButtonProps> = ({
-  icon,
-  label,
-  onClick,
-  active,
-  pressed,
-  danger,
-  disabled,
-}) => (
+const ControlButton: FC<ControlButtonProps> = ({ icon, label, onClick, active, pressed, danger, disabled }) => (
   <button
     type="button"
     onClick={onClick}
@@ -54,11 +38,7 @@ const ControlButton: FC<ControlButtonProps> = ({
     aria-pressed={pressed}
     className="group relative flex shrink-0 items-center justify-center w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full transition-all duration-200 motion-safe:hover:scale-110 motion-safe:active:scale-95 disabled:opacity-40 disabled:hover:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4ade80]"
     style={{
-      background: danger
-        ? "rgba(239, 68, 68, 0.9)"
-        : active
-          ? "rgba(74, 222, 128, 0.18)"
-          : "rgba(255, 255, 255, 0.1)",
+      background: danger ? "rgba(239, 68, 68, 0.9)" : active ? "rgba(74, 222, 128, 0.18)" : "rgba(255, 255, 255, 0.1)",
       border: active ? "1px solid rgba(74, 222, 128, 0.4)" : "1px solid rgba(255, 255, 255, 0.1)",
     }}
   >

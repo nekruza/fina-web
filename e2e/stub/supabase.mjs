@@ -106,9 +106,7 @@ const server = createServer((req, res) => {
   // getUser() is what middleware uses to decide whether /app is reachable, so
   // this endpoint alone determines "signed in" for the whole server side.
   if (pathname === "/auth/v1/user") {
-    return isSignedIn(req)
-      ? send(res, 200, E2E_USER)
-      : send(res, 401, { message: "invalid claim: missing sub claim" });
+    return isSignedIn(req) ? send(res, 200, E2E_USER) : send(res, 401, { message: "invalid claim: missing sub claim" });
   }
 
   if (pathname === "/auth/v1/token") return send(res, 200, session());
