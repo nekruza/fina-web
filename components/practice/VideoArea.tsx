@@ -126,9 +126,7 @@ export const VideoArea: FC<VideoAreaProps> = ({
         <div
           className="relative flex-1 md:w-1/2 rounded-2xl overflow-hidden bg-gradient-to-br from-[#121826] to-[#0a0d14] transition-all duration-500"
           style={{
-            border: isUserSpeaking
-              ? "1px solid rgba(74, 222, 128, 0.35)"
-              : "1px solid rgba(255, 255, 255, 0.06)",
+            border: isUserSpeaking ? "1px solid rgba(74, 222, 128, 0.35)" : "1px solid rgba(255, 255, 255, 0.06)",
             boxShadow: isUserSpeaking
               ? "0 0 30px rgba(74, 222, 128, 0.16), inset 0 0 60px rgba(74, 222, 128, 0.04)"
               : "inset 0 0 80px rgba(0,0,0,0.4)",
@@ -150,9 +148,7 @@ export const VideoArea: FC<VideoAreaProps> = ({
                 style={{
                   background: avatarUrl ? "transparent" : "linear-gradient(135deg, #4ade80, #2E5E3E)",
                   color: "#0a0d14",
-                  boxShadow: isUserSpeaking
-                    ? "0 0 40px rgba(74, 222, 128, 0.35)"
-                    : "0 0 0 rgba(74, 222, 128, 0)",
+                  boxShadow: isUserSpeaking ? "0 0 40px rgba(74, 222, 128, 0.35)" : "0 0 0 rgba(74, 222, 128, 0)",
                 }}
               >
                 {avatarUrl ? (

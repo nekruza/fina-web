@@ -58,7 +58,9 @@ describe("getCustomRoleplay", () => {
   });
 
   it("returns null on PGRST116", async () => {
-    const mock = createSupabaseMock({ tables: { custom_roleplays: { data: null, error: { code: "PGRST116", message: "no rows" } } } });
+    const mock = createSupabaseMock({
+      tables: { custom_roleplays: { data: null, error: { code: "PGRST116", message: "no rows" } } },
+    });
     expect(await getCustomRoleplay(mock as never, "u1", "missing")).toBeNull();
   });
 
@@ -121,7 +123,9 @@ describe("customRoleplayTitleExists", () => {
   });
 
   it("returns false on PGRST116", async () => {
-    const mock = createSupabaseMock({ tables: { custom_roleplays: { data: null, error: { code: "PGRST116", message: "no rows" } } } });
+    const mock = createSupabaseMock({
+      tables: { custom_roleplays: { data: null, error: { code: "PGRST116", message: "no rows" } } },
+    });
     expect(await customRoleplayTitleExists(mock as never, "u1", "New title")).toBe(false);
   });
 
@@ -132,7 +136,12 @@ describe("customRoleplayTitleExists", () => {
 });
 
 describe("validateCustomRoleplay", () => {
-  const VALID = { title: "Ordering coffee", userRole: "Customer", aiRole: "Barista", scenario: "You are at a cafe ordering." };
+  const VALID = {
+    title: "Ordering coffee",
+    userRole: "Customer",
+    aiRole: "Barista",
+    scenario: "You are at a cafe ordering.",
+  };
 
   it("passes valid input", () => expect(validateCustomRoleplay(VALID)).toBeNull());
 
@@ -146,17 +155,23 @@ describe("validateCustomRoleplay", () => {
     expect(validateCustomRoleplay({ ...VALID, userRole: "A" })).toBe("User role must be at least 2 characters"));
 
   it("rejects a long user role", () =>
-    expect(validateCustomRoleplay({ ...VALID, userRole: "x".repeat(31) })).toBe("User role must be less than 30 characters"));
+    expect(validateCustomRoleplay({ ...VALID, userRole: "x".repeat(31) })).toBe(
+      "User role must be less than 30 characters",
+    ));
 
   it("rejects a short AI role", () =>
     expect(validateCustomRoleplay({ ...VALID, aiRole: "A" })).toBe("AI role must be at least 2 characters"));
 
   it("rejects a long AI role", () =>
-    expect(validateCustomRoleplay({ ...VALID, aiRole: "x".repeat(31) })).toBe("AI role must be less than 30 characters"));
+    expect(validateCustomRoleplay({ ...VALID, aiRole: "x".repeat(31) })).toBe(
+      "AI role must be less than 30 characters",
+    ));
 
   it("rejects a short scenario", () =>
     expect(validateCustomRoleplay({ ...VALID, scenario: "short" })).toBe("Scenario must be at least 10 characters"));
 
   it("rejects a long scenario", () =>
-    expect(validateCustomRoleplay({ ...VALID, scenario: "x".repeat(201) })).toBe("Scenario must be less than 200 characters"));
+    expect(validateCustomRoleplay({ ...VALID, scenario: "x".repeat(201) })).toBe(
+      "Scenario must be less than 200 characters",
+    ));
 });

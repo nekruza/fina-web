@@ -18,7 +18,12 @@ export interface LanguageLevelSwitcherProps {
  * a flag button opens the language list, a level button opens the level
  * list. Uses a popover instead of the mobile bottom-sheet modals.
  */
-export function LanguageLevelSwitcher({ language, level, onLanguageChange, onLevelChange }: LanguageLevelSwitcherProps) {
+export function LanguageLevelSwitcher({
+  language,
+  level,
+  onLanguageChange,
+  onLevelChange,
+}: LanguageLevelSwitcherProps) {
   const [languageOpen, setLanguageOpen] = useState(false);
   const [levelOpen, setLevelOpen] = useState(false);
   const currentLanguage = getLanguage(language);
@@ -26,7 +31,9 @@ export function LanguageLevelSwitcher({ language, level, onLanguageChange, onLev
 
   return (
     <div className="flex items-center gap-1 rounded-2xl border border-line bg-surface p-1 shadow-[0_8px_20px_-18px_rgba(27,26,23,0.35)]">
-      <span className="hidden px-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-sub sm:block">Learning</span>
+      <span className="hidden px-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-sub sm:block">
+        Learning
+      </span>
       <Popover open={languageOpen} onOpenChange={setLanguageOpen}>
         <PopoverTrigger asChild>
           <button

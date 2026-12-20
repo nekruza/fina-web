@@ -38,11 +38,7 @@ test.describe("onboarding", () => {
     await expect(page).toHaveURL(/\/signup\?next=\/onboarding\/complete/);
   });
 
-  test("a signed-in learner finishing setup saves their answers and lands on home", async ({
-    page,
-    context,
-    api,
-  }) => {
+  test("a signed-in learner finishing setup saves their answers and lands on home", async ({ page, context, api }) => {
     await signIn(context, { onboarded: false });
     await page.route("**/api/profile/onboarding", async (r) => {
       // The real handler writes target_language, after which /app stops
@@ -95,7 +91,7 @@ test.describe("onboarding", () => {
     await page.evaluate(() => {
       localStorage.setItem(
         "fina_onboarding",
-        JSON.stringify({ tutor: "luna", language: "spanish", level: "intermediate", motivation: "travel", goal: 10 })
+        JSON.stringify({ tutor: "luna", language: "spanish", level: "intermediate", motivation: "travel", goal: 10 }),
       );
     });
     await page.goto("/onboarding/complete");
@@ -114,10 +110,7 @@ test.describe("route protection", () => {
     await expect(page).toHaveURL(/\/login/);
   });
 
-  test("a signed-in but un-onboarded visitor to /app is sent to onboarding", async ({
-    page,
-    context,
-  }) => {
+  test("a signed-in but un-onboarded visitor to /app is sent to onboarding", async ({ page, context }) => {
     await signIn(context, { onboarded: false });
     await page.goto("/app");
     await expect(page).toHaveURL(/\/onboarding/);

@@ -42,9 +42,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid goal" }, { status: 400 });
   }
 
-  const profileMotivation = typeof motivation === "string"
-    ? PROFILE_MOTIVATIONS.get(motivation)
-    : null;
+  const profileMotivation = typeof motivation === "string" ? PROFILE_MOTIVATIONS.get(motivation) : null;
   if (profileMotivation === undefined) {
     return NextResponse.json({ error: "Invalid motivation" }, { status: 400 });
   }
@@ -60,17 +58,15 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     // Supabase errors are plain objects; log useful fields explicitly, excluding
     // `details`, which can contain the user's full profile row.
-    const failure = error && typeof error === "object"
-      ? error as { code?: unknown; message?: unknown }
-      : {};
-    console.error("[onboarding] Profile setup failed " + JSON.stringify({
-      code: typeof failure.code === "string" ? failure.code : "UNKNOWN",
-      message: typeof failure.message === "string" ? failure.message : "Unexpected database error",
-    }));
-    return NextResponse.json(
-      { error: "Unable to save your plan. Please try again." },
-      { status: 500 }
+    const failure = error && typeof error === "object" ? (error as { code?: unknown; message?: unknown }) : {};
+    console.error(
+      "[onboarding] Profile setup failed " +
+        JSON.stringify({
+          code: typeof failure.code === "string" ? failure.code : "UNKNOWN",
+          message: typeof failure.message === "string" ? failure.message : "Unexpected database error",
+        }),
     );
+    return NextResponse.json({ error: "Unable to save your plan. Please try again." }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true });

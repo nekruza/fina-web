@@ -80,7 +80,7 @@ describe("ErrorBoundary", () => {
         <ErrorBoundary name="test">
           <PriceChart />
         </ErrorBoundary>
-      </>
+      </>,
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Clicked 0" }));
@@ -91,7 +91,7 @@ describe("ErrorBoundary", () => {
     render(
       <ErrorBoundary name="test" fallback={<p>Chart could not load</p>}>
         <PriceChart />
-      </ErrorBoundary>
+      </ErrorBoundary>,
     );
     expect(screen.getByText("Chart could not load")).toBeInTheDocument();
   });
@@ -100,12 +100,10 @@ describe("ErrorBoundary", () => {
     render(
       <ErrorBoundary
         name="test"
-        fallback={({ error, reset }) => (
-          <button onClick={reset}>Failed: {error.message}</button>
-        )}
+        fallback={({ error, reset }) => <button onClick={reset}>Failed: {error.message}</button>}
       >
         <PriceChart />
-      </ErrorBoundary>
+      </ErrorBoundary>,
     );
 
     shouldThrow = false;
@@ -117,7 +115,7 @@ describe("ErrorBoundary", () => {
     const { container } = render(
       <ErrorBoundary name="test" fallback={null}>
         <PriceChart />
-      </ErrorBoundary>
+      </ErrorBoundary>,
     );
     expect(container).toBeEmptyDOMElement();
   });
@@ -126,7 +124,7 @@ describe("ErrorBoundary", () => {
     const { rerender } = render(
       <ErrorBoundary name="test" resetKeys={["a"]}>
         <PriceChart />
-      </ErrorBoundary>
+      </ErrorBoundary>,
     );
     expect(screen.getByRole("alert")).toBeInTheDocument();
 
@@ -134,7 +132,7 @@ describe("ErrorBoundary", () => {
     rerender(
       <ErrorBoundary name="test" resetKeys={["b"]}>
         <PriceChart />
-      </ErrorBoundary>
+      </ErrorBoundary>,
     );
     expect(screen.getByText("Price chart")).toBeInTheDocument();
   });
@@ -143,14 +141,14 @@ describe("ErrorBoundary", () => {
     const { rerender } = render(
       <ErrorBoundary name="test" resetKeys={["a"]}>
         <PriceChart />
-      </ErrorBoundary>
+      </ErrorBoundary>,
     );
 
     shouldThrow = false;
     rerender(
       <ErrorBoundary name="test" resetKeys={["a"]}>
         <PriceChart />
-      </ErrorBoundary>
+      </ErrorBoundary>,
     );
     expect(screen.getByRole("alert")).toBeInTheDocument();
   });

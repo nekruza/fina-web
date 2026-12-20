@@ -7,13 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { track } from "@/lib/mixpanel";
 import { ONBOARDING_LANGUAGE_IDS, LANGUAGE_GREETING, LEVEL_SAMPLES, getLanguage, isLanguageId } from "@/lib/languages";
 import { TUTORS, DEFAULT_TUTOR_ID, getTutorById, isTutorId, type TutorId } from "@/lib/tutors";
-import {
-  LEVEL_OPTIONS,
-  LEVEL_LABEL,
-  MOTIVATIONS,
-  MOTIV_LEAD_IN,
-  GOALS,
-} from "@/lib/data/onboarding";
+import { LEVEL_OPTIONS, LEVEL_LABEL, MOTIVATIONS, MOTIV_LEAD_IN, GOALS } from "@/lib/data/onboarding";
 import { loadOnboarding, saveOnboarding, type OnboardingData } from "@/lib/onboarding-storage";
 import { StepShell } from "@/components/onboarding/StepShell";
 import { ChatBubble } from "@/components/onboarding/ChatBubble";
@@ -200,9 +194,7 @@ export function OnboardingFlow() {
   }
 
   if (step === "tutor") {
-    return (
-      <TutorStep headingRef={headingRef} selected={tutor} onSelect={selectTutor} onContinue={continueFromTutor} />
-    );
+    return <TutorStep headingRef={headingRef} selected={tutor} onSelect={selectTutor} onContinue={continueFromTutor} />;
   }
 
   if (CHAT_STEP_ORDER.includes(step)) {
@@ -213,9 +205,7 @@ export function OnboardingFlow() {
       (step === "motivation" && !!motivation) ||
       (step === "goal" && !!goal);
     const canContinue = hasSelection && (step !== "goal" || signedInChecked);
-    const continueLabel = step === "goal"
-      ? signedIn ? "Finish setup" : "Create my account"
-      : "Continue";
+    const continueLabel = step === "goal" ? (signedIn ? "Finish setup" : "Create my account") : "Continue";
 
     return (
       <StepShell
@@ -223,12 +213,15 @@ export function OnboardingFlow() {
         step={stepIndex}
         total={CHAT_STEP_ORDER.length}
         onBack={goBack}
-        footer={
-          <PrimaryButton label={continueLabel} onClick={continueChatStep} disabled={!canContinue} />
-        }
+        footer={<PrimaryButton label={continueLabel} onClick={continueChatStep} disabled={!canContinue} />}
       >
         {step === "language" && (
-          <LanguageStep headingRef={headingRef} tutorName={tutorObj.name} selected={language} onSelect={selectLanguage} />
+          <LanguageStep
+            headingRef={headingRef}
+            tutorName={tutorObj.name}
+            selected={language}
+            onSelect={selectLanguage}
+          />
         )}
         {step === "level" && language && (
           <LevelStep headingRef={headingRef} language={language} selected={level} onSelect={selectLevel} />
@@ -253,15 +246,7 @@ export function OnboardingFlow() {
 type HeadingRef = RefObject<HTMLElement | null>;
 
 /* ───────── Primary button ───────── */
-function PrimaryButton({
-  label,
-  onClick,
-  disabled,
-}: {
-  label: string;
-  onClick: () => void;
-  disabled?: boolean;
-}) {
+function PrimaryButton({ label, onClick, disabled }: { label: string; onClick: () => void; disabled?: boolean }) {
   return (
     <button
       type="button"
@@ -446,7 +431,12 @@ function MotivationStep({
       <ChatBubble>{`What's pulling you here?`}</ChatBubble>
       <div role="radiogroup" aria-label="What's pulling you here?" className="mt-4 space-y-2">
         {MOTIVATIONS.map((m) => (
-          <OptionRow key={m.id} selected={selected === m.id} onSelect={() => onSelect(m.id)} ariaLabel={`${m.label}: ${m.sub}`}>
+          <OptionRow
+            key={m.id}
+            selected={selected === m.id}
+            onSelect={() => onSelect(m.id)}
+            ariaLabel={`${m.label}: ${m.sub}`}
+          >
             <span className="flex items-center gap-3">
               <span className="text-xl">{m.emoji}</span>
               <span>

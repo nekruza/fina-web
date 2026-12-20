@@ -25,9 +25,7 @@ test.describe("lessons list", () => {
     await signIn(context);
   });
 
-  test("shows lessons for the learner's target language and filters by search", async ({
-    page,
-  }) => {
+  test("shows lessons for the learner's target language and filters by search", async ({ page }) => {
     await page.goto("/app/vocabulary/lessons");
 
     await expect(page.getByText("Daily Life")).toBeVisible();
@@ -82,7 +80,7 @@ test.describe("studying a lesson", () => {
     await expect(page.getByText(`You've learned 2 new words in ${lesson.title}`)).toBeVisible();
 
     const progress = page.waitForRequest(
-      (req) => req.url().includes("/rest/v1/lesson_progress") && req.method() === "POST"
+      (req) => req.url().includes("/rest/v1/lesson_progress") && req.method() === "POST",
     );
     await page.getByRole("button", { name: "Done" }).click();
 
@@ -94,9 +92,7 @@ test.describe("studying a lesson", () => {
     await page.goto(lessonUrl);
     await expect(page.getByText("1 of 2")).toBeVisible();
 
-    const save = page.waitForRequest(
-      (req) => req.url().includes("/rest/v1/favorite_words") && req.method() === "POST"
-    );
+    const save = page.waitForRequest((req) => req.url().includes("/rest/v1/favorite_words") && req.method() === "POST");
     await page.getByRole("button", { name: "Add to favorites" }).click();
 
     expect((await save).postDataJSON()).toMatchObject({ word_id: lesson.vocabularyWords[0].id });
@@ -114,7 +110,7 @@ test.describe("generate words", () => {
 
     await page.getByRole("textbox", { name: "Topic" }).fill("ab");
     await expect(
-      page.getByText("Enter 3-50 characters using letters, numbers, spaces, and basic punctuation.")
+      page.getByText("Enter 3-50 characters using letters, numbers, spaces, and basic punctuation."),
     ).toBeVisible();
     await expect(page.getByRole("button", { name: /Generate 12 words/ })).toBeDisabled();
   });
@@ -126,9 +122,7 @@ test.describe("generate words", () => {
     await page.getByRole("textbox", { name: "Topic" }).fill("cooking a dinner party");
     await page.getByRole("button", { name: /Generate 12 words/ }).click();
 
-    await expect(
-      page.getByRole("heading", { name: "You've used your free word generations" })
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "You've used your free word generations" })).toBeVisible();
   });
 
   test("success navigates to the new generated lesson", async ({ page, api }) => {

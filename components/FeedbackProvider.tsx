@@ -125,7 +125,11 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
                         style={
                           feedbackType === value
                             ? { border: "1.5px solid #2E5E3E", background: "var(--fina-accent-soft)", color: "#1B1A17" }
-                            : { border: "1.5px solid var(--fina-line)", background: "transparent", color: "var(--fina-sub)" }
+                            : {
+                                border: "1.5px solid var(--fina-line)",
+                                background: "transparent",
+                                color: "var(--fina-sub)",
+                              }
                         }
                       >
                         {label}

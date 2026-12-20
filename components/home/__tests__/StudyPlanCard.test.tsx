@@ -36,14 +36,7 @@ describe("StudyPlanCard", () => {
   it("marks both sections done locally, calls the server, and invalidates the profile query on success", async () => {
     markStudyPlanDayComplete.mockResolvedValue([1]);
 
-    render(
-      <StudyPlanCard
-        userId="user-1"
-        tutorId="luna"
-        studyPlanStartDate={START_DATE}
-        completedDays={[]}
-      />
-    );
+    render(<StudyPlanCard userId="user-1" tutorId="luna" studyPlanStartDate={START_DATE} completedDays={[]} />);
 
     fireEvent.click(screen.getByRole("link", { name: /Practice speaking/i }));
     fireEvent.click(screen.getByRole("link", { name: /Learn vocabulary/i }));
@@ -56,20 +49,13 @@ describe("StudyPlanCard", () => {
   it("logs and toasts on a failed server write, and does not invalidate the profile query", async () => {
     markStudyPlanDayComplete.mockRejectedValue(new Error("network down"));
 
-    render(
-      <StudyPlanCard
-        userId="user-1"
-        tutorId="luna"
-        studyPlanStartDate={START_DATE}
-        completedDays={[]}
-      />
-    );
+    render(<StudyPlanCard userId="user-1" tutorId="luna" studyPlanStartDate={START_DATE} completedDays={[]} />);
 
     fireEvent.click(screen.getByRole("link", { name: /Practice speaking/i }));
     fireEvent.click(screen.getByRole("link", { name: /Learn vocabulary/i }));
 
     await waitFor(() =>
-      expect(toast.error).toHaveBeenCalledWith("Couldn't save today's plan progress. It'll retry next time.")
+      expect(toast.error).toHaveBeenCalledWith("Couldn't save today's plan progress. It'll retry next time."),
     );
     expect(console.error).toHaveBeenCalled();
     expect(invalidateQueries).not.toHaveBeenCalled();

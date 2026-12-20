@@ -21,7 +21,9 @@ describe("addFavorite", () => {
   });
 
   it("swallows duplicate-key errors (23505)", async () => {
-    const mock = createSupabaseMock({ tables: { favorite_words: { data: null, error: { code: "23505", message: "dup" } } } });
+    const mock = createSupabaseMock({
+      tables: { favorite_words: { data: null, error: { code: "23505", message: "dup" } } },
+    });
     await expect(addFavorite(mock as never, "u1", WORD)).resolves.toBeUndefined();
   });
 
@@ -63,7 +65,9 @@ describe("getFavorites", () => {
 
 describe("getFavoriteIds", () => {
   it("returns a Set of word ids", async () => {
-    const mock = createSupabaseMock({ tables: { favorite_words: { data: [{ word_id: "w1" }, { word_id: "w2" }], error: null } } });
+    const mock = createSupabaseMock({
+      tables: { favorite_words: { data: [{ word_id: "w1" }, { word_id: "w2" }], error: null } },
+    });
     const ids = await getFavoriteIds(mock as never, "u1");
     expect(ids).toEqual(new Set(["w1", "w2"]));
   });

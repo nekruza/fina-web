@@ -17,10 +17,7 @@ test.describe("settings", () => {
     await expect(page.getByLabel("Target language")).toHaveValue("spanish");
     await expect(page.getByLabel("Level")).toHaveValue("intermediate");
     await expect(page.getByLabel("Translation language")).toHaveValue("english");
-    await expect(page.getByRole("button", { name: "10 min" })).toHaveAttribute(
-      "aria-pressed",
-      "true"
-    );
+    await expect(page.getByRole("button", { name: "10 min" })).toHaveAttribute("aria-pressed", "true");
   });
 
   test("Save changes issues a PATCH to /api/profile", async ({ page, api }) => {
@@ -28,9 +25,7 @@ test.describe("settings", () => {
 
     await page.getByRole("button", { name: "Save changes" }).click();
 
-    await expect
-      .poll(() => api.calls("/api/profile").filter((c) => c.method === "PATCH").length)
-      .toBeGreaterThan(0);
+    await expect.poll(() => api.calls("/api/profile").filter((c) => c.method === "PATCH").length).toBeGreaterThan(0);
   });
 
   test("a free user can open the upgrade dialog and start checkout", async ({ page, api }) => {
@@ -76,8 +71,14 @@ test.describe("settings", () => {
     await api.json(
       "**/api/profile",
       profileFixture({
-        pro: { isPro: true, status: "active", currentPeriodEnd: "2099-01-01T00:00:00.000Z", hasCustomer: true, hasSubscription: true },
-      })
+        pro: {
+          isPro: true,
+          status: "active",
+          currentPeriodEnd: "2099-01-01T00:00:00.000Z",
+          hasCustomer: true,
+          hasSubscription: true,
+        },
+      }),
     );
     await page.goto("/app/settings");
 
@@ -94,8 +95,14 @@ test.describe("settings", () => {
     await api.json(
       "**/api/profile",
       profileFixture({
-        pro: { isPro: true, status: "active", currentPeriodEnd: "2099-01-01T00:00:00.000Z", hasCustomer: true, hasSubscription: true },
-      })
+        pro: {
+          isPro: true,
+          status: "active",
+          currentPeriodEnd: "2099-01-01T00:00:00.000Z",
+          hasCustomer: true,
+          hasSubscription: true,
+        },
+      }),
     );
     await page.goto("/app/settings?upgraded=1");
 
@@ -108,8 +115,14 @@ test.describe("settings", () => {
     await api.json(
       "**/api/profile",
       profileFixture({
-        pro: { isPro: true, status: "active", currentPeriodEnd: "2099-01-01T00:00:00.000Z", hasCustomer: true, hasSubscription: true },
-      })
+        pro: {
+          isPro: true,
+          status: "active",
+          currentPeriodEnd: "2099-01-01T00:00:00.000Z",
+          hasCustomer: true,
+          hasSubscription: true,
+        },
+      }),
     );
     // Stand-in for the billing.stripe.com URL so the redirect stays on-machine.
     await api.json("**/api/stripe/portal", { url: "/app?from=billing-portal" });
@@ -117,9 +130,7 @@ test.describe("settings", () => {
 
     await page.getByRole("button", { name: "Manage subscription" }).click();
 
-    await expect
-      .poll(() => api.calls("/api/stripe/portal").filter((c) => c.method === "POST").length)
-      .toBe(1);
+    await expect.poll(() => api.calls("/api/stripe/portal").filter((c) => c.method === "POST").length).toBe(1);
     await expect(page).toHaveURL(/\/app\?from=billing-portal$/);
   });
 
@@ -143,9 +154,7 @@ test.describe("settings", () => {
     await dialog.getByLabel(/Type DELETE to confirm/i).fill("DELETE");
     await dialog.getByRole("button", { name: "Delete account" }).click();
 
-    await expect
-      .poll(() => api.calls("/api/account").filter((c) => c.method === "DELETE").length)
-      .toBe(1);
+    await expect.poll(() => api.calls("/api/account").filter((c) => c.method === "DELETE").length).toBe(1);
     await expect(page).toHaveURL(/\/login/);
   });
 

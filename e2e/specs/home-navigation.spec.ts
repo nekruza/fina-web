@@ -22,9 +22,7 @@ test.describe("home", () => {
   test("shows a greeting, the streak, today's plan, and quick actions", async ({ page }) => {
     await page.goto("/app");
 
-    await expect(
-      page.getByRole("heading", { level: 1, name: /Good (morning|afternoon|evening), E2E/ })
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: /Good (morning|afternoon|evening), E2E/ })).toBeVisible();
     await expect(page.getByText(/2\s*🔥/)).toBeVisible();
     await expect(page.getByText("Today’s Plan")).toBeVisible();
 

@@ -71,7 +71,7 @@ describe("OnboardingFlow", () => {
     getUser.mockResolvedValue({ data: { user: { id: "u1" } } });
     window.localStorage.setItem(
       ONBOARDING_KEY,
-      JSON.stringify({ tutor: "luna", language: "spanish", level: "some", motivation: "travel", goal: 10 })
+      JSON.stringify({ tutor: "luna", language: "spanish", level: "some", motivation: "travel", goal: 10 }),
     );
 
     render(<OnboardingFlow />);
@@ -89,7 +89,7 @@ describe("OnboardingFlow", () => {
     // avoid a hydration mismatch), so the very first paint is the neutral
     // loading placeholder — await the resumed step's heading.
     await waitFor(() =>
-      expect(screen.getByRole("heading", { name: "Where are you starting from?" })).toBeInTheDocument()
+      expect(screen.getByRole("heading", { name: "Where are you starting from?" })).toBeInTheDocument(),
     );
     expect(screen.queryByText("Pick your tutor")).not.toBeInTheDocument();
   });

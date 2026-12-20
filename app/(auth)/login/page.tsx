@@ -26,9 +26,11 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const nextParam = searchParams.get("next");
   const next = safeNext(nextParam);
-  const displayedError = error ?? (searchParams.get("error") === "auth_callback_failed"
-    ? "Sign-in could not be completed. Please try again with Google or your email below."
-    : null);
+  const displayedError =
+    error ??
+    (searchParams.get("error") === "auth_callback_failed"
+      ? "Sign-in could not be completed. Please try again with Google or your email below."
+      : null);
   const supabase = createClient();
 
   async function handleSubmit(e: React.FormEvent) {
@@ -56,12 +58,7 @@ function LoginForm() {
         <p className="text-sm text-sub">Pick up your plan where you left off.</p>
       </div>
 
-      <SocialSignInButtons
-        next={next}
-        disabled={loading}
-        onError={setError}
-        onPendingChange={setOauthLoading}
-      />
+      <SocialSignInButtons next={next} disabled={loading} onError={setError} onPendingChange={setOauthLoading} />
 
       <div className="flex items-center gap-3 my-6">
         <div className="h-px flex-1 bg-line" />

@@ -27,9 +27,7 @@ export function OptionRow({
       onClick={onSelect}
       className={cn(
         "flex w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition-colors",
-        selected
-          ? "border-ink bg-ink text-white"
-          : "border-line bg-surface text-ink hover:border-ink/40"
+        selected ? "border-ink bg-ink text-white" : "border-line bg-surface text-ink hover:border-ink/40",
       )}
     >
       <div className="flex-1">{children}</div>

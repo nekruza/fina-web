@@ -109,8 +109,8 @@ export default function ProgressPage() {
             ) : (
               <>
                 <p className="mt-2 max-w-sm text-sm text-sub">
-                  Turn on transcript saving to keep your conversations here. You can read them again to find new
-                  words and see where you got stuck.
+                  Turn on transcript saving to keep your conversations here. You can read them again to find new words
+                  and see where you got stuck.
                 </p>
                 <Link href="/app/settings#ai-privacy" className={ctaClass}>
                   Turn on in Settings

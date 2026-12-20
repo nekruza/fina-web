@@ -37,7 +37,7 @@ describe("redeem_voucher", () => {
 
   it("is executable only by the service role", () => {
     expect(normalized).toContain(
-      "revoke all on function public.redeem_voucher(text, uuid) from public, anon, authenticated"
+      "revoke all on function public.redeem_voucher(text, uuid) from public, anon, authenticated",
     );
     expect(normalized).toContain("grant execute on function public.redeem_voucher(text, uuid) to service_role");
   });
@@ -66,7 +66,7 @@ describe("redeem_voucher", () => {
   it("grants Pro for duration_days and detaches any ended Stripe subscription", () => {
     expect(normalized).toContain("v_until := now() + make_interval(days => v.duration_days)");
     expect(normalized).toContain(
-      "set pro_status = 'active', pro_current_period_end = v_until, stripe_subscription_id = null"
+      "set pro_status = 'active', pro_current_period_end = v_until, stripe_subscription_id = null",
     );
     expect(normalized).toContain("set redemption_count = redemption_count + 1");
   });

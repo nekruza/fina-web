@@ -5,22 +5,21 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-
   /* Fina brand tokens */
-  --fina-bg: #F7F4EE;
-  --fina-surface: #FFFFFF;
-  --fina-ink: #1B1A17;
-  --fina-sub: #6E6A63;
-  --fina-line: #E8E3D9;
-  --fina-accent: #2E5E3E;
-  --fina-accent-soft: #E5F0E8;
-  --fina-hot: #D94F2A;
+  --fina-bg: #f7f4ee;
+  --fina-surface: #ffffff;
+  --fina-ink: #1b1a17;
+  --fina-sub: #6e6a63;
+  --fina-line: #e8e3d9;
+  --fina-accent: #2e5e3e;
+  --fina-accent-soft: #e5f0e8;
+  --fina-hot: #d94f2a;
 
-  --primary: #2E5E3E;
+  --primary: #2e5e3e;
   --primary-hover: #24492f;
-  --secondary: #1B1A17;
-  --cream: #F7F4EE;
-  --cream-dark: #E8E3D9;
+  --secondary: #1b1a17;
+  --cream: #f7f4ee;
+  --cream-dark: #e8e3d9;
 
   /* Extended neutral palette */
   --neutral-50: #f9fafb;
@@ -67,7 +66,8 @@
 
 /* Custom Animations for Premium Effects */
 @keyframes blob {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate(0, 0) scale(1);
   }
   33% {
@@ -88,7 +88,8 @@
 }
 
 @keyframes gradient-x {
-  0%, 100% {
+  0%,
+  100% {
     background-position: 0% 50%;
   }
   50% {
@@ -97,7 +98,8 @@
 }
 
 @keyframes float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px);
   }
   50% {
@@ -140,7 +142,8 @@
 }
 
 @keyframes pulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
   50% {
@@ -149,7 +152,8 @@
 }
 
 @keyframes pulse-glow {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.5;
   }
   50% {
@@ -310,13 +314,24 @@ html {
 
 /* Hero staggered entrance animations */
 @keyframes stagger-fade-up {
-  from { opacity: 0; transform: translateY(22px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes waveform-bar {
-  0%, 100% { transform: scaleY(0.4); }
-  50%       { transform: scaleY(1); }
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
 }
 
 /* ── Marketing pages (landing, privacy, terms) ── */
@@ -329,8 +344,14 @@ html {
 }
 
 @keyframes fina-rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -351,7 +372,9 @@ html {
 }
 
 .hover-lift {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .hover-lift:hover {
@@ -390,7 +413,7 @@ html {
 }
 
 .video-overlay::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -415,7 +438,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2E5E3E;
+  background: #2e5e3e;
 }
 
 .dark {
@@ -454,13 +477,24 @@ html {
 
 /* Voice Practice Animations */
 @keyframes speaking-ring {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(46, 94, 62, .45); }
-  50% { box-shadow: 0 0 0 12px rgba(46, 94, 62, 0); }
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(46, 94, 62, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(46, 94, 62, 0);
+  }
 }
 
 @keyframes hint-enter {
-  from { opacity: 0; transform: translateY(20px) translateX(-50%); }
-  to { opacity: 1; transform: translateY(0) translateX(-50%); }
+  from {
+    opacity: 0;
+    transform: translateY(20px) translateX(-50%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateX(-50%);
+  }
 }
 
 .animate-speaking-ring {
@@ -473,8 +507,12 @@ html {
 
 /* Score bars on the conversation results screen */
 @keyframes fina-bar-grow {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .animate-bar-grow {
@@ -483,7 +521,9 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-bar-grow { animation: none; }
+  .animate-bar-grow {
+    animation: none;
+  }
 }
 
 @layer base {

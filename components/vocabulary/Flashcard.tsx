@@ -49,7 +49,12 @@ export function Flashcard({ word, language, isFavorite, onToggleFavorite, playSt
           aria-pressed={isFavorite}
           className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-cream text-sub transition hover:text-hot focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
         >
-          <Heart className="h-4 w-4" fill={isFavorite ? "currentColor" : "none"} color={isFavorite ? "#D94F2A" : "currentColor"} aria-hidden />
+          <Heart
+            className="h-4 w-4"
+            fill={isFavorite ? "currentColor" : "none"}
+            color={isFavorite ? "#D94F2A" : "currentColor"}
+            aria-hidden
+          />
         </button>
       </div>
 

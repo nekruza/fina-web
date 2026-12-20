@@ -41,7 +41,17 @@ function toneClass(score: number): string {
   return "bg-hot";
 }
 
-function Bar({ label, value, delayMs = 0, thick = false }: { label: string; value: number; delayMs?: number; thick?: boolean }) {
+function Bar({
+  label,
+  value,
+  delayMs = 0,
+  thick = false,
+}: {
+  label: string;
+  value: number;
+  delayMs?: number;
+  thick?: boolean;
+}) {
   return (
     <div
       role="progressbar"
@@ -175,9 +185,7 @@ export function AnalysisResults({ analysis, isLoading, durationSeconds }: Analys
         </div>
 
         {analysis.summary && (
-          <p className="mt-8 border-t border-line pt-6 text-base leading-relaxed text-ink">
-            {analysis.summary}
-          </p>
+          <p className="mt-8 border-t border-line pt-6 text-base leading-relaxed text-ink">{analysis.summary}</p>
         )}
       </section>
 
@@ -220,9 +228,7 @@ export function AnalysisResults({ analysis, isLoading, durationSeconds }: Analys
             ))}
           </ul>
         ) : (
-          <p className="mt-3 text-[15px] leading-relaxed text-sub">
-            No corrections this time. Your sentences held up.
-          </p>
+          <p className="mt-3 text-[15px] leading-relaxed text-sub">No corrections this time. Your sentences held up.</p>
         )}
       </section>
     </div>

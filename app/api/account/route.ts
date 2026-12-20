@@ -33,7 +33,7 @@ export async function DELETE() {
       console.error("[api/account] failed to cancel subscription before delete:", err);
       return NextResponse.json(
         { error: "Couldn't cancel your subscription. Please try again or manage it in billing." },
-        { status: 502 }
+        { status: 502 },
       );
     }
   }

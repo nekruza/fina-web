@@ -16,10 +16,7 @@ test.describe("conversation setup", () => {
 
   test("a roleplay card opens the matching setup page", async ({ page }) => {
     await page.goto("/app/roleplay");
-    await page
-      .locator('a[href="/app/conversation?roleplay=food-restaurant-1&tutor=luna"]')
-      .first()
-      .click();
+    await page.locator('a[href="/app/conversation?roleplay=food-restaurant-1&tutor=luna"]').first().click();
 
     await expect(page).toHaveURL(/\/app\/conversation\?roleplay=food-restaurant-1&tutor=luna/);
     await expect(page.getByRole("heading", { name: "Ordering at Restaurant" })).toBeVisible();
@@ -31,25 +28,21 @@ test.describe("conversation setup", () => {
     await page.getByRole("button", { name: "Start conversation" }).click();
 
     await expect
-      .poll(() =>
-        api
-          .calls("/api/conversations")
-          .filter((c) => c.method === "POST" && (c.body ?? "").includes("food-restaurant-1")).length
+      .poll(
+        () =>
+          api
+            .calls("/api/conversations")
+            .filter((c) => c.method === "POST" && (c.body ?? "").includes("food-restaurant-1")).length,
       )
       .toBeGreaterThan(0);
   });
 
-  test("a free user with no conversations left sees the Pro dialog instead", async ({
-    page,
-    api,
-  }) => {
+  test("a free user with no conversations left sees the Pro dialog instead", async ({ page, api }) => {
     await api.json("**/api/conversations/usage", usageFixture(0, false));
     await page.goto(ROLEPLAY_URL);
     await page.getByRole("button", { name: "Start conversation" }).click();
 
-    await expect(
-      page.getByRole("heading", { name: "You've used your free conversations" })
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "You've used your free conversations" })).toBeVisible();
   });
 });
 
@@ -226,7 +219,11 @@ test.describe("running a conversation", () => {
 
   test("with saving on, the transcript and its feedback are saved without asking", async ({ page, api }) => {
     await page.route("**/api/profile", (r) =>
-      r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(profileFixture({ saveTranscripts: true })) })
+      r.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify(profileFixture({ saveTranscripts: true })),
+      }),
     );
 
     await page.goto(ROLEPLAY_URL);
@@ -255,10 +252,10 @@ test.describe("running a conversation", () => {
 
     await expect(input).toBeHidden();
     await expect
-      .poll(() =>
-        api
-          .calls("/api/ai/voice")
-          .filter((c) => (c.body ?? "").includes("Quisiera la sopa del día, por favor.")).length
+      .poll(
+        () =>
+          api.calls("/api/ai/voice").filter((c) => (c.body ?? "").includes("Quisiera la sopa del día, por favor."))
+            .length,
       )
       .toBeGreaterThan(0);
   });

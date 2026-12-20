@@ -10,11 +10,7 @@ const BENEFITS = [
   "10 minutes a day is enough. Speak from day one.",
 ];
 
-export default function AuthLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-cream">
       {/* ── Left brand panel (desktop only) ── */}
@@ -32,7 +28,11 @@ export default function AuthLayout({
                 <span
                   key={tutor.id}
                   className="relative block h-20 w-20 overflow-hidden rounded-full border-4 border-surface shadow-md"
-                  style={{ marginLeft: i === 0 ? 0 : -20, zIndex: TRIO.length - i, transform: i === 1 ? "translateY(-6px)" : undefined }}
+                  style={{
+                    marginLeft: i === 0 ? 0 : -20,
+                    zIndex: TRIO.length - i,
+                    transform: i === 1 ? "translateY(-6px)" : undefined,
+                  }}
                 >
                   <Image src={tutor.image} alt={tutor.name} fill sizes="80px" className="object-cover" />
                 </span>

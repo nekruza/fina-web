@@ -52,7 +52,7 @@ function sub(overrides: Partial<SubInput> = {}): SubInput {
 describe("subscriptionToProfileFields", () => {
   it("prefers the item-level current_period_end", () => {
     const result = subscriptionToProfileFields(
-      sub({ items: { data: [{ current_period_end: 1_700_000_000 }] }, current_period_end: 1_600_000_000 })
+      sub({ items: { data: [{ current_period_end: 1_700_000_000 }] }, current_period_end: 1_600_000_000 }),
     );
 
     expect(result.pro_current_period_end).toBe(new Date(1_700_000_000 * 1000).toISOString());
@@ -65,9 +65,7 @@ describe("subscriptionToProfileFields", () => {
   });
 
   it("falls back to the top-level current_period_end when the item has none", () => {
-    const result = subscriptionToProfileFields(
-      sub({ items: { data: [{}] }, current_period_end: 1_650_000_000 })
-    );
+    const result = subscriptionToProfileFields(sub({ items: { data: [{}] }, current_period_end: 1_650_000_000 }));
 
     expect(result.pro_current_period_end).toBe(new Date(1_650_000_000 * 1000).toISOString());
   });
@@ -92,9 +90,7 @@ describe("subscriptionToProfileFields", () => {
   });
 
   it("extracts the id from an expanded customer object", () => {
-    const result = subscriptionToProfileFields(
-      sub({ customer: { id: "cus_expanded" } as Stripe.Customer })
-    );
+    const result = subscriptionToProfileFields(sub({ customer: { id: "cus_expanded" } as Stripe.Customer }));
 
     expect(result.stripe_customer_id).toBe("cus_expanded");
   });
@@ -123,21 +119,21 @@ describe("canWriteSubscription", () => {
     "lets a new subscription replace an old one whose status is %s",
     (status) => {
       expect(canWriteSubscription({ stripe_subscription_id: "sub_1", pro_status: status }, "sub_2")).toBe(true);
-    }
+    },
   );
 
   it.each(["active", "trialing", "past_due"])(
     "blocks a different subscription from replacing a stored one that is still %s",
     (status) => {
       expect(canWriteSubscription({ stripe_subscription_id: "sub_2", pro_status: status }, "sub_1")).toBe(false);
-    }
+    },
   );
 });
 
 describe("subscriptionWriteGuardFilter", () => {
   it("expresses the same guard as a PostgREST .or() filter, with a null pro_status passing", () => {
     expect(subscriptionWriteGuardFilter("sub_9")).toBe(
-      "stripe_subscription_id.is.null,stripe_subscription_id.eq.sub_9,pro_status.is.null,pro_status.not.in.(active,trialing,past_due)"
+      "stripe_subscription_id.is.null,stripe_subscription_id.eq.sub_9,pro_status.is.null,pro_status.not.in.(active,trialing,past_due)",
     );
   });
 });

@@ -39,7 +39,10 @@ export async function GET(_req: NextRequest, { params }: Params) {
     const { data: profiles } = await admin
       .from("profiles")
       .select("id, email")
-      .in("id", rows.map((r) => r.user_id));
+      .in(
+        "id",
+        rows.map((r) => r.user_id),
+      );
     for (const p of (profiles ?? []) as { id: string; email: string | null }[]) emails.set(p.id, p.email);
   }
 
@@ -93,7 +96,7 @@ export async function DELETE(_req: NextRequest, { params }: Params) {
     if (error.code === FOREIGN_KEY_VIOLATION) {
       return NextResponse.json(
         { error: "This code has been redeemed, so it can't be deleted. Deactivate it instead." },
-        { status: 409 }
+        { status: 409 },
       );
     }
     console.error("[admin/vouchers/:id] delete error:", error);

@@ -15,7 +15,11 @@ interface VoucherRedeemFormProps {
 
 const SECTION_CLASS = "mt-6 border-t border-line pt-5";
 
-export function VoucherRedeemForm({ onRedeemed, className = SECTION_CLASS, autoFocus = false }: VoucherRedeemFormProps) {
+export function VoucherRedeemForm({
+  onRedeemed,
+  className = SECTION_CLASS,
+  autoFocus = false,
+}: VoucherRedeemFormProps) {
   // Unique per instance: the sidebar dialog and the settings form can be mounted together.
   const inputId = useId();
   const errorId = `${inputId}-error`;

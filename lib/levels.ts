@@ -8,13 +8,7 @@
  * `services/geminiChatService.ts`.
  */
 
-export type UserLevel =
-  | "beginner"
-  | "elementary"
-  | "intermediate"
-  | "upper_intermediate"
-  | "advanced"
-  | "proficient";
+export type UserLevel = "beginner" | "elementary" | "intermediate" | "upper_intermediate" | "advanced" | "proficient";
 
 export const USER_LEVELS: { id: UserLevel; label: string }[] = [
   { id: "beginner", label: "Beginner" },

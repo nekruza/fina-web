@@ -20,7 +20,11 @@ const mockProfile: ProfileSummary = {
   learningMotivation: null,
   onboarded: true,
   saveTranscripts: false,
-  streak: { current: 2, lastConversationDate: "2026-01-01", weeklyActivity: [false, false, false, false, false, false, false] },
+  streak: {
+    current: 2,
+    lastConversationDate: "2026-01-01",
+    weeklyActivity: [false, false, false, false, false, false, false],
+  },
   studyPlan: { startDate: null, completedDays: [] },
   stats: { conversationsCompleted: 5, avgOverallScore: 80, lessonsCompleted: 3, favoriteWords: 4, generatedLessons: 1 },
   pro: { isPro: false, status: null, currentPeriodEnd: null, hasCustomer: false, hasSubscription: false },

@@ -99,7 +99,7 @@ describe("listGeneratedLessons", () => {
     expect(builder.or).toHaveBeenCalledTimes(2);
     expect(builder.or).toHaveBeenNthCalledWith(
       2,
-      "topic.ilike.%trav%,lesson_data->>title.ilike.%trav%,lesson_data->>description.ilike.%trav%"
+      "topic.ilike.%trav%,lesson_data->>title.ilike.%trav%,lesson_data->>description.ilike.%trav%",
     );
   });
 
@@ -109,7 +109,7 @@ describe("listGeneratedLessons", () => {
     const builder = mock.builderFor("generated_lessons");
     expect(builder.or).toHaveBeenNthCalledWith(
       2,
-      "topic.ilike.%travel%,lesson_data->>title.ilike.%travel%,lesson_data->>description.ilike.%travel%"
+      "topic.ilike.%travel%,lesson_data->>title.ilike.%travel%,lesson_data->>description.ilike.%travel%",
     );
   });
 
@@ -143,7 +143,9 @@ describe("getGeneratedLesson", () => {
   });
 
   it("returns null on PGRST116", async () => {
-    const mock = createSupabaseMock({ tables: { generated_lessons: { data: null, error: { code: "PGRST116", message: "no rows" } } } });
+    const mock = createSupabaseMock({
+      tables: { generated_lessons: { data: null, error: { code: "PGRST116", message: "no rows" } } },
+    });
     expect(await getGeneratedLesson(mock as never, "u1", "missing")).toBeNull();
   });
 
@@ -170,7 +172,9 @@ describe("deleteGeneratedLesson", () => {
 
 describe("findExistingLesson", () => {
   it("matches on lowercase topic and difficulty, attaching supabaseId", async () => {
-    const mock = createSupabaseMock({ tables: { generated_lessons: { data: { id: "row-1", lesson_data: LESSON }, error: null } } });
+    const mock = createSupabaseMock({
+      tables: { generated_lessons: { data: { id: "row-1", lesson_data: LESSON }, error: null } },
+    });
     const lesson = await findExistingLesson(mock as never, "u1", "  Travel  ", "easy");
     expect(lesson).toEqual({ ...LESSON, supabaseId: "row-1" });
     const builder = mock.builderFor("generated_lessons");
@@ -179,7 +183,9 @@ describe("findExistingLesson", () => {
   });
 
   it("returns null on PGRST116", async () => {
-    const mock = createSupabaseMock({ tables: { generated_lessons: { data: null, error: { code: "PGRST116", message: "no rows" } } } });
+    const mock = createSupabaseMock({
+      tables: { generated_lessons: { data: null, error: { code: "PGRST116", message: "no rows" } } },
+    });
     expect(await findExistingLesson(mock as never, "u1", "travel", "easy")).toBeNull();
   });
 

@@ -50,7 +50,7 @@ const KEEPALIVE_MAX_CHARS = 60_000;
 export async function putTranscript(
   sessionId: string,
   payload: SaveTranscriptInput,
-  opts: { keepalive?: boolean } = {}
+  opts: { keepalive?: boolean } = {},
 ): Promise<boolean> {
   const body = JSON.stringify(payload);
   try {

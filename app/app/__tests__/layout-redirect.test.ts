@@ -58,8 +58,8 @@ describe("/app layout redirect gating (needsOnboarding)", () => {
           user_level: "intermediate",
           tutor_id: "henry",
           current_streak: 12,
-        })
-      )
+        }),
+      ),
     ).toBe(false);
   });
 });

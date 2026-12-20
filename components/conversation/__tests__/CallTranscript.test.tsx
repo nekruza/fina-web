@@ -68,8 +68,8 @@ describe("CallTranscript", () => {
 
     await waitFor(() =>
       expect(writeText).toHaveBeenCalledWith(
-        "Luna: ¡Hola! ¿Qué te pongo?\nYou: Yo quiero un café, gracias muchos.\nLuna: ¡Claro!\nYou: Perfecto."
-      )
+        "Luna: ¡Hola! ¿Qué te pongo?\nYou: Yo quiero un café, gracias muchos.\nLuna: ¡Claro!\nYou: Perfecto.",
+      ),
     );
     expect(toast.success).toHaveBeenCalledWith("Transcript copied");
   });

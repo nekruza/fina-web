@@ -50,8 +50,8 @@ export default function TermsPage() {
       <LegalSection title="AI-Generated Content">
         <p>
           Fina uses artificial intelligence to generate vocabulary lessons and conversation responses. While we strive
-          for accuracy, we cannot guarantee that all AI-generated content is error-free or appropriate. You should verify
-          important information and use your own judgment when relying on AI-generated content.
+          for accuracy, we cannot guarantee that all AI-generated content is error-free or appropriate. You should
+          verify important information and use your own judgment when relying on AI-generated content.
         </p>
       </LegalSection>
 
@@ -117,8 +117,8 @@ export default function TermsPage() {
           </li>
           <li>
             <strong className="font-semibold text-ink">Cancellation:</strong> You can cancel at any time from Settings,
-            using Manage subscription to open the Stripe billing portal. Pro stays active until the end of the period you
-            have already paid for.
+            using Manage subscription to open the Stripe billing portal. Pro stays active until the end of the period
+            you have already paid for.
           </li>
           <li>
             <strong className="font-semibold text-ink">App store purchases:</strong> Subscriptions bought through the
@@ -154,9 +154,9 @@ export default function TermsPage() {
 
       <LegalSection title="Dispute Resolution">
         <p>
-          Any disputes arising from these Terms or your use of the App shall be resolved through good faith negotiations.
-          If negotiations fail, you agree to resolve disputes through binding arbitration in accordance with applicable
-          arbitration rules.
+          Any disputes arising from these Terms or your use of the App shall be resolved through good faith
+          negotiations. If negotiations fail, you agree to resolve disputes through binding arbitration in accordance
+          with applicable arbitration rules.
         </p>
       </LegalSection>
 

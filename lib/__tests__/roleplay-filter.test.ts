@@ -105,6 +105,6 @@ describe("filterScenarios", () => {
     "accepts %s as a valid filter without throwing",
     (filter) => {
       expect(() => filterScenarios(filter, PREDEFINED, custom)).not.toThrow();
-    }
+    },
   );
 });

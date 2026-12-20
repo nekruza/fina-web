@@ -69,7 +69,7 @@ describe("GET /api/realtime/config", () => {
         headers: expect.objectContaining({
           Authorization: "Basic test-key-123",
         }),
-      })
+      }),
     );
   });
 

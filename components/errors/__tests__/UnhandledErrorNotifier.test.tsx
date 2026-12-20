@@ -66,7 +66,7 @@ describe("UnhandledErrorNotifier", () => {
 
     expect(toastError).toHaveBeenCalledWith(
       "Fina has been updated. Reload to keep going.",
-      expect.objectContaining({ id: "unhandled-error", action: expect.objectContaining({ label: "Reload" }) })
+      expect.objectContaining({ id: "unhandled-error", action: expect.objectContaining({ label: "Reload" }) }),
     );
   });
 

@@ -1,4 +1,4 @@
-import type { LanguageId } from '@/lib/languages';
+import type { LanguageId } from "@/lib/languages";
 
 /**
  * Vocabulary / lesson types.
@@ -15,16 +15,9 @@ export interface VocabularyWord {
   definition: string;
   example: string;
   pronunciation?: string;
-  difficulty: 'easy' | 'medium' | 'hard';
+  difficulty: "easy" | "medium" | "hard";
   category: string;
-  partOfSpeech?:
-    | 'noun'
-    | 'verb'
-    | 'adjective'
-    | 'adverb'
-    | 'preposition'
-    | 'conjunction'
-    | 'interjection';
+  partOfSpeech?: "noun" | "verb" | "adjective" | "adverb" | "preposition" | "conjunction" | "interjection";
   translation?: {
     russian: string;
     spanish: string;
@@ -39,7 +32,7 @@ export interface Lesson {
   description: string;
   wordsCount: number;
   duration: string;
-  difficulty: 'Beginner' | 'Intermediate' | 'Advanced';
+  difficulty: "Beginner" | "Intermediate" | "Advanced";
   completed: boolean;
   emoji: string;
   vocabularyWords: VocabularyWord[];
@@ -71,13 +64,7 @@ export interface UserProfile {
   id: string;
   email: string;
   display_name?: string | null; // User's display name (editable in settings)
-  user_level:
-    | 'beginner'
-    | 'elementary'
-    | 'intermediate'
-    | 'upper_intermediate'
-    | 'advanced'
-    | 'proficient';
+  user_level: "beginner" | "elementary" | "intermediate" | "upper_intermediate" | "advanced" | "proficient";
   current_streak: number;
   words_learned: number;
   accuracy: number;
@@ -92,8 +79,8 @@ export interface UserProfile {
   updated_at: string;
 }
 
-export type DifficultyLevel = 'Beginner' | 'Intermediate' | 'Advanced';
-export type WordDifficulty = 'easy' | 'medium' | 'hard';
+export type DifficultyLevel = "Beginner" | "Intermediate" | "Advanced";
+export type WordDifficulty = "easy" | "medium" | "hard";
 
 /**
  * Favorite Word
@@ -146,7 +133,7 @@ export interface GeneratedLessonsStats {
  * Onboarding Step
  * Represents a single step in the onboarding flow
  */
-export type OnboardingStep = 'language' | 'level' | 'motivation' | 'goal' | 'setup';
+export type OnboardingStep = "language" | "level" | "motivation" | "goal" | "setup";
 
 /**
  * Onboarding Data
@@ -154,7 +141,7 @@ export type OnboardingStep = 'language' | 'level' | 'motivation' | 'goal' | 'set
  */
 export interface OnboardingData {
   targetLanguage: string;
-  userLevel: UserProfile['user_level'];
+  userLevel: UserProfile["user_level"];
   learningMotivation: string;
   dailyGoalMinutes: number;
 }

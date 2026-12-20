@@ -58,7 +58,7 @@ test.describe("progress", () => {
               },
             ],
           }),
-        })
+        }),
     );
     await page.goto("/app/progress");
 
@@ -80,7 +80,7 @@ test.describe("progress", () => {
     await expect(page.locator("ins", { hasText: "Yo tengo hambre" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Read transcript" })).toHaveAttribute(
       "href",
-      "/app/progress/e2e-session-1"
+      "/app/progress/e2e-session-1",
     );
   });
 
@@ -90,7 +90,7 @@ test.describe("progress", () => {
     await expect(page.getByText("No saved conversations yet")).toBeVisible();
     await expect(page.getByRole("link", { name: "Turn on in Settings" })).toHaveAttribute(
       "href",
-      "/app/settings#ai-privacy"
+      "/app/settings#ai-privacy",
     );
   });
 
@@ -121,7 +121,7 @@ test.describe("progress", () => {
             ],
           },
         }),
-      })
+      }),
     );
 
     await page.goto("/app/progress/e2e-session-1");

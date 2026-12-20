@@ -50,14 +50,18 @@ export function Pricing() {
                 <span className="font-display fina-display text-5xl font-medium tracking-[-0.03em]">
                   {usd(monthly.amountCents)}
                 </span>
-                <span className="text-[15px] text-cream/70">/{monthly.interval === "month" ? "mo" : monthly.interval}</span>
+                <span className="text-[15px] text-cream/70">
+                  /{monthly.interval === "month" ? "mo" : monthly.interval}
+                </span>
               </p>
             </div>
             <p className="mt-2 text-[15px] text-cream/70">
               or <span className="font-semibold text-cream">{usd(yearly.amountCents)}</span> a year ({yearly.perMonth} a
               month, billed yearly)
             </p>
-            <p className="mt-8 text-[13px] font-semibold uppercase tracking-[0.08em] text-cream/60">Everything in Free, plus</p>
+            <p className="mt-8 text-[13px] font-semibold uppercase tracking-[0.08em] text-cream/60">
+              Everything in Free, plus
+            </p>
             <ul className="mt-4 grid gap-3.5 text-[15px] sm:grid-cols-2 sm:gap-x-8">
               <PlanItem tone="dark">Unlimited AI conversations</PlanItem>
               <PlanItem tone="dark">Unlimited AI word generation</PlanItem>
@@ -71,7 +75,9 @@ export function Pricing() {
           <Link href="/onboarding" className={ctaPrimary}>
             Get started
           </Link>
-          <p className="text-[15px] text-sub">Upgrade to Pro from Settings whenever you&apos;re ready. Cancel anytime.</p>
+          <p className="text-[15px] text-sub">
+            Upgrade to Pro from Settings whenever you&apos;re ready. Cancel anytime.
+          </p>
         </div>
       </div>
     </section>

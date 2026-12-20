@@ -26,7 +26,7 @@ describe("ConfirmDeleteDialog", () => {
     const props = renderDialog();
 
     expect(screen.getByRole("dialog", { name: "Delete this transcript?" })).toHaveAccessibleDescription(
-      "It can't be brought back."
+      "It can't be brought back.",
     );
     fireEvent.click(screen.getByRole("button", { name: "Delete transcript" }));
     expect(props.onConfirm).toHaveBeenCalled();

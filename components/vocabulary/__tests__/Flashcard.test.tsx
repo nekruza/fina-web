@@ -17,7 +17,14 @@ const WORD: VocabularyWord = {
 
 function renderCard(language?: React.ComponentProps<typeof Flashcard>["language"]) {
   return render(
-    <Flashcard word={WORD} language={language} isFavorite={false} onToggleFavorite={jest.fn()} playState="idle" onPlay={jest.fn()} />
+    <Flashcard
+      word={WORD}
+      language={language}
+      isFavorite={false}
+      onToggleFavorite={jest.fn()}
+      playState="idle"
+      onPlay={jest.fn()}
+    />,
   );
 }
 

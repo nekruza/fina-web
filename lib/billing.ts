@@ -43,7 +43,7 @@ export function isBillingPlan(v: unknown): v is BillingPlan {
 /** True iff status is active/trialing and the current period hasn't ended (or has no end). */
 export function hasProAccess(
   p: { pro_status?: string | null; pro_current_period_end?: string | null } | null | undefined,
-  now: Date = new Date()
+  now: Date = new Date(),
 ): boolean {
   if (!p) return false;
   if (p.pro_status !== "active" && p.pro_status !== "trialing") return false;

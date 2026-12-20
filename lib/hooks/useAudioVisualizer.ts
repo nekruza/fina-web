@@ -3,9 +3,7 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 
 export function useAudioVisualizer() {
-  const [analyserData, setAnalyserData] = useState<Uint8Array>(
-    new Uint8Array(32)
-  );
+  const [analyserData, setAnalyserData] = useState<Uint8Array>(new Uint8Array(32));
   const contextRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
   const sourceRef = useRef<MediaStreamAudioSourceNode | null>(null);

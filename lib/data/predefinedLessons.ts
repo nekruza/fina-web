@@ -1,43 +1,32 @@
-import { Lesson } from '@/lib/types/vocabulary';
-import {
-  getLessonsForLanguage,
-  searchLessonsForLanguage,
-} from './lessons/index';
+import { Lesson } from "@/lib/types/vocabulary";
+import { getLessonsForLanguage, searchLessonsForLanguage } from "./lessons/index";
 
 /**
  * Predefined Vocabulary Lessons
  * Supports multiple languages via lib/data/lessons/. Defaults to English.
  */
 
-export const predefinedLessons: Lesson[] = getLessonsForLanguage('english');
+export const predefinedLessons: Lesson[] = getLessonsForLanguage("english");
 
 /**
  * Get predefined lessons for a specific language.
  * Falls back to English if language not found.
  */
-export const getPredefinedLessons = (
-  languageId: string = 'english'
-): Lesson[] => {
+export const getPredefinedLessons = (languageId: string = "english"): Lesson[] => {
   return getLessonsForLanguage(languageId);
 };
 
 /**
  * Search predefined lessons by title, description, or word content.
  */
-export const searchPredefinedLessons = (
-  query: string,
-  languageId: string = 'english'
-): Lesson[] => {
+export const searchPredefinedLessons = (query: string, languageId: string = "english"): Lesson[] => {
   return searchLessonsForLanguage(query, languageId);
 };
 
 /**
  * Get a predefined lesson by ID for a specific language.
  */
-export const getPredefinedLessonById = (
-  id: number,
-  languageId: string = 'english'
-): Lesson | undefined => {
+export const getPredefinedLessonById = (id: number, languageId: string = "english"): Lesson | undefined => {
   const lessons = getLessonsForLanguage(languageId);
   return lessons.find((lesson) => lesson.id === id);
 };
@@ -51,11 +40,8 @@ export const getPredefinedLessonById = (
  * maps to the same lesson `id` in the target language, so it still works if a
  * future language file ever does translate titles.
  */
-export const getLessonForPlanTopic = (
-  topic: string,
-  languageId: string = 'english'
-): Lesson | undefined => {
-  const englishLessons = getLessonsForLanguage('english');
+export const getLessonForPlanTopic = (topic: string, languageId: string = "english"): Lesson | undefined => {
+  const englishLessons = getLessonsForLanguage("english");
   const englishLesson = englishLessons.find((lesson) => lesson.title === topic);
   if (!englishLesson) return undefined;
 

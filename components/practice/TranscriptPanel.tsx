@@ -68,8 +68,7 @@ export const TranscriptPanel: FC<TranscriptPanelProps> = ({
     const el = scrollRef.current;
     if (!el || typeof el.scrollTo !== "function") return;
     const reduceMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
   }, [messages, interimTranscript, isVisible]);
 
@@ -123,9 +122,7 @@ export const TranscriptPanel: FC<TranscriptPanelProps> = ({
       {/* Header */}
       <div className="flex items-center gap-2 px-4 py-3 border-b border-white/[0.06]">
         <MessageSquare className="w-3.5 h-3.5 text-white/40" aria-hidden />
-        <span className="text-xs font-semibold text-white/50 uppercase tracking-wider">
-          Live transcript
-        </span>
+        <span className="text-xs font-semibold text-white/50 uppercase tracking-wider">Live transcript</span>
         <button
           type="button"
           onClick={handleCopy}
@@ -133,11 +130,7 @@ export const TranscriptPanel: FC<TranscriptPanelProps> = ({
           aria-label="Copy transcript"
           className="ml-auto flex h-7 w-7 items-center justify-center rounded-full text-white/50 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4ade80] disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-white/50"
         >
-          {copied ? (
-            <Check className="h-4 w-4 text-[#4ade80]" aria-hidden />
-          ) : (
-            <Copy className="h-4 w-4" aria-hidden />
-          )}
+          {copied ? <Check className="h-4 w-4 text-[#4ade80]" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
         </button>
         {isSheet && onClose && (
           <button
@@ -157,8 +150,7 @@ export const TranscriptPanel: FC<TranscriptPanelProps> = ({
           const isLatest = i === messages.length - 1;
           const isTutor = msg.role === "assistant";
           const translation = translations[i];
-          const isTranslated =
-            isTutor && !!showTranslated[i] && translation?.source === msg.content;
+          const isTranslated = isTutor && !!showTranslated[i] && translation?.source === msg.content;
           const isPending = !!pending[i];
 
           return (
@@ -187,10 +179,7 @@ export const TranscriptPanel: FC<TranscriptPanelProps> = ({
                   </button>
                 )}
               </div>
-              <p
-                className="text-[13px] text-white/85 leading-relaxed"
-                lang={isTranslated ? native.locale : undefined}
-              >
+              <p className="text-[13px] text-white/85 leading-relaxed" lang={isTranslated ? native.locale : undefined}>
                 {isTranslated ? translation!.text : msg.content}
               </p>
             </div>
@@ -198,9 +187,7 @@ export const TranscriptPanel: FC<TranscriptPanelProps> = ({
         })}
         {interimTranscript && (
           <div className={isActivelyListening ? "motion-safe:animate-pulse" : undefined}>
-            <p className="text-[10px] font-semibold uppercase tracking-wider mb-0.5 text-[#4ade80]">
-              You
-            </p>
+            <p className="text-[10px] font-semibold uppercase tracking-wider mb-0.5 text-[#4ade80]">You</p>
             <p className="text-[13px] text-white/50 italic leading-relaxed">{interimTranscript}</p>
           </div>
         )}

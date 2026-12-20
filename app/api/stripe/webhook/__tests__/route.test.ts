@@ -74,9 +74,8 @@ function subscriptionEvent(type: string, overrides: Record<string, unknown> = {}
 /** Every `.from("profiles")` call matches by default (simulates a normal, matched update). */
 function seedDefaultProfilesMatch() {
   supabaseAdmin.from.mockImplementation((table: string) => {
-    const { createQueryBuilder } = jest.requireActual<typeof import("@/test-utils/supabase-mock")>(
-      "@/test-utils/supabase-mock"
-    );
+    const { createQueryBuilder } =
+      jest.requireActual<typeof import("@/test-utils/supabase-mock")>("@/test-utils/supabase-mock");
     const builder = createQueryBuilder({ data: [{ id: USER_ID }], error: null });
     supabaseAdmin.calls.push({ table, builder });
     return builder;
@@ -86,9 +85,8 @@ function seedDefaultProfilesMatch() {
 /** Every `.from("profiles")` call returns an error (simulates a DB failure). */
 function seedProfilesError(message = "boom") {
   supabaseAdmin.from.mockImplementation((table: string) => {
-    const { createQueryBuilder } = jest.requireActual<typeof import("@/test-utils/supabase-mock")>(
-      "@/test-utils/supabase-mock"
-    );
+    const { createQueryBuilder } =
+      jest.requireActual<typeof import("@/test-utils/supabase-mock")>("@/test-utils/supabase-mock");
     const builder = createQueryBuilder({ data: null, error: { message } });
     supabaseAdmin.calls.push({ table, builder });
     return builder;
@@ -98,9 +96,8 @@ function seedProfilesError(message = "boom") {
 /** Every `.from("profiles")` call matches nothing (simulates no row satisfying the filter). */
 function seedNoProfilesMatch() {
   supabaseAdmin.from.mockImplementation((table: string) => {
-    const { createQueryBuilder } = jest.requireActual<typeof import("@/test-utils/supabase-mock")>(
-      "@/test-utils/supabase-mock"
-    );
+    const { createQueryBuilder } =
+      jest.requireActual<typeof import("@/test-utils/supabase-mock")>("@/test-utils/supabase-mock");
     const builder = createQueryBuilder({ data: [], error: null });
     supabaseAdmin.calls.push({ table, builder });
     return builder;
@@ -238,12 +235,13 @@ describe.each(["customer.subscription.created", "customer.subscription.updated"]
   it("falls back to updating by metadata.user_id when no row matches the subscription id", async () => {
     let call = 0;
     supabaseAdmin.from.mockImplementation((table: string) => {
-      const { createQueryBuilder } = jest.requireActual<typeof import("@/test-utils/supabase-mock")>(
-        "@/test-utils/supabase-mock"
-      );
+      const { createQueryBuilder } =
+        jest.requireActual<typeof import("@/test-utils/supabase-mock")>("@/test-utils/supabase-mock");
       call += 1;
       // First update (by subscription id) matches nothing; second (by user id, scoped) succeeds.
-      const builder = createQueryBuilder(call === 1 ? { data: [], error: null } : { data: [{ id: USER_ID }], error: null });
+      const builder = createQueryBuilder(
+        call === 1 ? { data: [], error: null } : { data: [{ id: USER_ID }], error: null },
+      );
       supabaseAdmin.calls.push({ table, builder });
       return builder;
     });
@@ -399,7 +397,8 @@ function orClauseMatches(expr: string, row: Record<string, unknown>): boolean {
     const value = row[col] ?? null;
     let result: boolean | null;
     if (op === "is") result = rawValue === "null" ? value === null : null;
-    else if (value === null) result = null; // NULL = x and NULL IN (...) are NULL
+    else if (value === null)
+      result = null; // NULL = x and NULL IN (...) are NULL
     else if (op === "eq") result = value === rawValue;
     else result = rawValue.slice(1, -1).split(",").includes(String(value));
     if (result === null) return false;
@@ -431,7 +430,7 @@ function seedStoredProfile(row: { stripe_subscription_id: string | null; pro_sta
       if (matched && payload) Object.assign(stored, payload);
       return Promise.resolve({ data: matched ? [{ id: USER_ID }] : [], error: null }).then(
         onFulfilled as never,
-        onRejected as never
+        onRejected as never,
       );
     };
     supabaseAdmin.calls.push({ table, builder: builder as never });
@@ -466,7 +465,7 @@ describe("returning subscribers (stale-subscription guard)", () => {
 
       expect(res.status).toBe(200);
       expect(stored).toMatchObject({ stripe_subscription_id: NEW_SUB, pro_status: "active" });
-    }
+    },
   );
 
   it("a stored subscription with no status does not block a new one", async () => {
@@ -501,7 +500,7 @@ describe("returning subscribers (stale-subscription guard)", () => {
 
       expect(res.status).toBe(200);
       expect(stored).toMatchObject({ stripe_subscription_id: NEW_SUB, pro_status: "active" });
-    }
+    },
   );
 
   it("still blocks a stale sub_1 while the stored sub_2 is past_due (still billing)", async () => {

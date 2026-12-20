@@ -20,7 +20,11 @@ describe("user-preferences", () => {
   it("scopes preferences to the account id", () => {
     saveUserPreferences("user-1", { tutorId: "henry", nativeLanguage: "spanish", dailyGoalMinutes: 30 });
 
-    expect(loadUserPreferences("user-1")).toEqual({ tutorId: "henry", nativeLanguage: "spanish", dailyGoalMinutes: 30 });
+    expect(loadUserPreferences("user-1")).toEqual({
+      tutorId: "henry",
+      nativeLanguage: "spanish",
+      dailyGoalMinutes: 30,
+    });
     expect(loadUserPreferences("user-2")).toEqual({ tutorId: "luna", nativeLanguage: "english", dailyGoalMinutes: 10 });
     expect(window.localStorage.getItem(`${USER_PREFERENCES_KEY}:user-1`)).not.toBeNull();
   });

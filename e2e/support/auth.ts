@@ -16,11 +16,7 @@ import { E2E_ACCESS_TOKEN, E2E_USER } from "../fixtures/data";
  */
 
 function base64url(input: string): string {
-  return Buffer.from(input, "utf8")
-    .toString("base64")
-    .replace(/\+/g, "-")
-    .replace(/\//g, "_")
-    .replace(/=+$/, "");
+  return Buffer.from(input, "utf8").toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
 /** Mirrors supabase-js: `sb-${new URL(url).hostname.split(".")[0]}-auth-token`. */
@@ -81,7 +77,7 @@ export async function signIn(
     appUrl = "http://localhost:3100",
     supabaseUrl = "http://localhost:54321",
     ...state
-  }: { appUrl?: string; supabaseUrl?: string } & SessionState = {}
+  }: { appUrl?: string; supabaseUrl?: string } & SessionState = {},
 ) {
   const value = `base64-${base64url(JSON.stringify(buildSession(state)))}`;
 
@@ -97,10 +93,7 @@ export async function signIn(
 }
 
 /** Drops the auth cookie without clearing anything else the test set up. */
-export async function signOut(
-  context: BrowserContext,
-  supabaseUrl = "http://localhost:54321"
-) {
+export async function signOut(context: BrowserContext, supabaseUrl = "http://localhost:54321") {
   const name = authCookieName(supabaseUrl);
   const remaining = (await context.cookies()).filter((c) => c.name !== name);
   await context.clearCookies();

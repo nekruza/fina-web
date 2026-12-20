@@ -12,7 +12,7 @@ const normalized = SQL.replace(/--.*$/gm, "").replace(/\s+/g, " ").toLowerCase()
 describe("saved_conversations migration", () => {
   it("adds an opt-in save_transcripts column that defaults to off", () => {
     expect(normalized).toContain(
-      "alter table public.profiles add column if not exists save_transcripts boolean not null default false"
+      "alter table public.profiles add column if not exists save_transcripts boolean not null default false",
     );
   });
 

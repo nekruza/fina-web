@@ -115,7 +115,11 @@ export function ReviewDeck({ words, language }: ReviewDeckProps) {
                 className="mt-5 flex items-center gap-2 rounded-2xl bg-ink px-5 py-3 text-sm font-semibold text-cream transition hover:bg-ink/90 disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
               >
                 <Volume2 className="h-4 w-4" aria-hidden />
-                {loadingKey === currentWord.id ? "Loading…" : playingKey === currentWord.id ? "Playing…" : "Play pronunciation"}
+                {loadingKey === currentWord.id
+                  ? "Loading…"
+                  : playingKey === currentWord.id
+                    ? "Playing…"
+                    : "Play pronunciation"}
               </button>
             </>
           )}

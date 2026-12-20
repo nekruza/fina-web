@@ -80,9 +80,7 @@ describe("validation", () => {
   it("returns 400 when text exceeds 1000 characters", async () => {
     mockSupabase({ user: USER });
 
-    const res = await POST(
-      translateRequest({ text: "a".repeat(1001), targetLanguage: "spanish" })
-    );
+    const res = await POST(translateRequest({ text: "a".repeat(1001), targetLanguage: "spanish" }));
 
     expect(res.status).toBe(400);
   });
@@ -90,9 +88,7 @@ describe("validation", () => {
   it("accepts text right at the 1000 character boundary", async () => {
     mockSupabase({ user: USER });
 
-    const res = await POST(
-      translateRequest({ text: "a".repeat(1000), targetLanguage: "spanish" })
-    );
+    const res = await POST(translateRequest({ text: "a".repeat(1000), targetLanguage: "spanish" }));
 
     expect(res.status).toBe(200);
   });
@@ -129,7 +125,7 @@ describe("happy path", () => {
     await POST(translateRequest({ text: "Hello", targetLanguage: "spanish" }));
 
     expect(streamLLM.mock.calls[0][0].systemPrompt).toContain(
-      "You are a translator. Translate the user's text into Spanish. Reply with the translation only, no quotes or notes."
+      "You are a translator. Translate the user's text into Spanish. Reply with the translation only, no quotes or notes.",
     );
   });
 
@@ -138,9 +134,7 @@ describe("happy path", () => {
 
     await POST(translateRequest({ text: "Hello there", targetLanguage: "spanish" }));
 
-    expect(streamLLM.mock.calls[0][0].messages).toEqual([
-      { role: "user", content: "Hello there" },
-    ]);
+    expect(streamLLM.mock.calls[0][0].messages).toEqual([{ role: "user", content: "Hello there" }]);
   });
 
   it("uses a low temperature and a short token budget", async () => {

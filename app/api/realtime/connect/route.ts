@@ -10,7 +10,7 @@ export async function POST(req: Request) {
     return Response.json({ error: "INWORLD_API_KEY not configured" }, { status: 500 });
   }
 
-  const { sdp, sessionId } = await req.json() as { sdp: string; sessionId?: unknown };
+  const { sdp, sessionId } = (await req.json()) as { sdp: string; sessionId?: unknown };
   if (!sdp) {
     return Response.json({ error: "Missing SDP offer" }, { status: 400 });
   }
@@ -32,10 +32,7 @@ export async function POST(req: Request) {
   if (!sdpRes.ok) {
     const body = await sdpRes.text().catch(() => "");
     console.error("[realtime/connect] Inworld error:", sdpRes.status, body);
-    return Response.json(
-      { error: `SDP exchange failed: ${sdpRes.status}`, detail: body },
-      { status: 500 }
-    );
+    return Response.json({ error: `SDP exchange failed: ${sdpRes.status}`, detail: body }, { status: 500 });
   }
 
   const answerSdp = await sdpRes.text();

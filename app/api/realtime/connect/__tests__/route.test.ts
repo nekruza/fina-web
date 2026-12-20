@@ -82,7 +82,7 @@ describe("POST /api/realtime/connect", () => {
           "Content-Type": "application/sdp",
         }),
         body: "my-sdp-offer",
-      })
+      }),
     );
   });
 

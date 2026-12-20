@@ -62,7 +62,7 @@ function Cell({
 export function Features() {
   const scenarioCount = Math.floor(roleplays.length / 10) * 10;
   const showcase = SHOWCASE_TITLES.map((title) => roleplays.find((r) => r.title === title)).filter(
-    (r): r is RoleplayScenario => Boolean(r)
+    (r): r is RoleplayScenario => Boolean(r),
   );
 
   const firstLesson = lessonsByLanguage.english[0];
@@ -104,7 +104,10 @@ export function Features() {
           >
             <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5">
               {SCORES.map((score) => (
-                <li key={score} className="font-display fina-display text-[22px] leading-snug tracking-[-0.01em] text-ink">
+                <li
+                  key={score}
+                  className="font-display fina-display text-[22px] leading-snug tracking-[-0.01em] text-ink"
+                >
                   {score}
                 </li>
               ))}
@@ -119,7 +122,10 @@ export function Features() {
             <div className="rounded-[20px] border border-line bg-cream p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                <p lang="en" className="font-display fina-display text-[30px] leading-none tracking-[-0.015em] text-ink">
+                  <p
+                    lang="en"
+                    className="font-display fina-display text-[30px] leading-none tracking-[-0.015em] text-ink"
+                  >
                     {word.word}
                   </p>
                   <p className="mt-2 text-[13px] text-sub">

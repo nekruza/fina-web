@@ -59,7 +59,7 @@ function localMidnight(dateString: string): number {
 export function computeStreakUpdate(
   prev: StreakState,
   today: string,
-  dayOfWeek: number
+  dayOfWeek: number,
 ): { state: StreakState; changed: boolean } {
   if (prev.lastConversationDate === today) {
     return { state: prev, changed: false };
@@ -70,7 +70,7 @@ export function computeStreakUpdate(
 
   if (prev.lastConversationDate) {
     const diffDays = Math.round(
-      (localMidnight(today) - localMidnight(prev.lastConversationDate)) / (1000 * 60 * 60 * 24)
+      (localMidnight(today) - localMidnight(prev.lastConversationDate)) / (1000 * 60 * 60 * 24),
     );
 
     if (diffDays === 1) {

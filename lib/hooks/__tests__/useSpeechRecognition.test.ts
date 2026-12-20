@@ -29,10 +29,7 @@ class MockSpeechRecognition {
 }
 
 /** Build the shape the hook reads off SpeechRecognitionEvent. */
-function resultEvent(
-  entries: Array<{ transcript: string; isFinal: boolean }>,
-  resultIndex = 0
-) {
+function resultEvent(entries: Array<{ transcript: string; isFinal: boolean }>, resultIndex = 0) {
   const results = entries.map((e) => {
     const alternatives = [{ transcript: e.transcript }];
     return Object.assign(alternatives, { isFinal: e.isFinal });
@@ -41,14 +38,12 @@ function resultEvent(
 }
 
 function installSpeechRecognition() {
-  (window as unknown as { SpeechRecognition: unknown }).SpeechRecognition =
-    MockSpeechRecognition;
+  (window as unknown as { SpeechRecognition: unknown }).SpeechRecognition = MockSpeechRecognition;
 }
 
 function removeSpeechRecognition() {
   delete (window as unknown as { SpeechRecognition?: unknown }).SpeechRecognition;
-  delete (window as unknown as { webkitSpeechRecognition?: unknown })
-    .webkitSpeechRecognition;
+  delete (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition;
 }
 
 beforeEach(() => {
@@ -66,8 +61,7 @@ describe("support detection", () => {
 
   it("reports supported via the webkit-prefixed API", () => {
     removeSpeechRecognition();
-    (window as unknown as { webkitSpeechRecognition: unknown })
-      .webkitSpeechRecognition = MockSpeechRecognition;
+    (window as unknown as { webkitSpeechRecognition: unknown }).webkitSpeechRecognition = MockSpeechRecognition;
 
     const { result } = renderHook(() => useSpeechRecognition());
     expect(result.current.isSupported).toBe(true);
@@ -147,11 +141,7 @@ describe("startListening", () => {
     const { result } = renderHook(() => useSpeechRecognition());
 
     act(() => result.current.startListening());
-    act(() =>
-      MockSpeechRecognition.last.onresult?.(
-        resultEvent([{ transcript: "old answer", isFinal: true }])
-      )
-    );
+    act(() => MockSpeechRecognition.last.onresult?.(resultEvent([{ transcript: "old answer", isFinal: true }])));
     expect(result.current.finalTranscript).toBe("old answer");
 
     act(() => result.current.startListening());
@@ -180,10 +170,9 @@ describe("lang parameter", () => {
   });
 
   it("updates the existing instance's lang before the next start()", () => {
-    const { result, rerender } = renderHook(
-      ({ lang }: { lang: string }) => useSpeechRecognition(lang),
-      { initialProps: { lang: "en-US" } }
-    );
+    const { result, rerender } = renderHook(({ lang }: { lang: string }) => useSpeechRecognition(lang), {
+      initialProps: { lang: "en-US" },
+    });
 
     act(() => result.current.startListening());
     expect(MockSpeechRecognition.last.lang).toBe("en-US");
@@ -202,11 +191,7 @@ describe("transcription", () => {
     const { result } = renderHook(() => useSpeechRecognition());
     act(() => result.current.startListening());
 
-    act(() =>
-      MockSpeechRecognition.last.onresult?.(
-        resultEvent([{ transcript: "hello wor", isFinal: false }])
-      )
-    );
+    act(() => MockSpeechRecognition.last.onresult?.(resultEvent([{ transcript: "hello wor", isFinal: false }])));
 
     expect(result.current.transcript).toBe("hello wor");
     expect(result.current.finalTranscript).toBe("");
@@ -216,11 +201,7 @@ describe("transcription", () => {
     const { result } = renderHook(() => useSpeechRecognition());
     act(() => result.current.startListening());
 
-    act(() =>
-      MockSpeechRecognition.last.onresult?.(
-        resultEvent([{ transcript: "hello world.", isFinal: true }])
-      )
-    );
+    act(() => MockSpeechRecognition.last.onresult?.(resultEvent([{ transcript: "hello world.", isFinal: true }])));
 
     expect(result.current.finalTranscript).toBe("hello world.");
     expect(result.current.transcript).toBe("");
@@ -230,16 +211,8 @@ describe("transcription", () => {
     const { result } = renderHook(() => useSpeechRecognition());
     act(() => result.current.startListening());
 
-    act(() =>
-      MockSpeechRecognition.last.onresult?.(
-        resultEvent([{ transcript: "First part. ", isFinal: true }])
-      )
-    );
-    act(() =>
-      MockSpeechRecognition.last.onresult?.(
-        resultEvent([{ transcript: "Second part.", isFinal: true }])
-      )
-    );
+    act(() => MockSpeechRecognition.last.onresult?.(resultEvent([{ transcript: "First part. ", isFinal: true }])));
+    act(() => MockSpeechRecognition.last.onresult?.(resultEvent([{ transcript: "Second part.", isFinal: true }])));
 
     expect(result.current.finalTranscript).toBe("First part. Second part.");
   });
@@ -255,9 +228,9 @@ describe("transcription", () => {
             { transcript: "already delivered", isFinal: true },
             { transcript: "new text", isFinal: true },
           ],
-          1
-        )
-      )
+          1,
+        ),
+      ),
     );
 
     expect(result.current.finalTranscript).toBe("new text");
@@ -272,8 +245,8 @@ describe("transcription", () => {
         resultEvent([
           { transcript: "one ", isFinal: true },
           { transcript: "two", isFinal: true },
-        ])
-      )
+        ]),
+      ),
     );
 
     expect(result.current.finalTranscript).toBe("one two");
@@ -356,9 +329,7 @@ describe("error handling", () => {
 
     act(() => MockSpeechRecognition.last.onerror?.({ error: "not-allowed" }));
 
-    expect(result.current.error).toBe(
-      "Microphone access denied. Please allow microphone access."
-    );
+    expect(result.current.error).toBe("Microphone access denied. Please allow microphone access.");
     expect(result.current.isListening).toBe(false);
   });
 
@@ -407,11 +378,7 @@ describe("resetTranscript", () => {
   it("clears both transcripts", () => {
     const { result } = renderHook(() => useSpeechRecognition());
     act(() => result.current.startListening());
-    act(() =>
-      MockSpeechRecognition.last.onresult?.(
-        resultEvent([{ transcript: "some answer", isFinal: true }])
-      )
-    );
+    act(() => MockSpeechRecognition.last.onresult?.(resultEvent([{ transcript: "some answer", isFinal: true }])));
 
     act(() => result.current.resetTranscript());
 

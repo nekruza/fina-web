@@ -3,11 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { TUTORS } from "@/lib/tutors";
 
-const PORTRAIT_STYLES = [
-  "-rotate-6 translate-y-2",
-  "relative z-10 -translate-y-2",
-  "rotate-6 translate-y-2",
-];
+const PORTRAIT_STYLES = ["-rotate-6 translate-y-2", "relative z-10 -translate-y-2", "rotate-6 translate-y-2"];
 
 export function TutorWelcomeCard() {
   return (
@@ -46,9 +42,7 @@ export function TutorWelcomeCard() {
                 className="object-cover"
               />
             </div>
-            <figcaption className="py-1.5 text-center text-xs font-semibold text-ink sm:py-2">
-              {tutor.name}
-            </figcaption>
+            <figcaption className="py-1.5 text-center text-xs font-semibold text-ink sm:py-2">{tutor.name}</figcaption>
           </figure>
         ))}
       </div>

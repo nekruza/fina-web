@@ -3,13 +3,7 @@
 import { useState } from "react";
 import { Gift } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { VoucherRedeemForm } from "@/components/settings/VoucherRedeemForm";
 import { useProfile } from "@/lib/queries/profile";
 import { QUERY_KEYS } from "@/lib/queries/keys";

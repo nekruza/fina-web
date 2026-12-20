@@ -57,7 +57,10 @@ export default function StudyPlanPage() {
       <div className="mt-8 grid gap-8 xl:grid-cols-2">
         {weeks.map((week, weekIdx) => (
           <section key={weekIdx} aria-labelledby={`week-${weekIdx + 1}-heading`}>
-            <h2 id={`week-${weekIdx + 1}-heading`} className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sub">
+            <h2
+              id={`week-${weekIdx + 1}-heading`}
+              className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sub"
+            >
               Week {weekIdx + 1}
             </h2>
             <div className="mt-3 divide-y divide-line rounded-[1.5rem] border border-line bg-surface">
@@ -68,7 +71,10 @@ export default function StudyPlanPage() {
                 const lesson = getLessonForPlanTopic(d.vocabTopic, targetLanguage);
 
                 return (
-                  <div key={d.day} className={`flex flex-col gap-2 px-4 py-3.5 sm:px-5 ${isToday ? "bg-accent-soft" : ""}`}>
+                  <div
+                    key={d.day}
+                    className={`flex flex-col gap-2 px-4 py-3.5 sm:px-5 ${isToday ? "bg-accent-soft" : ""}`}
+                  >
                     <div className="flex items-center gap-3">
                       <span
                         aria-hidden
@@ -78,9 +84,13 @@ export default function StudyPlanPage() {
                       >
                         {isDone ? "✓" : d.day}
                       </span>
-                      <p className={`flex-1 text-[15px] font-semibold ${isFuture ? "text-sub" : "text-ink"}`}>{d.speakLabel}</p>
+                      <p className={`flex-1 text-[15px] font-semibold ${isFuture ? "text-sub" : "text-ink"}`}>
+                        {d.speakLabel}
+                      </p>
                       {isToday && (
-                        <span className="rounded-md bg-accent-brand px-2 py-0.5 text-[10px] font-bold text-white">TODAY</span>
+                        <span className="rounded-md bg-accent-brand px-2 py-0.5 text-[10px] font-bold text-white">
+                          TODAY
+                        </span>
                       )}
                     </div>
                     <div className="ml-10 flex flex-wrap gap-2">

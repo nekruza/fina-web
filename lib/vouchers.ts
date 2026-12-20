@@ -80,7 +80,7 @@ export function generateVoucherCode(prefix = "FINA"): string {
 /** Live state of a code, for the admin list. Mirrors the checks in `redeem_voucher`. */
 export function voucherState(
   v: Pick<VoucherCodeRow, "active" | "starts_at" | "expires_at" | "max_redemptions" | "redemption_count">,
-  now: Date = new Date()
+  now: Date = new Date(),
 ): "active" | "disabled" | "scheduled" | "expired" | "used_up" {
   if (!v.active) return "disabled";
   if (v.expires_at && new Date(v.expires_at).getTime() <= now.getTime()) return "expired";

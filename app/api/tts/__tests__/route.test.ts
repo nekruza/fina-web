@@ -99,9 +99,7 @@ describe("Inworld primary provider", () => {
 
     expect(res.status).toBe(200);
     expect(res.headers.get("Content-Type")).toBe("audio/mpeg");
-    expect(Buffer.from(await res.arrayBuffer())).toEqual(
-      Buffer.from([0xde, 0xad, 0xbe, 0xef])
-    );
+    expect(Buffer.from(await res.arrayBuffer())).toEqual(Buffer.from([0xde, 0xad, 0xbe, 0xef]));
   });
 
   it("does not let the browser cache generated speech", async () => {
@@ -122,7 +120,7 @@ describe("Inworld primary provider", () => {
       expect.objectContaining({
         method: "POST",
         headers: expect.objectContaining({ Authorization: "Basic inworld-key" }),
-      })
+      }),
     );
     expect(JSON.parse(mockFetch().mock.calls[0][1].body)).toMatchObject({
       text: "Hello.",
@@ -242,9 +240,7 @@ describe("text length cap", () => {
 
 describe("Kokoro fallback", () => {
   it("streams Kokoro audio when Inworld returns an error", async () => {
-    mockFetch()
-      .mockResolvedValueOnce({ ok: false, status: 500 })
-      .mockResolvedValueOnce(kokoroOk());
+    mockFetch().mockResolvedValueOnce({ ok: false, status: 500 }).mockResolvedValueOnce(kokoroOk());
 
     const res = await POST(ttsRequest({ text: "Hello." }));
 
@@ -253,9 +249,7 @@ describe("Kokoro fallback", () => {
   });
 
   it("falls back when Inworld returns no audio content", async () => {
-    mockFetch()
-      .mockResolvedValueOnce(inworldOk(null))
-      .mockResolvedValueOnce(kokoroOk());
+    mockFetch().mockResolvedValueOnce(inworldOk(null)).mockResolvedValueOnce(kokoroOk());
 
     const res = await POST(ttsRequest({ text: "Hello." }));
 
@@ -264,9 +258,7 @@ describe("Kokoro fallback", () => {
   });
 
   it("falls back when the Inworld request throws", async () => {
-    mockFetch()
-      .mockRejectedValueOnce(new Error("network down"))
-      .mockResolvedValueOnce(kokoroOk());
+    mockFetch().mockRejectedValueOnce(new Error("network down")).mockResolvedValueOnce(kokoroOk());
 
     const res = await POST(ttsRequest({ text: "Hello." }));
 
@@ -293,7 +285,7 @@ describe("Kokoro fallback", () => {
       KOKORO_URL,
       expect.objectContaining({
         headers: expect.objectContaining({ Authorization: "Bearer chutes-key" }),
-      })
+      }),
     );
   });
 

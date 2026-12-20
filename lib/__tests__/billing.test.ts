@@ -13,7 +13,7 @@ describe("billing", () => {
     expect(hasProAccess({ pro_status: "active", pro_current_period_end: "2026-09-01T00:00:00Z" }, now)).toBe(false));
 
   it.each(["canceled", "past_due", "incomplete", null])("denies status %s", (s) =>
-    expect(hasProAccess({ pro_status: s }, now)).toBe(false)
+    expect(hasProAccess({ pro_status: s }, now)).toBe(false),
   );
 
   it("denies missing profiles", () => expect(hasProAccess(null, now)).toBe(false));

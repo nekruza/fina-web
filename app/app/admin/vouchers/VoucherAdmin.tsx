@@ -3,12 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Check, ChevronDown, Copy, Loader2, RefreshCw } from "lucide-react";
-import {
-  DEFAULT_VOUCHER_DAYS,
-  generateVoucherCode,
-  voucherState,
-  type VoucherCodeRow,
-} from "@/lib/vouchers";
+import { DEFAULT_VOUCHER_DAYS, generateVoucherCode, voucherState, type VoucherCodeRow } from "@/lib/vouchers";
 
 interface Redemption {
   userId: string;
@@ -243,7 +238,7 @@ function VoucherDetails({
       const { voucher: updated } = await sendJson<{ voucher: VoucherCodeRow }>(
         `/api/admin/vouchers/${voucher.id}`,
         "PATCH",
-        body
+        body,
       );
       onChanged(updated);
       toast.success(kind === "toggle" ? (updated.active ? "Code activated" : "Code deactivated") : "Saved");
@@ -338,7 +333,7 @@ function VoucherDetails({
                 startsAt: fromLocalInput(startsAt),
                 expiresAt: fromLocalInput(expiresAt),
               },
-              "save"
+              "save",
             )
           }
           className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-cream transition hover:bg-ink/90 disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-brand"
@@ -430,7 +425,7 @@ export function VoucherAdmin() {
           setVouchers(vouchers);
         })
         .catch(() => setLoadError(true)),
-    []
+    [],
   );
 
   useEffect(() => {
@@ -445,8 +440,8 @@ export function VoucherAdmin() {
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-brand">Admin</p>
         <h1 className="mt-2 font-display text-3xl leading-tight text-ink sm:text-4xl">Voucher codes</h1>
         <p className="mt-2 max-w-[60ch] text-base text-sub">
-          Codes give free Fina Pro without a card. Users redeem them in Settings → Subscription. Pro doesn&apos;t
-          renew when the period ends.
+          Codes give free Fina Pro without a card. Users redeem them in Settings → Subscription. Pro doesn&apos;t renew
+          when the period ends.
         </p>
       </header>
 
@@ -497,9 +492,7 @@ export function VoucherAdmin() {
                           {v.description && <span className="block truncate text-xs text-sub">{v.description}</span>}
                         </span>
                         <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-sub sm:flex-1">
-                          <span
-                            className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${state.className}`}
-                          >
+                          <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${state.className}`}>
                             {state.label}
                           </span>
                           <span className="tabular-nums">

@@ -1,8 +1,4 @@
-import {
-  buildConversationInstructions,
-  buildHintPrompt,
-  buildAnalysisPrompt,
-} from "../buildConversationInstructions";
+import { buildConversationInstructions, buildHintPrompt, buildAnalysisPrompt } from "../buildConversationInstructions";
 
 describe("buildConversationInstructions", () => {
   it("opens with the tutor's name", () => {
@@ -24,7 +20,7 @@ describe("buildConversationInstructions", () => {
     });
 
     expect(result).toContain(
-      "You are a friendly Spanish conversation partner helping the learner practice speaking Spanish."
+      "You are a friendly Spanish conversation partner helping the learner practice speaking Spanish.",
     );
   });
 
@@ -59,7 +55,7 @@ describe("buildConversationInstructions", () => {
     });
 
     expect(result).toContain(
-      "You are playing Waiter in a French language practice roleplay. The learner plays Customer. Scenario: A customer orders food from a waiter. Stay in character and keep the scene realistic."
+      "You are playing Waiter in a French language practice roleplay. The learner plays Customer. Scenario: A customer orders food from a waiter. Stay in character and keep the scene realistic.",
     );
   });
 
@@ -94,9 +90,7 @@ describe("buildConversationInstructions", () => {
 
     expect(result).toContain("CRITICAL VOICE RULES:");
     expect(result).toContain("Keep every response to 1-3 short sentences.");
-    expect(result).toContain(
-      'NEVER open with standalone filler like "Great!" or "Sure."'
-    );
+    expect(result).toContain('NEVER open with standalone filler like "Great!" or "Sure."');
   });
 
   it("tells the model how to open the conversation on [BEGIN]", () => {
@@ -107,7 +101,7 @@ describe("buildConversationInstructions", () => {
     });
 
     expect(result).toContain(
-      'Start the conversation: when you receive "[BEGIN]", greet the learner in American English and open the scene with a simple question.'
+      'Start the conversation: when you receive "[BEGIN]", greet the learner in American English and open the scene with a simple question.',
     );
   });
 });
@@ -148,14 +142,7 @@ describe("buildAnalysisPrompt", () => {
   it("describes the six scored dimensions", () => {
     const result = buildAnalysisPrompt("english", "beginner");
 
-    for (const dim of [
-      "overall",
-      "fluency",
-      "grammar",
-      "vocabulary",
-      "engagement",
-      "relevancy",
-    ]) {
+    for (const dim of ["overall", "fluency", "grammar", "vocabulary", "engagement", "relevancy"]) {
       expect(result).toContain(dim);
     }
   });

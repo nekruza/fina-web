@@ -132,9 +132,7 @@ describe("startAnalyser", () => {
 
     flushFrame();
 
-    expect(analyser.getByteFrequencyData.mock.calls.length).toBeGreaterThan(
-      callsAfterStart
-    );
+    expect(analyser.getByteFrequencyData.mock.calls.length).toBeGreaterThan(callsAfterStart);
   });
 
   it("copies the buffer each frame so React sees a new value", () => {
@@ -143,9 +141,7 @@ describe("startAnalyser", () => {
     act(() => result.current.startAnalyser(stream));
     const first = result.current.analyserData;
 
-    MockAudioContext.last.analyser.getByteFrequencyData.mockImplementationOnce(
-      (array: Uint8Array) => array.fill(200)
-    );
+    MockAudioContext.last.analyser.getByteFrequencyData.mockImplementationOnce((array: Uint8Array) => array.fill(200));
     flushFrame();
 
     expect(result.current.analyserData).not.toBe(first);

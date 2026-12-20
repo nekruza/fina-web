@@ -163,7 +163,7 @@ describe("sessions with no real learner speech", () => {
       await POST(
         feedbackRequest({
           messages: [{ role: "assistant", content: "¡Hola!" }],
-        })
+        }),
       )
     ).json();
 
@@ -174,9 +174,7 @@ describe("sessions with no real learner speech", () => {
   it("treats [BEGIN] as not a real learner message", async () => {
     mockSupabase({ user: USER });
 
-    const body = await (
-      await POST(feedbackRequest({ messages: [{ role: "user", content: "[BEGIN]" }] }))
-    ).json();
+    const body = await (await POST(feedbackRequest({ messages: [{ role: "user", content: "[BEGIN]" }] }))).json();
 
     expect(body.overall).toBe(0);
   });
@@ -188,7 +186,7 @@ describe("sessions with no real learner speech", () => {
       await POST(
         feedbackRequest({
           messages: [{ role: "user", content: "[SESSION START] hello" }],
-        })
+        }),
       )
     ).json();
 
@@ -243,9 +241,7 @@ describe("transcript construction", () => {
   it("builds the analysis prompt for the requested language and level", async () => {
     mockSupabase({ user: USER });
 
-    await POST(
-      feedbackRequest({ messages: TRANSCRIPT, language: "spanish", level: "intermediate" })
-    );
+    await POST(feedbackRequest({ messages: TRANSCRIPT, language: "spanish", level: "intermediate" }));
 
     const { systemPrompt } = streamLLM.mock.calls[0][0];
     expect(systemPrompt).toContain("Spanish");
@@ -306,9 +302,7 @@ describe("model output parsing", () => {
 
   it("caps strengths at 3", async () => {
     mockSupabase({ user: USER });
-    modelReturns(
-      JSON.stringify({ ...FULL_RESULT, strengths: ["a", "b", "c", "d", "e"] })
-    );
+    modelReturns(JSON.stringify({ ...FULL_RESULT, strengths: ["a", "b", "c", "d", "e"] }));
 
     const body = await (await POST(feedbackRequest({ messages: TRANSCRIPT }))).json();
 

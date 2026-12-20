@@ -5,9 +5,9 @@
  * Ported verbatim from fina `types/roleplay.ts`.
  */
 
-export type RoleplayCategory = 'all' | 'life' | 'food' | 'travel' | 'work' | 'custom';
+export type RoleplayCategory = "all" | "life" | "food" | "travel" | "work" | "custom";
 
-export type RoleplayDifficulty = 'Beginner' | 'Intermediate' | 'Advanced';
+export type RoleplayDifficulty = "Beginner" | "Intermediate" | "Advanced";
 
 export interface RoleplayScenario {
   id: string;
@@ -15,7 +15,7 @@ export interface RoleplayScenario {
   description: string;
   difficulty: RoleplayDifficulty;
   emoji: string;
-  category: Exclude<RoleplayCategory, 'all'>; // Category cannot be 'all'
+  category: Exclude<RoleplayCategory, "all">; // Category cannot be 'all'
   userRole: string; // User's role in the roleplay (e.g., "Job-Seeker", "Customer")
   aiRole: string; // AI's role in the roleplay (e.g., "Recruiter", "Waiter")
   scenario: string; // Detailed description of the roleplay situation
@@ -40,7 +40,7 @@ export interface RoleplayContext {
  */
 export interface CustomRoleplayData {
   title: string;
-  category: 'custom'; // Custom roleplays always have 'custom' category
+  category: "custom"; // Custom roleplays always have 'custom' category
   difficulty: RoleplayDifficulty;
   userRole: string;
   aiRole: string;

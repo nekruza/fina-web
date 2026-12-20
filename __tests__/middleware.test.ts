@@ -25,7 +25,7 @@ describe("middleware", () => {
       expect(updateSession).toHaveBeenCalledTimes(1);
       expect(updateSession).toHaveBeenCalledWith(req);
       expect(res).toBe(SESSION_RESPONSE);
-    }
+    },
   );
 });
 

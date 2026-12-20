@@ -75,8 +75,7 @@ beforeEach(() => {
     writable: true,
     configurable: true,
   });
-  (window as unknown as { SpeechSynthesisUtterance: unknown })
-    .SpeechSynthesisUtterance = MockUtterance;
+  (window as unknown as { SpeechSynthesisUtterance: unknown }).SpeechSynthesisUtterance = MockUtterance;
   (window as unknown as { Audio: unknown }).Audio = MockAudio;
   (global as unknown as { Audio: unknown }).Audio = MockAudio;
 
@@ -119,11 +118,7 @@ describe("initial state", () => {
 
 describe("voice selection", () => {
   it("prefers the highest-ranked voice available", () => {
-    synth.getVoices.mockReturnValue([
-      voice("Alex"),
-      voice("Google US English"),
-      voice("Daniel"),
-    ]);
+    synth.getVoices.mockReturnValue([voice("Alex"), voice("Google US English"), voice("Daniel")]);
 
     renderHook(() => useSpeechSynthesis());
     kokoroFails();

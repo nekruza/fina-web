@@ -13,12 +13,11 @@ import { createAdminClient } from "../admin";
 import { createClient as createBrowser } from "../client";
 import { createClient as createServer } from "../server";
 
-const { createServerClient, createBrowserClient } = jest.requireMock(
-  "@supabase/ssr"
-) as { createServerClient: jest.Mock; createBrowserClient: jest.Mock };
-const { createClient: createSupabaseClient } = jest.requireMock(
-  "@supabase/supabase-js"
-) as { createClient: jest.Mock };
+const { createServerClient, createBrowserClient } = jest.requireMock("@supabase/ssr") as {
+  createServerClient: jest.Mock;
+  createBrowserClient: jest.Mock;
+};
+const { createClient: createSupabaseClient } = jest.requireMock("@supabase/supabase-js") as { createClient: jest.Mock };
 const { cookies } = jest.requireMock("next/headers") as { cookies: jest.Mock };
 
 const URL = "https://project.supabase.co";
@@ -63,9 +62,7 @@ describe("browser client", () => {
   it("never receives the service role key", () => {
     createBrowser();
 
-    expect(JSON.stringify(createBrowserClient.mock.calls[0])).not.toContain(
-      SERVICE_KEY
-    );
+    expect(JSON.stringify(createBrowserClient.mock.calls[0])).not.toContain(SERVICE_KEY);
   });
 
   it("returns a client", () => {
@@ -77,11 +74,7 @@ describe("admin client", () => {
   it("builds with the service role key to bypass RLS", () => {
     createAdminClient();
 
-    expect(createSupabaseClient).toHaveBeenCalledWith(
-      URL,
-      SERVICE_KEY,
-      expect.any(Object)
-    );
+    expect(createSupabaseClient).toHaveBeenCalledWith(URL, SERVICE_KEY, expect.any(Object));
   });
 
   it("does not persist or refresh a session - it is request-scoped", () => {
@@ -104,20 +97,14 @@ describe("server client", () => {
   it("builds with the public url and anon key", async () => {
     await createServer();
 
-    expect(createServerClient).toHaveBeenCalledWith(
-      URL,
-      ANON_KEY,
-      expect.any(Object)
-    );
+    expect(createServerClient).toHaveBeenCalledWith(URL, ANON_KEY, expect.any(Object));
   });
 
   it("reads the request cookies for the session", async () => {
     const store = cookieStore([{ name: "sb-access-token", value: "token" }]);
     await createServer();
 
-    expect(cookieAdapter(createServerClient).getAll()).toEqual([
-      { name: "sb-access-token", value: "token" },
-    ]);
+    expect(cookieAdapter(createServerClient).getAll()).toEqual([{ name: "sb-access-token", value: "token" }]);
     expect(store.getAll).toHaveBeenCalled();
   });
 
@@ -125,9 +112,7 @@ describe("server client", () => {
     const store = cookieStore();
     await createServer();
 
-    cookieAdapter(createServerClient).setAll([
-      { name: "sb-access-token", value: "fresh", options: { path: "/" } },
-    ]);
+    cookieAdapter(createServerClient).setAll([{ name: "sb-access-token", value: "fresh", options: { path: "/" } }]);
 
     expect(store.set).toHaveBeenCalledWith("sb-access-token", "fresh", {
       path: "/",
@@ -154,9 +139,7 @@ describe("server client", () => {
     await createServer();
 
     expect(() =>
-      cookieAdapter(createServerClient).setAll([
-        { name: "sb-access-token", value: "fresh", options: {} },
-      ])
+      cookieAdapter(createServerClient).setAll([{ name: "sb-access-token", value: "fresh", options: {} }]),
     ).not.toThrow();
   });
 });

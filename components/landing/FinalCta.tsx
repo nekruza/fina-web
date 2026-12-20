@@ -5,7 +5,9 @@ import { shell } from "./styles";
 export function FinalCta() {
   return (
     <section aria-labelledby="final-cta-title" className="px-4 pb-20 sm:px-6 md:pb-28">
-      <div className={`${shell} fina-reveal rounded-[32px] bg-accent-brand px-6 py-16 text-center text-cream sm:px-10 md:py-24`}>
+      <div
+        className={`${shell} fina-reveal rounded-[32px] bg-accent-brand px-6 py-16 text-center text-cream sm:px-10 md:py-24`}
+      >
         <TutorTrio size={56} ringClassName="ring-accent-brand" className="justify-center" />
         <h2
           id="final-cta-title"

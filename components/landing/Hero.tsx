@@ -31,7 +31,10 @@ function ConversationPreview() {
   return (
     <figure className="fina-rise relative mx-auto w-full max-w-[25rem] lg:mr-0" style={rise(0.2)}>
       {/* A second sheet under the card, for depth */}
-      <div aria-hidden="true" className="absolute inset-x-5 -bottom-4 top-8 -z-10 rotate-[-3deg] rounded-[28px] bg-line/80" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-5 -bottom-4 top-8 -z-10 rotate-[-3deg] rounded-[28px] bg-line/80"
+      />
 
       <div className="relative overflow-hidden rounded-[28px] bg-surface shadow-[0_40px_80px_-44px_rgba(27,26,23,0.5)] ring-1 ring-line">
         <div className="flex items-center gap-3 border-b border-line px-5 py-4">
@@ -103,7 +106,10 @@ function ConversationPreview() {
           </div>
           <ul lang="en" className="mt-3 flex flex-wrap gap-2">
             {REPLY_SUGGESTIONS.map((suggestion) => (
-              <li key={suggestion} className="rounded-full border border-line bg-surface px-3 py-1.5 text-[13px] text-ink">
+              <li
+                key={suggestion}
+                className="rounded-full border border-line bg-surface px-3 py-1.5 text-[13px] text-ink"
+              >
                 {suggestion}
               </li>
             ))}
@@ -112,8 +118,8 @@ function ConversationPreview() {
       </div>
 
       <figcaption className="sr-only">
-        Example conversation: {luna.name} runs an English coffee-shop roleplay with reply suggestions when it&apos;s your
-        turn to speak.
+        Example conversation: {luna.name} runs an English coffee-shop roleplay with reply suggestions when it&apos;s
+        your turn to speak.
       </figcaption>
     </figure>
   );
@@ -148,7 +154,10 @@ export function Hero() {
             help you speak with confidence.
           </p>
 
-          <div className="fina-rise mt-9 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:gap-3" style={rise(0.24)}>
+          <div
+            className="fina-rise mt-9 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:gap-3"
+            style={rise(0.24)}
+          >
             <Link href="/onboarding" className={ctaPrimary}>
               Get started
             </Link>

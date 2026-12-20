@@ -4,13 +4,7 @@ import { useState } from "react";
 import { Check, Gift, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { VoucherRedeemForm } from "@/components/settings/VoucherRedeemForm";
 import { QUERY_KEYS } from "@/lib/queries/keys";
 import { track } from "@/lib/mixpanel";
@@ -85,7 +79,9 @@ export function ProUpgradeDialog({ open, onClose, reason, initialPlan = "yearly"
       const body = await res.json().catch(() => ({}) as { url?: string; error?: string });
 
       if (!res.ok || !body.url) {
-        toast.error(body.error === "already_pro" ? "You're already on Fina Pro." : "Could not start checkout. Please try again.");
+        toast.error(
+          body.error === "already_pro" ? "You're already on Fina Pro." : "Could not start checkout. Please try again.",
+        );
         setIsRedirecting(false);
         return;
       }
@@ -108,9 +104,7 @@ export function ProUpgradeDialog({ open, onClose, reason, initialPlan = "yearly"
             <DialogTitle className="font-display text-2xl leading-tight font-normal text-ink">
               {TITLES[reason]}
             </DialogTitle>
-            <DialogDescription className="text-sm leading-relaxed text-sub">
-              {DESCRIPTIONS[reason]}
-            </DialogDescription>
+            <DialogDescription className="text-sm leading-relaxed text-sub">{DESCRIPTIONS[reason]}</DialogDescription>
           </DialogHeader>
 
           <ul className="mt-5 space-y-2.5">

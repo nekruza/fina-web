@@ -33,7 +33,7 @@ describe("sanitizeMessages", () => {
         { role: "assistant", content: "  Hola  " },
         { role: "user", content: "   " },
         { role: "user", content: "Buenos días", extra: "ignored" },
-      ])
+      ]),
     ).toEqual([
       { role: "assistant", content: "Hola" },
       { role: "user", content: "Buenos días" },
@@ -97,8 +97,8 @@ describe("formatTranscript", () => {
           { role: "assistant", content: "Hi" },
           { role: "user", content: "Hello" },
         ],
-        "Luna"
-      )
+        "Luna",
+      ),
     ).toBe("Luna: Hi\nYou: Hello");
   });
 });

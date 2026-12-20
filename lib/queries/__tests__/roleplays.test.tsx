@@ -16,9 +16,7 @@ jest.mock("@/lib/db/customRoleplays", () => ({
 }));
 
 const { createClient } = jest.requireMock("@/lib/supabase/client");
-const { listCustomRoleplays, saveCustomRoleplay, deleteCustomRoleplay } = jest.requireMock(
-  "@/lib/db/customRoleplays"
-);
+const { listCustomRoleplays, saveCustomRoleplay, deleteCustomRoleplay } = jest.requireMock("@/lib/db/customRoleplays");
 
 const USER = { id: "user-1" };
 const SUPABASE_STUB = { name: "fake-supabase-client" };

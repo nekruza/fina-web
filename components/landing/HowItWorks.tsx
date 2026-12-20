@@ -13,7 +13,14 @@ function TutorRoster() {
       {TUTORS.map((tutor) => (
         <li key={tutor.id} className="flex items-center gap-3">
           <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-line">
-            <Image src={tutor.image} alt="" width={80} height={80} sizes="40px" className="h-full w-full object-cover" />
+            <Image
+              src={tutor.image}
+              alt=""
+              width={80}
+              height={80}
+              sizes="40px"
+              className="h-full w-full object-cover"
+            />
           </div>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-ink">{tutor.name}</p>
@@ -59,7 +66,8 @@ function CorrectionNote() {
         I agree.
       </p>
       <p className="mt-2 text-[13px] leading-relaxed text-sub">
-        In English, say <span lang="en">&ldquo;I agree&rdquo;</span>, not <span lang="en">&ldquo;I am agree.&rdquo;</span>
+        In English, say <span lang="en">&ldquo;I agree&rdquo;</span>, not{" "}
+        <span lang="en">&ldquo;I am agree.&rdquo;</span>
       </p>
     </div>
   );

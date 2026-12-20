@@ -49,8 +49,7 @@ export async function POST(req: Request) {
 
   // Prefer an explicit voiceId; otherwise fall back to the target language's
   // pronunciation voice when one is given.
-  const languageVoiceId =
-    !voiceId && knownLanguage ? pronunciationVoice(knownLanguage.id) : undefined;
+  const languageVoiceId = !voiceId && knownLanguage ? pronunciationVoice(knownLanguage.id) : undefined;
 
   const tts = ttsSettings(knownLanguage?.id);
 

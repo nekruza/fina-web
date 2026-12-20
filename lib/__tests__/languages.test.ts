@@ -1,13 +1,47 @@
-import { LANGUAGES, getLanguage, speechLocale, pronunciationVoice, isLanguageId, ONBOARDING_LANGUAGE_IDS, ttsSettings, LANGUAGE_GREETING, LEVEL_SAMPLES } from "@/lib/languages";
+import {
+  LANGUAGES,
+  getLanguage,
+  speechLocale,
+  pronunciationVoice,
+  isLanguageId,
+  ONBOARDING_LANGUAGE_IDS,
+  ttsSettings,
+  LANGUAGE_GREETING,
+  LEVEL_SAMPLES,
+} from "@/lib/languages";
 import { tutorVoice, TUTORS } from "@/lib/tutors";
 
 describe("languages", () => {
   it("lists the supported languages with US and UK English", () => {
-    expect(LANGUAGES.map((l) => l.id)).toEqual(["english","english_uk","spanish","french","german","chinese","japanese","portuguese","russian","arabic","czech"]);
+    expect(LANGUAGES.map((l) => l.id)).toEqual([
+      "english",
+      "english_uk",
+      "spanish",
+      "french",
+      "german",
+      "chinese",
+      "japanese",
+      "portuguese",
+      "russian",
+      "arabic",
+      "czech",
+    ]);
   });
   it("labels US English with the US flag and UK English with the GB flag", () => {
-    expect(getLanguage("english")).toMatchObject({ label: "English (US)", flag: "🇺🇸", locale: "en-US", code: "EN", promptLabel: "American English" });
-    expect(getLanguage("english_uk")).toMatchObject({ label: "English (UK)", flag: "🇬🇧", locale: "en-GB", code: "EN", promptLabel: "British English" });
+    expect(getLanguage("english")).toMatchObject({
+      label: "English (US)",
+      flag: "🇺🇸",
+      locale: "en-US",
+      code: "EN",
+      promptLabel: "American English",
+    });
+    expect(getLanguage("english_uk")).toMatchObject({
+      label: "English (UK)",
+      flag: "🇬🇧",
+      locale: "en-GB",
+      code: "EN",
+      promptLabel: "British English",
+    });
   });
   it("uses the plain language name as the prompt label for every other language", () => {
     expect(getLanguage("spanish").promptLabel).toBe("Spanish");
@@ -35,10 +69,27 @@ describe("languages", () => {
     expect(isLanguageId("FRENCH")).toBe(false);
   });
   it("offers ten onboarding languages, mobile order with UK English after US and Czech last", () => {
-    expect(ONBOARDING_LANGUAGE_IDS).toEqual(["english","english_uk","spanish","french","japanese","german","portuguese","chinese","arabic","czech"]);
+    expect(ONBOARDING_LANGUAGE_IDS).toEqual([
+      "english",
+      "english_uk",
+      "spanish",
+      "french",
+      "japanese",
+      "german",
+      "portuguese",
+      "chinese",
+      "arabic",
+      "czech",
+    ]);
   });
   it("defines Czech with its flag, locale, voices and onboarding copy", () => {
-    expect(getLanguage("czech")).toMatchObject({ label: "Czech", flag: "🇨🇿", locale: "cs-CZ", code: "CS", promptLabel: "Czech" });
+    expect(getLanguage("czech")).toMatchObject({
+      label: "Czech",
+      flag: "🇨🇿",
+      locale: "cs-CZ",
+      code: "CS",
+      promptLabel: "Czech",
+    });
     expect(pronunciationVoice("czech")).toBe("Ashley");
     expect(LANGUAGE_GREETING.czech).toBeTruthy();
     expect(LEVEL_SAMPLES.czech).toHaveLength(4);
