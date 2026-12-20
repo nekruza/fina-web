@@ -159,3 +159,39 @@ describe("RoleplayPage mobile filter layout", () => {
     }
   });
 });
+
+describe("RoleplayPage custom roleplays load failure", () => {
+  function setupFailed(filter: string) {
+    const refetch = jest.fn();
+    setup();
+    useSearchParams.mockReturnValue(new URLSearchParams(`filter=${filter}`));
+    useCustomRoleplays.mockReturnValue({ data: undefined, isLoading: false, isError: true, refetch });
+    return { refetch };
+  }
+
+  it("shows a retry on the custom filter, not 'No scenarios found'", () => {
+    const { refetch } = setupFailed("custom");
+    render(<RoleplayPage />);
+
+    expect(screen.getByRole("alert")).toHaveTextContent("Your custom roleplays couldn't load");
+    expect(screen.queryByText("No scenarios found")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(refetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the built-in scenarios on 'all' and flags the missing custom ones", () => {
+    setupFailed("all");
+    render(<RoleplayPage />);
+
+    expect(screen.getByRole("alert")).toHaveTextContent("Your custom roleplays couldn't load");
+    expect(screen.getByText("Introductions")).toBeInTheDocument();
+  });
+
+  it("says nothing on a category filter that never includes custom roleplays", () => {
+    setupFailed("life");
+    render(<RoleplayPage />);
+
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+});

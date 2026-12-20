@@ -129,6 +129,20 @@ describe("rendering", () => {
     expect(screen.queryByText("Settings")).not.toBeInTheDocument();
   });
 
+  it("offers a retry instead of spinning forever when the profile fails to load", () => {
+    const refetch = jest.fn();
+    useRouter.mockReturnValue({ push, replace, refresh });
+    useSearchParams.mockReturnValue(new URLSearchParams(""));
+    useProfile.mockReturnValue({ data: undefined, isLoading: false, isError: true, refetch });
+    useUpdateProfile.mockReturnValue({ mutateAsync: jest.fn() });
+
+    render(<SettingsPage />);
+
+    expect(screen.getByRole("alert")).toHaveTextContent("Your settings couldn't load");
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(refetch).toHaveBeenCalledTimes(1);
+  });
+
   it("pre-fills the display name and read-only email from the profile", () => {
     setup({ displayName: "Jane Doe", email: "jane.doe@example.com" });
     render(<SettingsPage />);

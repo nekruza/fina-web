@@ -11,6 +11,7 @@ import { roleplays } from "@/lib/data/roleplays";
 import { customToScenario, filterScenarios, type RoleplayFilter } from "@/lib/roleplay-filter";
 import { TutorPicker } from "@/components/roleplay/TutorPicker";
 import { RoleplayCard } from "@/components/roleplay/RoleplayCard";
+import { SectionFallback } from "@/components/errors/SectionFallback";
 import {
   Dialog,
   DialogContent,
@@ -69,7 +70,10 @@ export default function RoleplayPage() {
   // travel/work) that couldn't show custom roleplays anyway.
   const isCustomLoading = customQuery.isLoading;
   const showLoadingStatus = isCustomLoading && (filter === "all" || filter === "custom");
-  const showEmptyState = scenarios.length === 0 && !(filter === "custom" && isCustomLoading);
+  // Same scoping for a failed load: only "all" and "custom" are missing anything.
+  const showCustomError = customQuery.isError && !customQuery.data && (filter === "all" || filter === "custom");
+  const showEmptyState =
+    scenarios.length === 0 && !(filter === "custom" && (isCustomLoading || showCustomError));
 
   function handleTutorChange(id: TutorId) {
     const previous = optimisticTutorId;
@@ -154,6 +158,15 @@ export default function RoleplayPage() {
         <p role="status" className="mt-2 text-sm text-sub">
           Loading custom roleplays…
         </p>
+      )}
+
+      {showCustomError && (
+        <SectionFallback
+          className="mt-4"
+          title="Your custom roleplays couldn't load"
+          description="The built-in scenarios still work. Try again to bring back the ones you created."
+          onRetry={() => void customQuery.refetch()}
+        />
       )}
 
       {scenarios.length > 0 ? (

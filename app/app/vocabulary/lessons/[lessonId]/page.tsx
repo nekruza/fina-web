@@ -11,11 +11,12 @@ import { loadLessonProgress, saveLessonProgress } from "@/lib/db/lessons";
 import { getPredefinedLessonById } from "@/lib/data/predefinedLessons";
 import { isLanguageId } from "@/lib/languages";
 import { FlashcardDeck } from "@/components/vocabulary/FlashcardDeck";
+import { SectionFallback } from "@/components/errors/SectionFallback";
 import type { Lesson } from "@/lib/types/vocabulary";
 
 const PROGRESS_DEBOUNCE_MS = 800;
 
-type Status = "loading" | "ready" | "not-found";
+type Status = "loading" | "ready" | "not-found" | "error";
 
 export default function LessonFlashcardsPage() {
   const params = useParams<{ lessonId: string }>();
@@ -35,6 +36,8 @@ export default function LessonFlashcardsPage() {
   const [progressId, setProgressId] = useState<string | null>(null);
   const [initialIndex, setInitialIndex] = useState(0);
   const [status, setStatus] = useState<Status>("loading");
+  // Bumped by "Try again" to rerun the load.
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -42,15 +45,26 @@ export default function LessonFlashcardsPage() {
     async function load() {
       setStatus("loading");
       const supabase = createClient();
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
+      // Built-in lessons need the user only to resume progress, so a failed
+      // session check must not block them; AI lessons can't load without it.
+      let user: { id: string } | null = null;
+      let sessionFailed = false;
+      try {
+        ({
+          data: { user },
+        } = await supabase.auth.getUser());
+      } catch {
+        sessionFailed = true;
+      }
 
       let resolved: Lesson | null = null;
       let key: string | null = null;
 
       if (rawId.startsWith("g-")) {
         const supabaseId = rawId.slice(2);
+        // null from getGeneratedLesson means "no such lesson"; a throw means the
+        // load failed, which a retry can fix.
+        let failed = sessionFailed;
         if (user) {
           try {
             const generated = await getGeneratedLesson(supabase, user.id, supabaseId);
@@ -59,8 +73,12 @@ export default function LessonFlashcardsPage() {
               key = rawId;
             }
           } catch {
-            resolved = null;
+            failed = true;
           }
+        }
+        if (failed) {
+          if (!cancelled) setStatus("error");
+          return;
         }
       } else {
         const numericId = Number(rawId);
@@ -101,7 +119,7 @@ export default function LessonFlashcardsPage() {
     return () => {
       cancelled = true;
     };
-  }, [rawId, language]);
+  }, [rawId, language, attempt]);
 
   const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -117,11 +135,11 @@ export default function LessonFlashcardsPage() {
     saveTimeoutRef.current = setTimeout(() => {
       void (async () => {
         const supabase = createClient();
-        const {
-          data: { user },
-        } = await supabase.auth.getUser();
-        if (!user) return;
         try {
+          const {
+            data: { user },
+          } = await supabase.auth.getUser();
+          if (!user) return;
           await saveLessonProgress(supabase, user.id, { lessonId: progressId, currentWordIndex: index });
         } catch {
           // Best-effort — don't disrupt the review flow.
@@ -139,6 +157,18 @@ export default function LessonFlashcardsPage() {
 
   if (status === "loading") {
     return <p className="text-sm text-sub">Loading lesson…</p>;
+  }
+
+  if (status === "error") {
+    return (
+      <div className="mx-auto max-w-md px-4 py-16">
+        <SectionFallback
+          title="This lesson couldn't load"
+          description="Check your connection, then try again."
+          onRetry={() => setAttempt((n) => n + 1)}
+        />
+      </div>
+    );
   }
 
   if (status === "not-found" || !lesson) {
